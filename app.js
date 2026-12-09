@@ -1,0 +1,956 @@
+const STORAGE_KEY = 'fukuoka_2026_1218_1220_homepage_v4';
+
+const DEFAULT_CHECKLIST = [
+  {
+    id: 'item-p1',
+    text: '여권 (유효기간 확인) 및 항공 e-티켓 (가는 편 KE787 / 오는 편 KE792 · F5PXRN)',
+    cat: '필수품',
+    done: false
+  },
+  {
+    id: 'item-p-vjw',
+    text: '비짓재팬웹 (Visit Japan Web) 사전 등록 및 입국·세관 QR코드 저장 (성인 3명 각각 등록 권장)',
+    cat: '필수품',
+    done: false
+  },
+  {
+    id: 'item-p2',
+    text: '숙소 예약확인서 (더 로얄 파크 캔버스 후쿠오카 나카스)',
+    cat: '필수품',
+    done: false
+  },
+  {
+    id: 'item-p3',
+    text: '후쿠오카 폰타나 클리닉 (FONTANA CLINIC 天神) 예약내역 및 신분증 (12/18 금 총 2명 · 14:15 / 14:45 예약 · 사전 문진 확인)',
+    cat: '필수품',
+    done: false
+  },
+  {
+    id: 'item-p4',
+    text: '엔화 현금, 트래블카드/신용카드 및 숙소 도시세 결제 수단 (더 로얄 파크 캔버스 후쿠오카 나카스 현장 도시세 및 현지 결제 대비)',
+    cat: '필수품',
+    done: false
+  },
+  {
+    id: 'item-w1',
+    text: '방풍·발수 외투 (코트 또는 두꺼운 패딩) 및 니트/가디건',
+    cat: '의류·방한',
+    done: false
+  },
+  {
+    id: 'item-w2',
+    text: '보온 내의 (히트텍 등) 및 목도리/머플러',
+    cat: '의류·방한',
+    done: false
+  },
+  {
+    id: 'item-w3',
+    text: '장갑',
+    cat: '의류·방한',
+    done: false
+  },
+  {
+    id: 'item-w4',
+    text: '방수·발수 신발 및 여분 양말 (2켤레 이상)',
+    cat: '의류·방한',
+    done: false
+  },
+  {
+    id: 'item-w5',
+    text: '2박 3일 의류 (잠옷 포함)',
+    cat: '의류·방한',
+    done: false
+  },
+  {
+    id: 'item-e1',
+    text: '일본 110V 어댑터 및 충전 케이블/멀티탭',
+    cat: '전자기기',
+    done: false
+  },
+  {
+    id: 'item-e2',
+    text: '보조배터리 및 로밍/eSIM/유심 준비',
+    cat: '전자기기',
+    done: false
+  },
+  {
+    id: 'item-o1',
+    text: '기내용 접이식 우산 (비 예보에 대비해 기내 휴대 가방에 배치)',
+    cat: '기타',
+    done: false
+  },
+  {
+    id: 'item-o2',
+    text: '보냉백 (귀국일 12/20 마운자로 펜 기내 휴대용 — 화물칸 동결 방지를 위해 기내 수하물로 휴대)',
+    cat: '기타',
+    done: false
+  },
+  {
+    id: 'item-o3',
+    text: '젤 타입 아이스팩 (귀국 시 100ml 초과분 위탁수하물 분리 포장 — 100ml 초과 시 기내 반입 제한 가능하므로 위탁수하물로 분리)',
+    cat: '기타',
+    done: false
+  },
+  {
+    id: 'item-o4',
+    text: '상비약, 립밤, 핸드크림 및 보습용품',
+    cat: '기타',
+    done: false
+  }
+];
+
+const DAY3_ADVISORY_NOTE =
+  '귀국일(12/20) 호텔 냉장고에서 꺼낸 직후 보냉백에 넣어 마운자로 펜 기내 휴대 · 100ml 초과 젤 타입 아이스팩은 위탁수하물 분리';
+
+const DEFAULT_RESTAURANTS = [
+  {
+    id: 'rest-yabukin',
+    route: '1일차 · 나카스/텐진/오호리',
+    tag: '1일차 점심 · 텐진~오호리 동선',
+    name: '테우치 소바 야부킨 (手打ちそばやぶ金)',
+    menu: '수타 소바 정식 (다이묘 2-1-16)',
+    price: '점심 1,000~1,999엔 내외',
+    note: '수요일 휴무 · 14:15·14:45 폰타나 클리닉 텐진(2명) 방문 전 부담 없이 가볍게 식사하기 좋은 수타 소바 전문점입니다.',
+    mapQuery: '手打ちそばやぶ金 大名 福岡'
+  },
+  {
+    id: 'rest-hakko',
+    route: '1일차 · 나카스/텐진/오호리',
+    tag: '1일차 점심 · 오호리공원 인접',
+    name: '핫코 쇼쿠도 (HAKKO食堂)',
+    menu: '고등어·돼지고기·닭날개 누카다키 정식 (오테몬 3-2-26)',
+    price: '점심 1,000~1,999엔 내외',
+    note: '월·일 휴무 · 오호리코엔역 4번 출구 도보 약 2분 거리로 12/18(금) 일정 및 오호리공원 산책과 동선이 잘 맞습니다.',
+    mapQuery: 'HAKKO食堂 福岡 大濠公園'
+  },
+  {
+    id: 'rest-yoshida',
+    route: '1일차 · 나카스/텐진/오호리',
+    tag: '1일차 점심 · 든든한 식사',
+    name: '돈카츠 요시다 (とんかつ よしだ)',
+    menu: '저온 조리 돈카츠 (게고 2-18-13)',
+    price: '점심 2,000~2,999엔 내외',
+    note: '화·수 휴무 · 아카사카역 도보 약 6분 거리로 클리닉·오호리 이동 전 든든한 점심을 원할 때 추천합니다.',
+    mapQuery: 'とんかつ よしだ 今泉 警固 福岡'
+  },
+  {
+    id: 'rest-dazaifu',
+    route: '2일차 · 다자이후/하카타역',
+    tag: '2일차 낮 · 다자이후 참배길',
+    name: '다자이후 참배길 간식·명란 요리 (후쿠야 다자이후점·카사노야·테라다야)',
+    menu: '우메가에모치, 명란차즈케 등 참배길 간식·정식',
+    price: '간식·식사 500~2,000엔 내외',
+    note: '다자이후 텐만구 참배길 산책 중 가볍게 즐기기 좋으며, 카사노야·테라다야 등 참배길 일대 찻집·식당과 함께 둘러보기 편합니다.',
+    mapQuery: '太宰府天満宮 参道 福岡'
+  },
+  {
+    id: 'rest-hakata-motsu',
+    route: '2일차 · 다자이후/하카타역',
+    tag: '2일차 저녁 · 하카타역 쇼핑·저녁',
+    name: '하카타 모츠나베 마에다야 하카타점 · 에치고야 · 오오야마',
+    menu: '모츠나베(소곱창 전골), 참깨 고등어, 명란 요리',
+    price: '저녁 2,000~3,999엔 내외',
+    note: '12/19(토) 다자이후 관광 후 하카타역 이동 동선에 맞춰 저녁 식사와 쇼핑을 함께하기 좋은 하카타역 주변 대표 맛집들입니다.',
+    mapQuery: '博多もつ鍋 前田屋 博多店'
+  },
+  {
+    id: 'rest-day3-return',
+    route: '3일차 · 공항·귀국 동선',
+    tag: '3일차 조식 & KE792 귀국 동선',
+    name: '더 로얄 파크 캔버스 후쿠오카 나카스 조식 → 공항 이동',
+    menu: '호텔 조식 후 나카스 → 후쿠오카공항 이동',
+    price: '숙소 조식 포함 · 이동 중심',
+    note: '3일차(12/20)에는 호텔 조식 후 체크아웃하고, 마운자로 펜 보냉백(기내) 및 100ml 초과 젤 아이스팩(위탁) 분리 상태를 확인한 뒤 여유롭게 공항 및 KE792 귀국편으로 이동하세요.',
+    mapQuery: 'The Royal Park Canvas Fukuoka Nakasu'
+  }
+];
+
+let appState = {
+  flight: {
+    depFlightNo: 'KE787',
+    retFlightNo: 'KE792',
+    pnr: 'F5PXRN',
+    depTime: '07:45 → 09:15',
+    retTime: '13:45 → 15:10'
+  },
+  selectedDay: 1,
+  completedSteps: {},
+  activeRoute: '전체',
+  favorites: [],
+  customRestaurants: [],
+  dayNotes: {
+    1: ['공항 1층 승강장→나카스 숙소 택시 이동(약 ¥1,800~2,500) 후 캐리어 보관, 점심 식사 및 14:15·14:45 폰타나 클리닉 텐진(총 2명) 방문, 이어 오호리공원 산책'],
+    2: ['호텔 조식 후 다자이후 관광, 오후 하카타역 이동 & 쇼핑·저녁'],
+    3: ['호텔 조식 및 체크아웃 후 공항 이동 & KE792 귀국', DAY3_ADVISORY_NOTE]
+  },
+  checklist: DEFAULT_CHECKLIST.map(i => ({ ...i })),
+  activeCat: '전체',
+  fx: { rate: 920, jpy: 5000, krw: 46000 }
+};
+
+let toastTimer = null;
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastMessage').textContent = message;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2400);
+}
+
+function openConfirm(title, desc, onConfirm) {
+  const modal = document.getElementById('confirmModal');
+  document.getElementById('confirmTitle').textContent = title;
+  document.getElementById('confirmDesc').textContent = desc;
+  modal.classList.add('open');
+
+  const okBtn = document.getElementById('confirmOk');
+  const cancelBtn = document.getElementById('confirmCancel');
+
+  const cleanup = () => {
+    modal.classList.remove('open');
+    okBtn.onclick = null;
+    cancelBtn.onclick = null;
+  };
+
+  cancelBtn.onclick = cleanup;
+  okBtn.onclick = () => {
+    cleanup();
+    onConfirm();
+  };
+}
+
+function openPhraseModal(tag, jpText, subText) {
+  const modal = document.getElementById('phraseModal');
+  document.getElementById('phraseModalTag').textContent = tag;
+  document.getElementById('phraseModalTitle').textContent = jpText;
+  document.getElementById('phraseModalSub').textContent = subText;
+  document.getElementById('phraseModalCopyBtn').onclick = () => {
+    copyTextSafe(jpText, '일본어 문장을 복사했습니다.');
+  };
+  modal.classList.add('open');
+}
+
+function closePhraseModal() {
+  const modal = document.getElementById('phraseModal');
+  if (modal) modal.classList.remove('open');
+}
+
+function copyTextSafe(text, successMsg) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+  } else {
+    fallbackCopy(text, successMsg);
+  }
+}
+
+function fallbackCopy(text, successMsg) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast(successMsg);
+  } catch (e) {
+    showToast('복사에 실패했습니다.');
+  }
+  document.body.removeChild(ta);
+}
+
+function saveAppState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  } catch (err) {
+    console.error('Failed to save state:', err);
+  }
+}
+
+function loadAppState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      appState = {
+        ...appState,
+        ...parsed,
+        flight: { ...appState.flight, ...(parsed.flight || {}) },
+        dayNotes: { ...appState.dayNotes, ...(parsed.dayNotes || {}) },
+        completedSteps: { ...(parsed.completedSteps || {}) },
+        favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
+        customRestaurants: Array.isArray(parsed.customRestaurants) ? parsed.customRestaurants : [],
+        fx: { ...appState.fx, ...(parsed.fx || {}) },
+        checklist:
+          Array.isArray(parsed.checklist) && parsed.checklist.length
+            ? parsed.checklist
+            : DEFAULT_CHECKLIST.map(i => ({ ...i }))
+      };
+    }
+  } catch (err) {
+    console.error('Failed to load state:', err);
+  }
+
+  if (!appState.flight.pnr) appState.flight.pnr = 'F5PXRN';
+  if (!appState.flight.depFlightNo) appState.flight.depFlightNo = 'KE787';
+  if (!appState.flight.retFlightNo) appState.flight.retFlightNo = 'KE792';
+
+  const existingIds = new Set(appState.checklist.map(i => i.id));
+  DEFAULT_CHECKLIST.forEach(defItem => {
+    if (!existingIds.has(defItem.id)) {
+      appState.checklist.push({ ...defItem });
+    }
+  });
+
+  if (!Array.isArray(appState.dayNotes[3])) {
+    appState.dayNotes[3] = ['호텔 조식 및 체크아웃 후 공항 이동 & KE792 귀국', DAY3_ADVISORY_NOTE];
+  } else if (!appState.dayNotes[3].some(n => n.includes('마운자로'))) {
+    appState.dayNotes[3].push(DAY3_ADVISORY_NOTE);
+  }
+}
+
+function updateDDay() {
+  const now = new Date();
+  const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const depUtc = Date.UTC(2026, 11, 18);
+  const retUtc = Date.UTC(2026, 11, 20);
+  const diffDays = Math.round((depUtc - todayUtc) / (1000 * 60 * 60 * 24));
+  const el = document.getElementById('ddayValue');
+
+  if (diffDays > 0) {
+    el.textContent = `D-${diffDays}`;
+  } else if (diffDays === 0) {
+    el.textContent = 'D-DAY!';
+  } else if (todayUtc <= retUtc) {
+    el.textContent = '여행 중';
+  } else {
+    el.textContent = '여행 완료';
+  }
+}
+
+function syncFlightUI() {
+  const depNo = (appState.flight.depFlightNo || 'KE787').trim() || 'KE787';
+  const retNo = (appState.flight.retFlightNo || 'KE792').trim() || 'KE792';
+  const pnr = (appState.flight.pnr || 'F5PXRN').trim() || 'F5PXRN';
+  const depTime = (appState.flight.depTime || '07:45 → 09:15').trim();
+  const retTime = (appState.flight.retTime || '13:45 → 15:10').trim();
+
+  document.getElementById('depFlightInput').value = depNo;
+  document.getElementById('retFlightInput').value = retNo;
+  document.getElementById('depTimeInput').value = depTime;
+  document.getElementById('retTimeInput').value = retTime;
+
+  document.getElementById('depFlightBadge').textContent = depNo;
+  document.getElementById('retFlightBadge').textContent = retNo;
+  document.getElementById('depTimeDisplay').textContent = depTime || '시간 미입력';
+  document.getElementById('retTimeDisplay').textContent = retTime || '시간 미입력';
+  document.getElementById('legendDepCode').textContent = depNo;
+  document.getElementById('legendRetCode').textContent = retNo;
+  document.getElementById('pnrCodeText').textContent = pnr;
+  document.getElementById('heroDepSummary').textContent = depTime ? `${depNo} · ${depTime}` : depNo;
+  document.getElementById('heroRetSummary').textContent = retTime ? `${retNo} · ${retTime}` : retNo;
+}
+
+function copyPnrCode() {
+  const pnr = (appState.flight.pnr || 'F5PXRN').trim();
+  copyTextSafe(pnr, `항공 예약번호 ${pnr}를 복사했습니다.`);
+}
+
+function saveFlightDetails() {
+  appState.flight.depFlightNo = document.getElementById('depFlightInput').value.trim().toUpperCase() || 'KE787';
+  appState.flight.retFlightNo = document.getElementById('retFlightInput').value.trim().toUpperCase() || 'KE792';
+  appState.flight.depTime = document.getElementById('depTimeInput').value.trim();
+  appState.flight.retTime = document.getElementById('retTimeInput').value.trim();
+  saveAppState();
+  syncFlightUI();
+  renderTimeline();
+  document.getElementById('flightSaveStatus').textContent = '저장 완료';
+  setTimeout(() => {
+    document.getElementById('flightSaveStatus').textContent = '';
+  }, 2200);
+  showToast('대한항공 편명 및 시각이 저장되었습니다.');
+}
+
+function jumpToDay(day) {
+  selectDay(day);
+  const sec = document.getElementById('sec-schedule');
+  if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderDecemberCalendar() {
+  const grid = document.getElementById('calendarGrid');
+  grid.innerHTML = '';
+
+  const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
+  weekdays.forEach((label, idx) => {
+    const cell = document.createElement('div');
+    let cls = 'cal-weekday';
+    if (idx === 0) cls += ' sun';
+    else if (idx === 6) cls += ' sat';
+    cell.className = cls;
+    cell.textContent = label;
+    grid.appendChild(cell);
+  });
+
+  // Dec 1, 2026 is Tuesday (index 2); December has 31 days
+  const startWeekday = 2;
+  const daysInDec = 31;
+  const tripDayMap = { 18: 1, 19: 2, 20: 3 };
+
+  for (let i = 0; i < startWeekday; i++) {
+    const spacer = document.createElement('div');
+    spacer.className = 'cal-cell';
+    grid.appendChild(spacer);
+  }
+
+  for (let d = 1; d <= daysInDec; d++) {
+    const dayIdx = tripDayMap[d];
+    const isTrip = Boolean(dayIdx);
+    const isActive = isTrip && appState.selectedDay === dayIdx;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+
+    if (isTrip) {
+      btn.className = `cal-cell trip-day${isActive ? ' active' : ''}`;
+      btn.innerHTML = `<span>${d}</span><span class="cal-dot"></span>`;
+      btn.onclick = () => selectDay(dayIdx);
+      btn.setAttribute('aria-label', `2026년 12월 ${d}일 (${dayIdx}일차)`);
+    } else {
+      const dow = (startWeekday + d - 1) % 7;
+      let cls = 'cal-cell';
+      if (dow === 0) cls += ' sun';
+      else if (dow === 6) cls += ' sat';
+      btn.className = cls;
+      btn.textContent = d;
+      btn.disabled = true;
+    }
+
+    grid.appendChild(btn);
+  }
+}
+
+function getScheduleItems() {
+  const depNo = appState.flight.depFlightNo || 'KE787';
+  const retNo = appState.flight.retFlightNo || 'KE792';
+  const pnr = appState.flight.pnr || 'F5PXRN';
+  const depT = appState.flight.depTime ? ` (${appState.flight.depTime})` : '';
+  const retT = appState.flight.retTime ? ` (${appState.flight.retTime})` : '';
+
+  return {
+    1: [
+      {
+        id: 'd1-1',
+        time: `오전 · 대한항공 ${depNo}${depT}`,
+        title: `${depNo} 입국 (예약번호 ${pnr}) & 공항→호텔 택시 이동`,
+        desc: `대한항공 ${depNo}(예약번호 ${pnr}) 입국 후 국제선 1층 도착 로비 앞 택시 승강장에서 택시 탑승(자동문). 약 15~20분 소요, 예상 요금 약 ¥1,800~¥2,500(현금·카드 가능).`,
+        mapQuery: 'Fukuoka Airport International Terminal',
+        highlight: false
+      },
+      {
+        id: 'd1-2',
+        time: '숙소 경유 · 캐리어 보관',
+        title: '더 로얄 파크 캔버스 후쿠오카 나카스 캐리어 보관',
+        desc: '프런트에서 「チェックイン前に荷物を預かっていただけますか？」(체크인 마에니 니모츠오 아즈캇테 이타다케마스카?) 회화를 활용해 캐리어를 맡기고 가벼운 차림으로 이동합니다.',
+        mapQuery: 'The Royal Park Canvas Fukuoka Nakasu',
+        highlight: false
+      },
+      {
+        id: 'd1-3',
+        time: '점심 시간',
+        title: '점심 식사 (나카스 · 텐진 · 오호리 동선)',
+        desc: '테우치 소바 야부킨, 핫코 쇼쿠도, 돈카츠 요시다 등 클리닉 이동 동선에 맞춘 점심 식사를 즐깁니다.',
+        mapQuery: 'Tenjin Fukuoka',
+        highlight: false
+      },
+      {
+        id: 'd1-4',
+        time: '14:15 · 14:45 (총 2명 예약)',
+        title: '병원 예약 · 후쿠오카 폰타나 클리닉 텐진 (FONTANA CLINIC 天神 · 총 2명)',
+        desc: '주소: 福岡県福岡市中央区今泉1-18-23 2층 (호텔에서 도보 15~20분 / 버스 10~15분 · 「今泉一丁目」 하차 도보 1분). 1차 14:15 / 2차 14:45 순차 예약 — 2명 모두 여권·예약내역 지참 및 사전 문진 확인.',
+        mapQuery: '福岡県福岡市中央区今泉1-18-23 FONTANA CLINIC',
+        highlight: true
+      },
+      {
+        id: 'd1-5',
+        time: '오후 산책',
+        title: '오호리공원 산책',
+        desc: '클리닉 일정 후 오호리공원 연못 주변 산책로를 따라 여유롭게 걸으며 오후 시간을 보냅니다.',
+        mapQuery: 'Ohori Park Fukuoka',
+        highlight: false
+      },
+      {
+        id: 'd1-6',
+        time: '저녁 · 숙소 복귀',
+        title: '숙소 체크인 및 나카스 저녁 시간',
+        desc: '더 로얄 파크 캔버스 후쿠오카 나카스로 돌아와 체크인하고 나카스 주변에서 저녁 식사 및 휴식을 취합니다.',
+        mapQuery: 'Nakasu Fukuoka',
+        highlight: false
+      }
+    ],
+    2: [
+      {
+        id: 'd2-1',
+        time: '아침 · 호텔 조식',
+        title: '호텔 조식',
+        desc: '더 로얄 파크 캔버스 후쿠오카 나카스에서 호텔 조식으로 하루를 시작합니다.',
+        mapQuery: 'The Royal Park Canvas Fukuoka Nakasu',
+        highlight: false
+      },
+      {
+        id: 'd2-2',
+        time: '오전~낮 · 다자이후',
+        title: '다자이후 관광 (다자이후 텐만구 & 참배길)',
+        desc: '다자이후로 이동해 다자이후 텐만구와 참배길 주변을 둘러보며 우메가에모치 등 산책과 간식을 즐깁니다.',
+        mapQuery: 'Dazaifu Tenmangu Fukuoka',
+        highlight: false
+      },
+      {
+        id: 'd2-3',
+        time: '오후~저녁 · 하카타역',
+        title: '하카타역 이동 & 쇼핑·저녁',
+        desc: '하카타역으로 이동해 쇼핑과 모츠나베 저녁 식사를 마친 뒤 더 로얄 파크 캔버스 후쿠오카 나카스로 돌아옵니다.',
+        mapQuery: 'Hakata Station Fukuoka',
+        highlight: false
+      }
+    ],
+    3: [
+      {
+        id: 'd3-1',
+        time: '아침 · 호텔 조식 & 체크아웃',
+        title: '호텔 조식 & 체크아웃 (마운자로 펜·아이스팩 분리)',
+        desc: '호텔 조식 후 체크아웃 직전 호텔 냉장고에서 꺼낸 마운자로 펜을 보냉백에 넣어 기내 수하물로 챙기고, 100ml 초과 젤 타입 아이스팩은 위탁수하물로 분리합니다.',
+        mapQuery: 'The Royal Park Canvas Fukuoka Nakasu',
+        highlight: true
+      },
+      {
+        id: 'd3-2',
+        time: `오전~오후 · 대한항공 ${retNo}${retT}`,
+        title: `후쿠오카 공항 이동 & ${retNo} 귀국 (예약번호 ${pnr})`,
+        desc: `후쿠오카 공항으로 이동해 위탁수하물(아이스팩 분리) 접수 및 출국 수속 후 대한항공 ${retNo}(예약번호 ${pnr})편 기내 수하물로 마운자로 펜을 소지해 귀국합니다.`,
+        mapQuery: 'Fukuoka Airport International Terminal',
+        highlight: false
+      }
+    ]
+  };
+}
+
+function selectDay(day) {
+  appState.selectedDay = day;
+  saveAppState();
+
+  document.querySelectorAll('.day-tab').forEach(btn => {
+    btn.classList.toggle('active', Number(btn.dataset.day) === day);
+  });
+
+  const dateLabels = { 1: '12/18(금)', 2: '12/19(토)', 3: '12/20(일)' };
+  document.getElementById('dayNoteHeading').textContent = `${dateLabels[day]} 나만의 일정 메모`;
+
+  const advisoryBox = document.getElementById('day3AdvisoryBox');
+  if (advisoryBox) {
+    advisoryBox.style.display = day === 3 ? 'block' : 'none';
+  }
+
+  renderDecemberCalendar();
+  renderTimeline();
+  renderDayNotes();
+}
+
+function toggleStepDone(stepId) {
+  appState.completedSteps[stepId] = !appState.completedSteps[stepId];
+  saveAppState();
+  renderTimeline();
+}
+
+function renderTimeline() {
+  const list = document.getElementById('timelineList');
+  const items = getScheduleItems()[appState.selectedDay] || [];
+
+  const doneCount = items.filter(i => appState.completedSteps[i.id]).length;
+  const pill = document.getElementById('dayProgressPill');
+  if (pill) {
+    pill.textContent = `완료 ${doneCount} / ${items.length}`;
+  }
+
+  list.innerHTML = items
+    .map(item => {
+      const isDone = Boolean(appState.completedSteps[item.id]);
+      const cls = `timeline-item${item.highlight ? ' highlight' : ''}${isDone ? ' completed' : ''}`;
+      return `
+        <article class="${cls}">
+          <span class="timeline-marker" aria-hidden="true"></span>
+          <div class="timeline-head">
+            <div class="timeline-time">${escapeHtml(item.time)}</div>
+            <div class="timeline-actions">
+              <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}" target="_blank" rel="noopener noreferrer" class="timeline-map-chip">
+                <i class="fa-solid fa-map-pin"></i> 지도
+              </a>
+              <button type="button" class="timeline-done-btn${isDone ? ' is-done' : ''}" onclick="toggleStepDone('${item.id}')">
+                <i class="fa-solid ${isDone ? 'fa-check' : 'fa-circle-check'}"></i> ${isDone ? '완료됨' : '체크'}
+              </button>
+            </div>
+          </div>
+          <h3 class="timeline-title">${escapeHtml(item.title)}</h3>
+          <p class="timeline-desc">${escapeHtml(item.desc)}</p>
+        </article>
+      `;
+    })
+    .join('');
+}
+
+function renderDayNotes() {
+  const ul = document.getElementById('dayNoteList');
+  const notes = appState.dayNotes[appState.selectedDay] || [];
+
+  if (!notes.length) {
+    ul.innerHTML = '<li style="font-size:0.8rem; color:var(--ink-muted); font-style:italic;">등록된 일자별 메모가 없습니다.</li>';
+    return;
+  }
+
+  ul.innerHTML = notes
+    .map(
+      (note, idx) => `
+      <li class="day-note-item">
+        <span>${escapeHtml(note)}</span>
+        <button type="button" class="btn-icon-remove" onclick="removeDayNote(${idx})" title="삭제" aria-label="메모 삭제">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </li>
+    `
+    )
+    .join('');
+}
+
+function addDayNote() {
+  const input = document.getElementById('dayNoteInput');
+  const text = input.value.trim();
+  if (!text) return;
+  if (!appState.dayNotes[appState.selectedDay]) {
+    appState.dayNotes[appState.selectedDay] = [];
+  }
+  appState.dayNotes[appState.selectedDay].push(text);
+  input.value = '';
+  saveAppState();
+  renderDayNotes();
+  showToast('일정 메모가 추가되었습니다.');
+}
+
+function removeDayNote(index) {
+  appState.dayNotes[appState.selectedDay].splice(index, 1);
+  saveAppState();
+  renderDayNotes();
+  showToast('메모가 삭제되었습니다.');
+}
+
+function getAllRestaurants() {
+  return [...DEFAULT_RESTAURANTS, ...(appState.customRestaurants || [])];
+}
+
+function setRestaurantRoute(route) {
+  appState.activeRoute = route;
+  saveAppState();
+
+  document.querySelectorAll('#sec-restaurants .filter-pill').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.route === route);
+  });
+
+  renderRestaurants();
+}
+
+function toggleFavoriteSpot(id) {
+  const idx = appState.favorites.indexOf(id);
+  if (idx >= 0) {
+    appState.favorites.splice(idx, 1);
+    showToast('찜 목록에서 제외했습니다.');
+  } else {
+    appState.favorites.push(id);
+    showToast('가고 싶은 맛집으로 찜했습니다.');
+  }
+  saveAppState();
+  renderRestaurants();
+}
+
+function deleteCustomSpot(id) {
+  appState.customRestaurants = appState.customRestaurants.filter(r => r.id !== id);
+  appState.favorites = appState.favorites.filter(fid => fid !== id);
+  saveAppState();
+  renderRestaurants();
+  showToast('추가한 맛집을 삭제했습니다.');
+}
+
+function toggleAddSpotPanel() {
+  const panel = document.getElementById('addSpotPanel');
+  panel.classList.toggle('hidden');
+  if (!panel.classList.contains('hidden')) {
+    document.getElementById('spotNameInput').focus();
+  }
+}
+
+function handleAddCustomSpot(event) {
+  event.preventDefault();
+  const name = document.getElementById('spotNameInput').value.trim();
+  if (!name) return;
+  const route = document.getElementById('spotRouteSelect').value;
+  const menu = document.getElementById('spotMenuInput').value.trim() || '추천 메뉴 메모';
+  const price = document.getElementById('spotPriceInput').value.trim() || '현지 가격 참고';
+  const note = document.getElementById('spotNoteInput').value.trim() || '내가 추가한 후쿠오카 맛집';
+
+  appState.customRestaurants.push({
+    id: 'custom-' + Date.now(),
+    route,
+    tag: '내 추가 맛집',
+    name,
+    menu,
+    price,
+    note,
+    mapQuery: `${name} Fukuoka`,
+    isCustom: true
+  });
+
+  event.target.reset();
+  document.getElementById('addSpotPanel').classList.add('hidden');
+  saveAppState();
+  renderRestaurants();
+  showToast('새로운 맛집이 추가되었습니다.');
+}
+
+function renderRestaurants() {
+  const grid = document.getElementById('restaurantGrid');
+  if (!grid) return;
+
+  const allItems = getAllRestaurants();
+  const favBadge = document.getElementById('favCountBadge');
+  if (favBadge) favBadge.textContent = appState.favorites.length;
+
+  let items = allItems;
+  if (appState.activeRoute === '찜한 곳') {
+    items = allItems.filter(item => appState.favorites.includes(item.id));
+  } else if (appState.activeRoute !== '전체') {
+    items = allItems.filter(item => item.route === appState.activeRoute);
+  }
+
+  if (!items.length) {
+    grid.innerHTML =
+      '<div style="grid-column:1/-1; text-align:center; padding:32px 12px; font-size:0.86rem; color:var(--ink-muted);">표시할 음식점이 없습니다. 마음에 드는 식당의 하트(찜)를 눌러 저장해 보세요.</div>';
+    return;
+  }
+
+  grid.innerHTML = items
+    .map(item => {
+      const isFav = appState.favorites.includes(item.id);
+      return `
+        <article class="restaurant-card">
+          <div>
+            <div class="rest-top">
+              <span class="pill pill-vermilion">${escapeHtml(item.tag)}</span>
+              <span class="rest-price">${escapeHtml(item.price)}</span>
+            </div>
+            <h3 class="rest-name">${escapeHtml(item.name)}</h3>
+            <div class="rest-menu">
+              <i class="fa-solid fa-bowl-food"></i>${escapeHtml(item.menu)}
+            </div>
+            <p class="rest-note">${escapeHtml(item.note)}</p>
+          </div>
+          <div class="rest-footer">
+            <span class="rest-route-label">${escapeHtml(item.route)}</span>
+            <div class="rest-actions">
+              <button type="button" class="btn-fav${isFav ? ' active' : ''}" onclick="toggleFavoriteSpot('${item.id}')">
+                <i class="fa-${isFav ? 'solid' : 'regular'} fa-heart"></i> ${isFav ? '찜됨' : '찜'}
+              </button>
+              <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+                <i class="fa-solid fa-map-pin"></i> 지도
+              </a>
+              ${
+                item.isCustom
+                  ? `<button type="button" class="btn-icon-remove" onclick="deleteCustomSpot('${item.id}')" title="삭제"><i class="fa-solid fa-trash-can"></i></button>`
+                  : ''
+              }
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+}
+
+function setChecklistCategory(cat) {
+  appState.activeCat = cat;
+  saveAppState();
+  document.querySelectorAll('.cat-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.cat === cat);
+  });
+  renderChecklist();
+}
+
+function renderChecklist() {
+  const total = appState.checklist.length;
+  const doneCount = appState.checklist.filter(item => item.done).length;
+  const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+  document.getElementById('checklistProgressText').textContent = `${doneCount} / ${total} (${pct}%)`;
+  document.getElementById('checklistProgressBar').style.width = `${pct}%`;
+
+  const filtered =
+    appState.activeCat === '전체'
+      ? appState.checklist
+      : appState.checklist.filter(item => item.cat === appState.activeCat);
+
+  const ul = document.getElementById('checklistItems');
+  if (!filtered.length) {
+    ul.innerHTML =
+      '<li style="font-size:0.82rem; color:var(--ink-muted); font-style:italic; text-align:center; padding:18px 0;">해당 카테고리에 준비물이 없습니다.</li>';
+    return;
+  }
+
+  ul.innerHTML = filtered
+    .map(
+      item => `
+      <li class="check-item${item.done ? ' done' : ''}">
+        <label class="check-label">
+          <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')" />
+          <span class="check-text">${escapeHtml(item.text)}</span>
+        </label>
+        <span class="check-cat-tag">${escapeHtml(item.cat)}</span>
+        <button type="button" class="btn-icon-remove" onclick="deleteChecklistItem('${item.id}')" title="삭제" aria-label="항목 삭제">
+          <i class="fa-solid fa-trash-can" style="font-size:0.78rem;"></i>
+        </button>
+      </li>
+    `
+    )
+    .join('');
+}
+
+function toggleChecklistItem(id) {
+  const item = appState.checklist.find(i => i.id === id);
+  if (!item) return;
+  item.done = !item.done;
+  saveAppState();
+  renderChecklist();
+}
+
+function handleAddChecklist(event) {
+  event.preventDefault();
+  const textInput = document.getElementById('newCheckText');
+  const catSelect = document.getElementById('newCheckCat');
+  const text = textInput.value.trim();
+  if (!text) return;
+
+  appState.checklist.push({
+    id: 'item-' + Date.now(),
+    text,
+    cat: catSelect.value,
+    done: false
+  });
+  textInput.value = '';
+  saveAppState();
+  renderChecklist();
+  showToast('준비물이 추가되었습니다.');
+}
+
+function deleteChecklistItem(id) {
+  appState.checklist = appState.checklist.filter(i => i.id !== id);
+  saveAppState();
+  renderChecklist();
+  showToast('준비물이 삭제되었습니다.');
+}
+
+function confirmResetChecklist() {
+  openConfirm(
+    '준비물 목록 초기화',
+    '체크 내역과 추가한 항목을 지우고 전체 기본 준비물 목록(16개 항목)으로 되돌릴까요?',
+    () => {
+      appState.checklist = DEFAULT_CHECKLIST.map(i => ({ ...i }));
+      saveAppState();
+      renderChecklist();
+      showToast('전체 기본 준비물 목록으로 초기화되었습니다.');
+    }
+  );
+}
+
+function applyFxPreset(jpyAmount) {
+  document.getElementById('jpyInput').value = jpyAmount;
+  convertCurrency('jpy');
+}
+
+function convertCurrency(source) {
+  const rateInput = document.getElementById('fxRateInput');
+  const jpyInput = document.getElementById('jpyInput');
+  const krwInput = document.getElementById('krwInput');
+
+  const rate = Math.max(1, Number(rateInput.value) || 920);
+  if (source === 'krw') {
+    const krw = Number(krwInput.value) || 0;
+    const jpy = Math.round((krw / rate) * 100);
+    jpyInput.value = jpy;
+    appState.fx = { rate, jpy, krw };
+  } else {
+    const jpy = Number(jpyInput.value) || 0;
+    const krw = Math.round((jpy / 100) * rate);
+    krwInput.value = krw;
+    appState.fx = { rate, jpy, krw };
+  }
+
+  saveAppState();
+  document.getElementById('fxSummaryText').textContent = `¥${Number(
+    jpyInput.value || 0
+  ).toLocaleString()} → 약 ₩${Number(krwInput.value || 0).toLocaleString()}`;
+}
+
+function initScrollSpy() {
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  const sections = navLinks
+    .map(link => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  if (!('IntersectionObserver' in window) || !sections.length) return;
+
+  const observer = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = '#' + entry.target.id;
+          navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
+        }
+      });
+    },
+    { rootMargin: '-25% 0px -65% 0px' }
+  );
+
+  sections.forEach(sec => observer.observe(sec));
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadAppState();
+  updateDDay();
+  syncFlightUI();
+
+  document.getElementById('fxRateInput').value = appState.fx.rate ?? 920;
+  document.getElementById('jpyInput').value = appState.fx.jpy ?? 5000;
+  document.getElementById('krwInput').value = appState.fx.krw ?? 46000;
+  convertCurrency('jpy');
+
+  setChecklistCategory(appState.activeCat || '전체');
+  setRestaurantRoute(appState.activeRoute || '전체');
+  selectDay(appState.selectedDay || 1);
+  initScrollSpy();
+
+  document.getElementById('dayNoteInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') addDayNote();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closePhraseModal();
+  });
+});

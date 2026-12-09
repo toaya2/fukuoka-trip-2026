@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2박 3일 후쿠오카 여행 일정</title>
+  <meta name="description" content="2026년 12월 18일(금)~20일(일) 성인 남자 3명 후쿠오카 2박 3일 여행 일정 — 대한항공 KE787/KE792, 공항-호텔 택시 이동, 더 로얄 파크 캔버스 후쿠오카 나카스, 폰타나 클리닉 텐진(2명 · 14:15, 14:45), 오호리공원, 다자이후, 하카타역" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMessage">저장되었습니다.</span>
+  </div>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-box">
+      <h3 id="confirmTitle">확인</h3>
+      <p id="confirmDesc">진행하시겠습니까?</p>
+      <div class="modal-actions">
+        <button id="confirmCancel" type="button" class="btn-secondary">취소</button>
+        <button id="confirmOk" type="button" class="btn-primary btn-accent-vermilion">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-size Japanese Phrase Show Modal (for Taxi Driver / Hotel Desk) -->
+  <div id="phraseModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="phraseModalTitle" onclick="if(event.target===this) closePhraseModal()">
+    <div class="phrase-modal-box">
+      <div id="phraseModalTag" class="phrase-modal-tag">직원·기사님 제시용</div>
+      <div id="phraseModalTitle" class="phrase-modal-jp"></div>
+      <div id="phraseModalSub" class="phrase-modal-sub"></div>
+      <div style="display:flex; justify-content:center; gap:10px;">
+        <button id="phraseModalCopyBtn" type="button" class="btn-secondary">
+          <i class="fa-regular fa-copy"></i> 일본어 복사
+        </button>
+        <button type="button" class="btn-primary" onclick="closePhraseModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Sticky Navigation -->
+  <nav class="site-nav" aria-label="주요 섹션 이동">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-brand">
+        <span class="brand-mark"><i class="fa-solid fa-torii-gate"></i></span>
+        <span>
+          2박 3일 후쿠오카 여행 일정
+          <span class="brand-sub">2026.12.18 – 12.20</span>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#sec-booking" class="nav-link active">항공 · 숙소</a>
+        <a href="#sec-day1-guide" class="nav-link">택시 · 일본어</a>
+        <a href="#sec-clinic-route" class="nav-link">클리닉 동선</a>
+        <a href="#sec-schedule" class="nav-link">캘린더 &amp; 일정</a>
+        <a href="#sec-ohori" class="nav-link">오호리 볼거리</a>
+        <a href="#sec-restaurants" class="nav-link">동선별 맛집</a>
+        <a href="#sec-weather" class="nav-link">날씨 · 옷차림</a>
+        <a href="#sec-tools" class="nav-link">체크리스트 &amp; 환율</a>
+      </div>
+
+      <button type="button" class="btn-print" onclick="window.print()">
+        <i class="fa-solid fa-print"></i> 인쇄 / PDF
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
+  <header id="top" class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="container hero-content">
+      <div>
+        <div class="hero-eyebrow">
+          <i class="fa-regular fa-snowflake"></i>
+          <span>2026.12.18(금) – 12.20(일) · 성인 남자 총 3명</span>
+        </div>
+
+        <h1 class="hero-title" style="margin-bottom:0;">
+          2박 3일 후쿠오카 여행 일정
+        </h1>
+      </div>
+
+      <!-- Live D-Day & Boarding Summary -->
+      <aside class="hero-card" aria-label="출발 카운트다운 및 여행 요약">
+        <div class="hero-card-top">
+          <div>
+            <div class="dday-label">DEPARTURE COUNTDOWN</div>
+            <div id="ddayValue" class="dday-value">D-8</div>
+          </div>
+          <div class="hero-date-pill">
+            2026.12.18 (금)<br />– 12.20 (일)
+          </div>
+        </div>
+
+        <div class="hero-meta-list">
+          <div class="hero-meta-row">
+            <span>여행 인원</span>
+            <strong>성인 남자 총 3명</strong>
+          </div>
+          <div class="hero-meta-row">
+            <span>가는 편 (12/18)</span>
+            <strong id="heroDepSummary" class="font-mono-code">KE787 · 07:45 → 09:15</strong>
+          </div>
+          <div class="hero-meta-row">
+            <span>오는 편 (12/20)</span>
+            <strong id="heroRetSummary" class="font-mono-code">KE792 · 13:45 → 15:10</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- 3-Day Visual Quick-Jump Highlights -->
+  <section class="highlights-strip" aria-label="일자별 코스 바로가기">
+    <div class="container">
+      <div class="highlights-grid">
+        <button type="button" class="highlight-card" onclick="jumpToDay(1)">
+          <div class="highlight-thumb" style="background-image: url('assets/ohori-park.jpg');">
+            <span class="highlight-day-tag">DAY 01 · 12/18 (금)</span>
+          </div>
+          <div class="highlight-body">
+            <h3>나카스 · 폰타나 클리닉(2명) · 오호리공원</h3>
+            <p>KE787 입국 → 공항 택시 이동 → 숙소 캐리어 보관 → 점심 → 14:15·14:45 클리닉 → 오호리공원</p>
+          </div>
+        </button>
+
+        <button type="button" class="highlight-card" onclick="jumpToDay(2)">
+          <div class="highlight-thumb" style="background-image: url('assets/dazaifu-shrine.jpg');">
+            <span class="highlight-day-tag">DAY 02 · 12/19 (토)</span>
+          </div>
+          <div class="highlight-body">
+            <h3>다자이후 텐만구 · 하카타역</h3>
+            <p>호텔 조식 → 다자이후 참배길 산책 &amp; 간식 → 하카타역 이동, 쇼핑 &amp; 모츠나베 저녁</p>
+          </div>
+        </button>
+
+        <button type="button" class="highlight-card" onclick="jumpToDay(3)">
+          <div class="highlight-thumb day3-visual">
+            <div class="day3-flight-art">
+              <span>FUK</span>
+              <i class="fa-solid fa-plane-departure"></i>
+              <span>ICN</span>
+            </div>
+            <span class="highlight-day-tag">DAY 03 · 12/20 (일)</span>
+          </div>
+          <div class="highlight-body">
+            <h3>호텔 조식 · 체크아웃 · KE792 귀국</h3>
+            <p>조식 &amp; 체크아웃 → 마운자로 펜 보냉백(기내) · 젤 아이스팩(위탁) 분리 → 공항 출국</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- 1. BOOKING SUMMARY (FLIGHT & HOTEL) -->
+    <section id="sec-booking" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">RESERVATION SUMMARY</span>
+          <h2 class="section-title">예약 요약 (항공 · 숙소)</h2>
+        </div>
+        <p class="section-subtitle">대한항공 편명(KE787 / KE792), 예약번호(F5PXRN) 및 숙소·병원 핵심 정보를 관리합니다.</p>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- Flight Card -->
+        <article class="card">
+          <div class="card-tag-row">
+            <span class="pill pill-indigo"><i class="fa-solid fa-plane"></i> FLIGHT · 대한항공</span>
+            <span class="pill pill-pine"><i class="fa-solid fa-check"></i> 예약완료 · F5PXRN</span>
+          </div>
+
+          <h3 class="card-title">대한항공 왕복 항공편 (가는 편 · 오는 편)</h3>
+          <p class="card-desc">
+            예약번호 <strong class="font-mono-code">F5PXRN</strong>으로 확정된 왕복 일정입니다. 출국·귀국 편명과 시각을 수정하면 일정표에 즉시 반영됩니다.
+          </p>
+
+          <!-- PNR Copy Banner -->
+          <div class="pnr-box">
+            <div>
+              <div class="pnr-label">항공 예약번호 (PNR)</div>
+              <div id="pnrCodeText" class="pnr-code">F5PXRN</div>
+            </div>
+            <button type="button" class="btn-copy-pnr" onclick="copyPnrCode()">
+              <i class="fa-regular fa-copy"></i> 예약번호 복사
+            </button>
+          </div>
+
+          <!-- Round-trip Leg Cards (Outbound & Inbound clearly separated) -->
+          <div class="flight-legs-stack">
+            <div class="flight-leg-card outbound">
+              <div class="flight-leg-header">
+                <span class="flight-leg-tag outbound"><i class="fa-solid fa-plane-departure"></i> 가는 편 (출국) · 12/18(금)</span>
+                <span id="depTimeDisplay" class="flight-leg-time">07:45 → 09:15</span>
+              </div>
+              <div class="flight-leg-route">
+                <div>
+                  <div class="airport-code">ICN / GMP</div>
+                  <div class="airport-sub">한국 출발</div>
+                </div>
+                <div class="route-connector">
+                  <span id="depFlightBadge" class="font-mono-code">KE787</span>
+                  <span class="route-connector-line"><i class="fa-solid fa-plane"></i></span>
+                </div>
+                <div>
+                  <div class="airport-code">FUK</div>
+                  <div class="airport-sub">후쿠오카 도착</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flight-leg-card inbound">
+              <div class="flight-leg-header">
+                <span class="flight-leg-tag inbound"><i class="fa-solid fa-plane-arrival"></i> 오는 편 (귀국) · 12/20(일)</span>
+                <span id="retTimeDisplay" class="flight-leg-time">13:45 → 15:10</span>
+              </div>
+              <div class="flight-leg-route">
+                <div>
+                  <div class="airport-code">FUK</div>
+                  <div class="airport-sub">후쿠오카 출발</div>
+                </div>
+                <div class="route-connector">
+                  <span id="retFlightBadge" class="font-mono-code">KE792</span>
+                  <span class="route-connector-line"><i class="fa-solid fa-plane"></i></span>
+                </div>
+                <div>
+                  <div class="airport-code">ICN / GMP</div>
+                  <div class="airport-sub">한국 도착</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editable Flight Details -->
+          <div class="input-grid-2">
+            <div>
+              <label for="depFlightInput" class="field-label">가는 편 (출국) 편명</label>
+              <input id="depFlightInput" type="text" class="input-control font-mono-code" value="KE787" />
+            </div>
+            <div>
+              <label for="depTimeInput" class="field-label">가는 편 (12/18) 시각</label>
+              <input id="depTimeInput" type="text" class="input-control font-mono-code" value="07:45 → 09:15" placeholder="예: 07:45 → 09:15" />
+            </div>
+            <div>
+              <label for="retFlightInput" class="field-label">오는 편 (귀국) 편명</label>
+              <input id="retFlightInput" type="text" class="input-control font-mono-code" value="KE792" />
+            </div>
+            <div>
+              <label for="retTimeInput" class="field-label">오는 편 (12/20) 시각</label>
+              <input id="retTimeInput" type="text" class="input-control font-mono-code" value="13:45 → 15:10" placeholder="예: 13:45 → 15:10" />
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <button type="button" class="btn-primary" onclick="saveFlightDetails()">
+              <i class="fa-solid fa-floppy-disk"></i> 항공 정보 저장
+            </button>
+            <span id="flightSaveStatus" style="font-size:0.8rem; font-weight:700; color:var(--accent-pine);"></span>
+          </div>
+
+          <!-- Return Flight Carry-on Advisory -->
+          <div class="advisory-box">
+            <div class="advisory-title">
+              <i class="fa-solid fa-lightbulb"></i>
+              <span>귀국 비행기(KE792) 탑승 시 수하물 유의사항</span>
+            </div>
+            <ul class="advisory-list">
+              <li><strong>마운자로 펜:</strong> 화물칸에서 얼 수 있으므로 반드시 <span class="text-carryon">기내 수하물</span>로 챙기세요.</li>
+              <li><strong>젤 타입 아이스팩:</strong> 100ml 초과 시 기내 반입이 제한될 수 있으니 <span class="text-checked">위탁수하물</span>로 분리하세요.</li>
+              <li><strong>귀국일(12/20) 이동:</strong> 호텔 냉장고에서 꺼낸 직후 <strong>보냉백</strong>에 넣어 이동하시는 것이 안전합니다.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Hotel Card -->
+        <article class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="card-tag-row">
+              <span class="pill pill-gold"><i class="fa-solid fa-hotel"></i> HOTEL · 숙소</span>
+              <span class="pill pill-pine"><i class="fa-solid fa-check"></i> 예약완료 · 2박</span>
+            </div>
+
+            <h3 class="card-title">더 로얄 파크 캔버스 후쿠오카 나카스</h3>
+            <p class="card-desc">
+              2026.12.18(금) – 12.20(일) (2박) · 나카스(Nakasu, 후쿠오카시 하카타구) 중심 위치 · 공항 이동과 텐진·오호리·하카타 관광 동선이 모두 편리합니다.
+            </p>
+
+            <ul class="hotel-info-list">
+              <li>
+                <span class="hotel-info-icon icon-subway"><i class="fa-solid fa-taxi"></i></span>
+                <span><strong>첫날 공항 → 호텔 택시 이동:</strong> 국제선 터미널 1층 택시 승강장에서 탑승 시 약 15~20분 소요(예상 요금 약 ¥1,800~¥2,500). 캐리어와 함께 숙소 정문까지 편안하게 이동합니다.</span>
+              </li>
+              <li>
+                <span class="hotel-info-icon icon-luggage"><i class="fa-solid fa-suitcase-rolling"></i></span>
+                <span><strong>첫날 캐리어 보관:</strong> 12/18 도착 직후 숙소 프런트에 캐리어를 맡긴 뒤 가벼운 차림으로 점심, 14:15·14:45 폰타나 클리닉 텐진(2명), 오호리공원 산책을 이어갑니다.</span>
+              </li>
+              <li>
+                <span class="hotel-info-icon icon-breakfast"><i class="fa-solid fa-mug-saucer"></i></span>
+                <span><strong>2·3일차 호텔 조식 &amp; 도시세:</strong> 12/19(토) 조식 후 다자이후·하카타역으로 이동, 12/20(일) 조식 및 체크아웃 후 공항으로 향합니다. (현장 도시세 결제 수단 지참)</span>
+              </li>
+            </ul>
+
+            <div class="advisory-box" style="background: var(--accent-pine-soft); border-color: rgba(25, 107, 99, 0.25); margin-top: 0; margin-bottom: 18px;">
+              <div class="advisory-title" style="color: var(--accent-pine);">
+                <i class="fa-solid fa-stethoscope"></i>
+                <span>1일차 필수 예약 · 후쿠오카 폰타나 클리닉 텐진 (총 2명)</span>
+              </div>
+              <p style="margin:0; font-size:0.82rem; color:var(--ink-secondary); line-height:1.58;">
+                <strong>2026.12.18(금) 총 2명 순차 예약</strong> — <strong class="font-mono-code" style="color:var(--accent-pine);">1차 14:15 (오후 2시 15분)</strong> / <strong class="font-mono-code" style="color:var(--accent-pine);">2차 14:45 (오후 2시 45분)</strong><br />
+                FONTANA CLINIC 天神 방문 예정 · 2명 모두 여권과 예약내역을 지참하고 사전 문진 여부를 확인하세요.
+              </p>
+            </div>
+          </div>
+
+          <div class="map-links-wrap">
+            <a href="https://www.google.com/maps/search/?api=1&query=The+Royal+Park+Canvas+Fukuoka+Nakasu" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-accent-vermilion">
+              <i class="fa-solid fa-location-dot"></i> 숙소 지도
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=FONTANA+CLINIC+Tenjin+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-accent-pine">
+              <i class="fa-solid fa-hospital"></i> 폰타나 클리닉 텐진
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Ohori+Park+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              <i class="fa-solid fa-tree"></i> 오호리공원
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Dazaifu+Tenmangu+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              <i class="fa-solid fa-torii-gate"></i> 다자이후
+            </a>
+            <a href="https://www.google.com/maps/search/?api=1&query=Hakata+Station+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+              <i class="fa-solid fa-train"></i> 하카타역
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 1.5 DAY 1 PRACTICAL GUIDE: AIRPORT TAXI & HOTEL JAPANESE PHRASES -->
+    <section id="sec-day1-guide" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">DAY 1 PRACTICAL GUIDE</span>
+          <h2 class="section-title">첫날 공항 택시 이동 &amp; 호텔 캐리어 보관 일본어 회화</h2>
+        </div>
+        <p class="section-subtitle">국제선 도착 후 택시 탑승 요령과 호텔 프런트에서 바로 쓰거나 화면으로 보여줄 수 있는 일본어 표현입니다.</p>
+      </div>
+
+      <div class="two-col-grid">
+        <!-- Airport -> Hotel Taxi Guide -->
+        <article class="card">
+          <div class="card-tag-row">
+            <span class="pill pill-vermilion"><i class="fa-solid fa-taxi"></i> 공항 → 호텔 택시</span>
+            <span class="pill pill-indigo">국제선 1층 승강장</span>
+          </div>
+
+          <h3 class="card-title">후쿠오카공항 → 더 로얄 파크 캔버스 나카스</h3>
+          <p class="card-desc">
+            캐리어를 끌고 셔틀버스·지하철을 환승할 필요 없이, 국제선 1층 도착 로비 앞 승강장에서 바로 호텔 정문까지 편하게 이동할 수 있습니다.
+          </p>
+
+          <div class="taxi-stats-row">
+            <div class="taxi-stat-box">
+              <div class="taxi-stat-label">예상 소요시간</div>
+              <div class="taxi-stat-val">약 15~20분</div>
+            </div>
+            <div class="taxi-stat-box">
+              <div class="taxi-stat-label">예상 요금 (편도)</div>
+              <div class="taxi-stat-val">¥1,800~2,500</div>
+            </div>
+            <div class="taxi-stat-box">
+              <div class="taxi-stat-label">이동 거리 · 결제</div>
+              <div class="taxi-stat-val">약 5km · 카드/현금</div>
+            </div>
+          </div>
+
+          <ol class="taxi-steps">
+            <li class="taxi-step">
+              <span class="taxi-step-num">1</span>
+              <span><strong>택시 승강장 이동:</strong> 후쿠오카공항 <strong>국제선 터미널 1층 도착 로비</strong>로 나온 뒤, <strong>「タクシー乗り場 (Taxi Stand)」</strong> 표지판을 따라 출구 바로 앞 승강장에 줄을 섭니다.</span>
+            </li>
+            <li class="taxi-step">
+              <span class="taxi-step-num">2</span>
+              <span><strong>캐리어 적재 &amp; 자동문 탑승 (성인 3명):</strong> 성인 3명 + 기내용 캐리어 3개는 일반 택시나 왜건형 <strong>JPN TAXI</strong>(검은색 박스형)로 1대에 탑승 가능합니다. 큰 위탁 캐리어가 3개라면 트렁크가 넓은 <strong>JPN TAXI</strong> 또는 대형 택시를 선택하세요. (뒷좌석 자동문 — 직접 여닫지 않기)</span>
+            </li>
+            <li class="taxi-step">
+              <span class="taxi-step-num">3</span>
+              <span><strong>목적지 제시:</strong> 아래 <strong>기사님 제시용 일본어 카드</strong>의 호텔명·주소를 화면으로 보여주면 정확히 이동합니다.</span>
+            </li>
+            <li class="taxi-step">
+              <span class="taxi-step-num">4</span>
+              <span><strong>요금 결제:</strong> 미터기 기준 약 ¥1,800~¥2,500 내외(3명 분담 시 1인당 약 ¥600~¥850)이며, 엔화 현금 및 신용·트래블카드(터치 결제) 대부분 이용 가능합니다.</span>
+            </li>
+          </ol>
+
+          <!-- Show to Taxi Driver Card -->
+          <div class="driver-show-card">
+            <div class="driver-show-top">
+              <span class="driver-show-label"><i class="fa-solid fa-mobile-screen"></i> 택시 기사님께 바로 보여주기</span>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn-copy-pnr" style="padding:5px 10px; font-size:0.72rem;" onclick="copyTextSafe('ザ ロイヤルパーク キャンバス 福岡中洲 までお願いします。（福岡県福岡市博多区中洲5-6-20）', '호텔 일본어 주소를 복사했습니다.')">
+                  <i class="fa-regular fa-copy"></i> 복사
+                </button>
+                <button type="button" class="btn-copy-pnr" style="padding:5px 10px; font-size:0.72rem;" onclick="openPhraseModal('택시 기사님께 제시', 'ザ ロイヤルパーク キャンバス 福岡中洲 までお願いします。', '주소: 福岡県福岡市博多区中洲5-6-20 · 발음: 자 로이야루 파-쿠 캰바스 후쿠오카 나카스 마데 오네가이시마스.')">
+                  <i class="fa-solid fa-expand"></i> 크게 보기
+                </button>
+              </div>
+            </div>
+            <div class="driver-show-jp">ザ ロイヤルパーク キャンバス 福岡中洲 までお願いします。</div>
+            <div class="driver-show-addr">〒810-0801 福岡県福岡市博多区中洲5-6-20 (더 로얄 파크 캔버스 후쿠오카 나카스)</div>
+          </div>
+        </article>
+
+        <!-- Hotel Luggage Storage Japanese Phrases -->
+        <article class="card">
+          <div class="card-tag-row">
+            <span class="pill pill-pine"><i class="fa-solid fa-comments"></i> 호텔 일본어 회화</span>
+            <span class="pill pill-gold">캐리어 보관 · 찾기</span>
+          </div>
+
+          <h3 class="card-title">호텔에서 캐리어 맡길 때 간단한 일본어</h3>
+          <p class="card-desc">
+            체크인 전 프런트에서 캐리어를 맡기거나 저녁에 찾을 때 바로 말하거나 <strong>「크게 보기」</strong>로 직원에게 보여줄 수 있는 표현입니다.
+          </p>
+
+          <div class="phrase-list">
+            <div class="phrase-card">
+              <div class="phrase-head">
+                <span class="phrase-situation">1. 체크인 전 캐리어 맡기기</span>
+                <div class="phrase-btns">
+                  <button type="button" class="phrase-mini-btn" onclick="copyTextSafe('チェックイン前に荷物を預かっていただけますか？', '일본어 문장을 복사했습니다.')">
+                    <i class="fa-regular fa-copy"></i> 복사
+                  </button>
+                  <button type="button" class="phrase-mini-btn" onclick="openPhraseModal('체크인 전 캐리어 맡기기', 'チェックイン前に荷物を預かっていただけますか？', '발음: 체크인 마에니 니모츠오 아즈캇테 이타다케마스카? / 뜻: 체크인 전에 짐(캐리어)을 맡겨둘 수 있을까요?')">
+                    <i class="fa-solid fa-expand"></i> 크게 보기
+                  </button>
+                </div>
+              </div>
+              <div class="phrase-jp">チェックイン前に荷物を預かっていただけますか？</div>
+              <div class="phrase-pron">체크인 마에니 니모츠오 아즈캇테 이타다케마스카?</div>
+              <div class="phrase-ko">체크인 전에 짐(캐리어)을 맡겨둘 수 있을까요?</div>
+            </div>
+
+            <div class="phrase-card">
+              <div class="phrase-head">
+                <span class="phrase-situation">2. 오늘 예약자임을 알리기</span>
+                <div class="phrase-btns">
+                  <button type="button" class="phrase-mini-btn" onclick="copyTextSafe('今日宿泊予定の [영문 성함] です。', '일본어 문장을 복사했습니다.')">
+                    <i class="fa-regular fa-copy"></i> 복사
+                  </button>
+                  <button type="button" class="phrase-mini-btn" onclick="openPhraseModal('예약자 이름 말하기', '今日宿泊予定の [영문 성함] です。', '발음: 쿄오 슈쿠하쿠 요테이노 [이름] 데스. / 뜻: 오늘 숙박 예정인 [이름]입니다. (여권·예약확인서를 함께 제시)')">
+                    <i class="fa-solid fa-expand"></i> 크게 보기
+                  </button>
+                </div>
+              </div>
+              <div class="phrase-jp">今日宿泊予定の [영문 성함] です。</div>
+              <div class="phrase-pron">쿄오 슈쿠하쿠 요테이노 [이름] 데스.</div>
+              <div class="phrase-ko">오늘 숙박 예정인 [이름]입니다. (여권이나 예약확인서를 함께 보여주세요)</div>
+            </div>
+
+            <div class="phrase-card">
+              <div class="phrase-head">
+                <span class="phrase-situation">3. 캐리어 개수 알려주기 (3명 기준)</span>
+                <div class="phrase-btns">
+                  <button type="button" class="phrase-mini-btn" onclick="copyTextSafe('スーツケースは3つです。', '일본어 문장을 복사했습니다.')">
+                    <i class="fa-regular fa-copy"></i> 복사
+                  </button>
+                  <button type="button" class="phrase-mini-btn" onclick="openPhraseModal('캐리어 개수 알리기', 'スーツケースは3つです。', '발음: 스-츠케-스와 밋츠 데스. / 뜻: 캐리어는 3개입니다. (1개: 1つ 히토츠 · 2개: 2つ 후타츠)')">
+                    <i class="fa-solid fa-expand"></i> 크게 보기
+                  </button>
+                </div>
+              </div>
+              <div class="phrase-jp">スーツケースは3つです。</div>
+              <div class="phrase-pron">스-츠케-스와 밋츠 데스.</div>
+              <div class="phrase-ko">캐리어는 3개입니다. (1개: 1つ 히토츠 / 2개: 2つ 후타츠 / 3개: 3つ 밋츠)</div>
+            </div>
+
+            <div class="phrase-card">
+              <div class="phrase-head">
+                <span class="phrase-situation">4. 저녁에 찾으러 오겠다고 말하기</span>
+                <div class="phrase-btns">
+                  <button type="button" class="phrase-mini-btn" onclick="copyTextSafe('夕方頃にチェックインに戻ります。ありがとうございます。', '일본어 문장을 복사했습니다.')">
+                    <i class="fa-regular fa-copy"></i> 복사
+                  </button>
+                  <button type="button" class="phrase-mini-btn" onclick="openPhraseModal('돌아올 시간 알리기', '夕方頃にチェックインに戻ります。ありがとうございます。', '발음: 유-가타 고로니 체크인니 모도리마스. 아리가토- 고자이마스. / 뜻: 저녁 무렵에 체크인하러 돌아오겠습니다. 감사합니다.')">
+                    <i class="fa-solid fa-expand"></i> 크게 보기
+                  </button>
+                </div>
+              </div>
+              <div class="phrase-jp">夕方頃にチェックインに戻ります。ありがとうございます。</div>
+              <div class="phrase-pron">유-가타 고로니 체크인니 모도리마스. 아리가토- 고자이마스.</div>
+              <div class="phrase-ko">저녁 무렵에 체크인하러 돌아오겠습니다. 감사합니다. (짐 보관표/번호표를 꼭 챙기세요)</div>
+            </div>
+
+            <div class="phrase-card">
+              <div class="phrase-head">
+                <span class="phrase-situation">5. 저녁에 체크인 &amp; 맡긴 짐 찾기</span>
+                <div class="phrase-btns">
+                  <button type="button" class="phrase-mini-btn" onclick="copyTextSafe('チェックインをお願いします。預けていた荷物もお願いします。', '일본어 문장을 복사했습니다.')">
+                    <i class="fa-regular fa-copy"></i> 복사
+                  </button>
+                  <button type="button" class="phrase-mini-btn" onclick="openPhraseModal('체크인 및 맡긴 짐 찾기', 'チェックインをお願いします。預けていた荷物もお願いします。', '발음: 체크인오 오네가이시마스. 아즈케테이타 니모츠모 오네가이시마스. / 뜻: 체크인 부탁드립니다. 맡겨둔 짐도 부탁드립니다.')">
+                    <i class="fa-solid fa-expand"></i> 크게 보기
+                  </button>
+                </div>
+              </div>
+              <div class="phrase-jp">チェックインをお願いします。預けていた荷物もお願いします。</div>
+              <div class="phrase-pron">체크인오 오네가이시마스. 아즈케테이타 니모츠모 오네가이시마스.</div>
+              <div class="phrase-ko">체크인 부탁드립니다. 맡겨둔 짐도 함께 부탁드립니다.</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 1.8 HOTEL -> CLINIC ROUTE & EN-ROUTE STOPOVERS -->
+    <section id="sec-clinic-route" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">HOTEL TO CLINIC · ABOUT 1.2 KM</span>
+          <h2 class="section-title">호텔 → 폰타나 클리닉 이동 동선 &amp; 중간 들를 곳 추천</h2>
+        </div>
+        <p class="section-subtitle">더 로얄 파크 캔버스 나카스(中洲5-6-20) → 폰타나 클리닉 텐진(今泉1-18-23 2층) · 오전 도착 후 남는 시간 알차게 보내기</p>
+      </div>
+
+      <div class="card">
+        <!-- Walk vs Bus Comparison -->
+        <div class="route-compare-grid">
+          <div class="route-option-card recommended">
+            <div>
+              <div class="route-option-head">
+                <span class="pill pill-pine"><i class="fa-solid fa-person-walking"></i> 추천 · 도보 이동</span>
+                <span style="font-size:0.74rem; font-weight:700; color:var(--accent-pine);">구경·점심 겸용 최적</span>
+              </div>
+              <h3 class="route-option-title">나카스 → 텐진 중심가 → 이마이즈미 도보 산책</h3>
+              <div class="route-option-meta">
+                <span class="route-meta-chip">소요 약 15~20분</span>
+                <span class="route-meta-chip">거리 약 1.2km (평지)</span>
+                <span class="route-meta-chip">교통비 무료</span>
+              </div>
+              <p class="route-option-desc">
+                호텔에서 나카강 다리를 건너 <strong>아크로스·텐진 중앙공원 → 텐진 지하상가 → 케고 공원·돈키호테 텐진 본점 → 이마이즈미 1초메</strong>로 이어지는 일직선 평지 코스입니다.
+                시간 여유가 충분하고 중간에 볼거리·식당·카페가 몰려 있어 가장 추천하며, 비가 오거나 추우면 <strong>텐진 지하상가</strong>로 따뜻하게 이동할 수 있습니다.
+              </p>
+            </div>
+            <div>
+              <a href="https://www.google.com/maps/dir/?api=1&origin=The+Royal+Park+Canvas+Fukuoka+Nakasu&destination=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E4%BB%8A%E6%B3%891-18-23&travelmode=walking" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-accent-pine">
+                <i class="fa-solid fa-map-location-dot"></i> Google 지도 도보 길찾기
+              </a>
+            </div>
+          </div>
+
+          <div class="route-option-card">
+            <div>
+              <div class="route-option-head">
+                <span class="pill pill-indigo"><i class="fa-solid fa-bus"></i> 대안 · 니시테츠 버스</span>
+                <span style="font-size:0.74rem; font-weight:700; color:var(--ink-muted);">우천·시간 촉박 시</span>
+              </div>
+              <h3 class="route-option-title">「中洲・南新地」 → 「今泉一丁目」 (하차 도보 1분)</h3>
+              <div class="route-option-meta">
+                <span class="route-meta-chip">총 10~15분 (승차 4분)</span>
+                <span class="route-meta-chip">요금 약 ¥210~260</span>
+                <span class="route-meta-chip">201 · 203 · 113번 등</span>
+              </div>
+              <p class="route-option-desc">
+                호텔에서 도보 4~5분 거리 <strong>「나카스·미나미신치(中洲・南新地)」</strong> 정류장에서 국체도로 경유 니시테츠 버스(201·203·113번 등)를 타고 <strong>「이마이즈미 1초메(今泉一丁目)」</strong>에 내리면 클리닉까지 <strong>도보 1분</strong>입니다.
+                (뒤로 탑승 · 앞문 하차 시 IC카드/현금 결제 · 3명 우천 시 택시 5분 약 ¥800~900도 간편)
+              </p>
+            </div>
+            <div>
+              <a href="https://www.google.com/maps/dir/?api=1&origin=The+Royal+Park+Canvas+Fukuoka+Nakasu&destination=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E4%BB%8A%E6%B3%891-18-23&travelmode=transit" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                <i class="fa-solid fa-bus-simple"></i> Google 지도 버스·대중교통 길찾기
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- En-route Stopovers when time permits -->
+        <div class="stopover-heading">
+          <h3><i class="fa-solid fa-compass" style="color:var(--accent-vermilion); margin-right:6px;"></i>이동 중 남는 시간에 들러볼 만한 곳 (동선 순서)</h3>
+          <span style="font-size:0.78rem; color:var(--ink-muted);">캐리어 보관 후(약 10:30~11:00) → 14:15 클리닉 전까지 약 2~3시간 활용</span>
+        </div>
+
+        <div class="ohori-grid">
+          <article class="ohori-spot-card">
+            <div>
+              <div class="ohori-spot-top">
+                <span class="pill pill-pine">1 · 건축 &amp; 공원</span>
+                <span class="ohori-walk-badge">호텔 도보 4분</span>
+              </div>
+              <h3 class="ohori-spot-title">아크로스 후쿠오카 &amp; 구 공회당 귀빈관</h3>
+              <p class="ohori-spot-desc">
+                계단식 숲 외관으로 유명한 아크로스 후쿠오카와 텐진 중앙공원 내 클래식한 서양식 목조 건물 <strong>귀빈관</strong>을 나카강을 건너자마자 가볍게 산책하며 구경할 수 있습니다.
+              </p>
+            </div>
+            <div class="ohori-spot-foot">
+              <span>사진 · 수변 산책</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=ACROS+Fukuoka+Tenjin+Central+Park" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+                <i class="fa-solid fa-map-pin"></i> 지도
+              </a>
+            </div>
+          </article>
+
+          <article class="ohori-spot-card">
+            <div>
+              <div class="ohori-spot-top">
+                <span class="pill pill-vermilion">2 · 도심 신사</span>
+                <span class="ohori-walk-badge">호텔 도보 5분</span>
+              </div>
+              <h3 class="ohori-spot-title">스이쿄 텐만구 (水鏡天満宮) &amp; 우마카몬 도리</h3>
+              <p class="ohori-spot-desc">
+                텐진 빌딩 숲 사이에 자리한 고즈넉한 신사와 바로 옆 로컬 먹자골목(하카타 우마카몬 도리)입니다. 잠시 참배하고 후쿠오카 도심 특유의 골목 분위기를 느껴보기 좋습니다.
+              </p>
+            </div>
+            <div class="ohori-spot-foot">
+              <span>무료 · 10~15분 코스</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=Suikyo+Tenmangu+Shrine+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+                <i class="fa-solid fa-map-pin"></i> 지도
+              </a>
+            </div>
+          </article>
+
+          <article class="ohori-spot-card">
+            <div>
+              <div class="ohori-spot-top">
+                <span class="pill pill-indigo">3 · 실내 아케이드</span>
+                <span class="ohori-walk-badge">이동 경로 직통</span>
+              </div>
+              <h3 class="ohori-spot-title">텐진 지하상가 (天神地下街)</h3>
+              <p class="ohori-spot-desc">
+                유럽 거리 콘셉트의 약 590m 실내 지하상가입니다. 12월 겨울 바람이나 비를 피해 따뜻하게 걸으면서 디저트(링고 애플파이 등)·잡화·카페를 둘러보기에 딱 좋습니다.
+              </p>
+            </div>
+            <div class="ohori-spot-foot">
+              <span>우천·한파 대피 최적</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=Tenjin+Underground+Shopping+Center+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+                <i class="fa-solid fa-map-pin"></i> 지도
+              </a>
+            </div>
+          </article>
+
+          <article class="ohori-spot-card">
+            <div>
+              <div class="ohori-spot-top">
+                <span class="pill pill-gold">4 · 가전·주류 구경</span>
+                <span class="ohori-walk-badge">클리닉 도보 4분 전</span>
+              </div>
+              <h3 class="ohori-spot-title">빅카메라 텐진 1·2호관 &amp; 케고 신사</h3>
+              <p class="ohori-spot-desc">
+                성인 남자 3명이 구경하기 좋은 카메라·전자기기·위스키/사케 코너(빅카메라)와 바로 옆 도심 속 정갈한 <strong>케고 신사(警固神社)</strong>를 묶어 둘러보기 좋습니다.
+              </p>
+            </div>
+            <div class="ohori-spot-foot">
+              <span>위스키·가전 · 신사</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=Bic+Camera+Tenjin+2+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+                <i class="fa-solid fa-map-pin"></i> 지도
+              </a>
+            </div>
+          </article>
+
+          <article class="ohori-spot-card">
+            <div>
+              <div class="ohori-spot-top">
+                <span class="pill pill-vermilion">5 · 클리닉 코앞</span>
+                <span class="ohori-walk-badge">클리닉 도보 2분</span>
+              </div>
+              <h3 class="ohori-spot-title">돈키호테 후쿠오카 텐진 본점</h3>
+              <p class="ohori-spot-desc">
+                폰타나 클리닉에서 도보 2분 거리입니다. 선물·드럭스토어 품목 시세를 미리 구경하기 좋으며, 짐이 무거워지지 않도록 가벼운 소품 위주로 보거나 저녁에 본 쇼핑을 추천합니다.
+              </p>
+            </div>
+            <div class="ohori-spot-foot">
+              <span>면세 구경 · 시간 조절</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=Don+Quijote+Fukuoka+Tenjin+Honten" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+                <i class="fa-solid fa-map-pin"></i> 지도
+              </a>
+            </div>
+          </article>
+
+          <article class="ohori-spot-card">
+            <div>
+              <div class="ohori-spot-top">
+                <span class="pill pill-pine">6 · 카페 &amp; 대기</span>
+                <span class="ohori-walk-badge">클리닉 도보 1~4분</span>
+              </div>
+              <h3 class="ohori-spot-title">이마이즈미 · 다이묘 스페셜티 카페 골목</h3>
+              <p class="ohori-spot-desc">
+                클리닉이 있는 이마이즈미와 인접한 다이묘에는 <strong>REC COFFEE 텐진 미나미점</strong>, 편집숍, 로스터리 카페가 많습니다. 예약 전 여유 시간이나 <strong>클리닉을 받지 않는 일행 1명이 편하게 커피 마시며 기다리기</strong>에도 최적입니다.
+              </p>
+            </div>
+            <div class="ohori-spot-foot">
+              <span>일행 대기 · 카페 휴식</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=REC+COFFEE+Tenjin+Minami+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+                <i class="fa-solid fa-map-pin"></i> 지도
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="stopover-tip-banner">
+          <i class="fa-solid fa-circle-info" style="color:var(--accent-indigo); margin-right:6px;"></i>
+          <strong>성인 남자 3명 추천 흐름:</strong> 10:30~11:00 숙소 캐리어 보관 → 아크로스·텐진 지하상가·빅카메라 구경 → 12:00~13:15 텐진·다이묘 점심 식사 → 13:30 이마이즈미 카페 휴식 → 14:15·14:45 2명 순차 클리닉 방문 (나머지 1명은 이마이즈미 카페·편집숍·돈키호테 자유 구경) → 15:30 이후 3명 합류해 오호리공원 산책!
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CALENDAR & DAY-BY-DAY TIMELINE -->
+    <section id="sec-schedule" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">DAILY ITINERARY</span>
+          <h2 class="section-title">2026년 12월 캘린더 &amp; 일자별 일정</h2>
+        </div>
+        <p class="section-subtitle">달력의 18·19·20일 또는 일차 탭을 눌러 세부 동선을 확인하고, 완료한 일정을 체크해 보세요.</p>
+      </div>
+
+      <div class="schedule-layout">
+        <!-- December 2026 Calendar -->
+        <aside class="card calendar-card">
+          <div class="cal-header">
+            <div>
+              <div class="cal-month-en">DECEMBER 2026</div>
+              <h3 class="cal-month-ko">2026년 12월</h3>
+            </div>
+            <span class="pill pill-indigo font-mono-code">12/18–12/20</span>
+          </div>
+
+          <div id="calendarGrid" class="cal-grid"></div>
+
+          <div class="cal-legend">
+            <div class="cal-legend-item">
+              <span class="legend-dot" style="background: var(--ink-primary);"></span>
+              <span><strong>12/18(금):</strong> <span id="legendDepCode" class="font-mono-code">KE787</span> 입국(F5PXRN) · 공항 택시 이동 · 숙소 캐리어 보관 · 점심 · 14:15·14:45 폰타나 클리닉(2명) · 오호리공원</span>
+            </div>
+            <div class="cal-legend-item">
+              <span class="legend-dot" style="background: var(--accent-vermilion);"></span>
+              <span><strong>12/19(토):</strong> 호텔 조식 → 다자이후 관광 → 하카타역 이동 &amp; 쇼핑·저녁</span>
+            </div>
+            <div class="cal-legend-item">
+              <span class="legend-dot" style="background: var(--accent-pine);"></span>
+              <span><strong>12/20(일):</strong> 호텔 조식 &amp; 체크아웃 → 공항 이동 · <span id="legendRetCode" class="font-mono-code">KE792</span> 귀국(F5PXRN)</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Timeline & Day Notes -->
+        <div class="card">
+          <div class="schedule-top-bar">
+            <div class="day-tabs" role="tablist" aria-label="여행 일차 선택">
+              <button type="button" class="day-tab active" data-day="1" onclick="selectDay(1)">1일차 · 12/18(금)</button>
+              <button type="button" class="day-tab" data-day="2" onclick="selectDay(2)">2일차 · 12/19(토)</button>
+              <button type="button" class="day-tab" data-day="3" onclick="selectDay(3)">3일차 · 12/20(일)</button>
+            </div>
+            <span id="dayProgressPill" class="day-progress-pill">진행 0 / 6</span>
+          </div>
+
+          <div id="timelineList" class="timeline"></div>
+
+          <!-- Day 3 Special Advisory Banner -->
+          <div id="day3AdvisoryBox" class="advisory-box" style="display:none;">
+            <div class="advisory-title">
+              <i class="fa-solid fa-snowflake"></i>
+              <span>귀국 비행기 타실 때 참고 · 마운자로 펜 &amp; 아이스팩 보관 안내</span>
+            </div>
+            <p style="margin:0; font-size:0.84rem; color:var(--ink-secondary); line-height:1.65;">
+              마운자로 펜은 화물칸에서 얼 수 있어 <span class="text-carryon">기내 수하물</span>로 챙기셔야 하고,
+              젤 타입 아이스팩은 100ml 초과 시 기내 반입이 제한될 수 있어요.
+              귀국일(<strong>12/20</strong>)에는 호텔 냉장고에서 꺼낸 직후 <strong>보냉백</strong>에 넣어 이동하시고,
+              아이스팩은 <span class="text-checked">위탁수하물</span>로 분리하시는 게 안전합니다.
+            </p>
+          </div>
+
+          <!-- Per-day Custom Notes -->
+          <div class="day-notes-wrap">
+            <div class="day-notes-head">
+              <h4 id="dayNoteHeading">12/18(금) 나만의 일정 메모</h4>
+              <span style="font-size:0.75rem; color:var(--ink-muted);">자동 저장</span>
+            </div>
+            <div class="note-input-row">
+              <input id="dayNoteInput" type="text" class="input-control" placeholder="예: 오호리공원 스타벅스 들르기, 하카타역 기념품 구매" />
+              <button type="button" class="btn-primary" onclick="addDayNote()" style="flex-shrink:0;">추가</button>
+            </div>
+            <ul id="dayNoteList" class="day-notes-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.5 OHORI PARK NEARBY HIGHLIGHTS -->
+    <section id="sec-ohori" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">DAY 1 AFTERNOON WALK</span>
+          <h2 class="section-title">오호리공원 주변 볼만한 곳 추천</h2>
+        </div>
+        <p class="section-subtitle">12/18(금) 클리닉(14:15·14:45) 이후 오호리공원 산책과 함께 도보로 둘러보기 좋은 6곳입니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="ohori-route-bar">
+          <span class="ohori-route-label"><i class="fa-solid fa-route"></i> 12/18(금) 추천 산책 동선</span>
+          <span class="ohori-route-step">호수 산책로 · 수변 카페</span>
+          <i class="fa-solid fa-chevron-right ohori-route-arrow"></i>
+          <span class="ohori-route-step">후쿠오카시 미술관 (노란 호박)</span>
+          <i class="fa-solid fa-chevron-right ohori-route-arrow"></i>
+          <span class="ohori-route-step">오호리 일본정원</span>
+          <i class="fa-solid fa-chevron-right ohori-route-arrow"></i>
+          <span class="ohori-route-step">후쿠오카성터 노을 감상</span>
+        </div>
+
+        <div class="ohori-grid">
+          <article class="ohori-spot-card">
+            <div>
+              <div class="ohori-spot-top">
+                <span class="pill pill-gold"><i class="fa-solid fa-palette"></i> 예술 · 실내</span>
+                <span class="ohori-walk-badge">공원 남쪽 도보 3분</span>
+              </div>
+              <h3 class="ohori-spot-title">후쿠오카시 미술관 (쿠사마 야요이 노란 호박)</h3>
+              <p class="ohori-spot-desc">
+                입구 야외의 <strong>쿠사마 야요이 〈노란 호박〉</strong> 조형물은 무료로 사진 찍기 좋은 명소입니다. 12월 추운 오후에 따뜻한 실내 전시와 뮤지엄 카페에서 쉬어가기 좋습니다. (월요일 휴관 · 12/18 금 정상 개관)
+              </p>
+            </div>
+            <div class="ohori-spot-foot">
+              <span>실내 관람 · 포토스팟</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=Fukuoka+Art+Museum" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+                <i class="fa-solid fa-map-pin"></i> 지도
+              </a>
+            </div>
+          </article>
+
+          <article class="ohori-spot-card">
+            <div>
+              <div class="ohori-spot-top">
+                <span class="pill pill-pine"><i class="fa-solid fa-leaf"></i> 전통 정원</span>
+                <span class="ohori-walk-badge">공원 남쪽 도보 3분</span>
+              </div>
+              <h3 class="ohori-spot-title">오호리공원 일본정원 (大濠公園 日本庭園)</h3>
+              <p class="ohori-spot-desc">
+                소나무, 연못, 다실이 어우러진 아담하고 정갈한 회유식 일본 전통 정원입니다. 입장료(약 ¥250)가 저렴하고 한적해 겨울 오후 차분하게 산책하며 사진 남기기에 좋습니다. (월요일 휴원 · 12/18 금 정상 개관)
+              </p>
+            </div>
+            <div class="ohori-spot-foot">
+              <span>입장 약 ¥250 · 17:00 마감</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=Ohori+Park+Japanese+Garden+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+                <i class="fa-solid fa-map-pin"></i> 지도
+              </a>
+            </div>
+          </article>
+
+          <article class="ohori-spot-card">
+            <div>
+              <div class="ohori-spot-top">
+                <span class="pill pill-vermilion"><i class="fa-solid fa-landmark"></i> 전망 · 노을</span>
+                <span class="ohori-walk-badge">공원 동쪽 도보 5분</span>
+              </div>
+              <h3 class="ohori-spot-title">마이즈루 공원 &amp; 후쿠오카성터 (天守台)</h3>
+              <p class="ohori-spot-desc">
+                오호리공원과 바로 이어진 에도 시대 성곽 유적지입니다. 돌담을 따라 <strong>천수대 전망대</strong>에 오르면 오호리 호수와 후쿠오카 도심이 탁 트이게 내려다보이며, 겨울 해 질 녘 노을 풍경이 아름답습니다.
+              </p>
+            </div>
+            <div class="ohori-spot-foot">
+              <span>무료 입장 · 일몰 추천</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=Fukuoka+Castle+Ruins+Maizuru+Park" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+                <i class="fa-solid fa-map-pin"></i> 지도
+              </a>
+            </div>
+          </article>
+
+          <article class="ohori-spot-card">
+            <div>
+              <div class="ohori-spot-top">
+                <span class="pill pill-indigo"><i class="fa-solid fa-mug-hot"></i> 호수 뷰 카페</span>
+                <span class="ohori-walk-badge">호수 산책로 바로 옆</span>
+              </div>
+              <h3 class="ohori-spot-title">스타벅스 오호리공원점 &amp; 오호리 테라스 (&amp;LOCALS)</h3>
+              <p class="ohori-spot-desc">
+                통창 너머로 잔잔한 호수와 다리를 바라보는 스타벅스와, 규슈 지역 차·말차 디저트를 즐길 수 있는 오호리 테라스(&amp;LOCALS)에서 12월 찬 바람을 피해 여유로운 티타임을 갖기 좋습니다.
+              </p>
+            </div>
+            <div class="ohori-spot-foot">
+              <span>겨울 휴식 · 수변 뷰</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=Starbucks+Coffee+Fukuoka+Ohori+Park" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+                <i class="fa-solid fa-map-pin"></i> 지도
+              </a>
+            </div>
+          </article>
+
+          <article class="ohori-spot-card">
+            <div>
+              <div class="ohori-spot-top">
+                <span class="pill pill-pine"><i class="fa-solid fa-person-walking"></i> 수변 산책</span>
+                <span class="ohori-walk-badge">둘레 약 2km · 30분</span>
+              </div>
+              <h3 class="ohori-spot-title">호수 순환길 · 나카노시마 섬 &amp; 우키미도(浮見堂)</h3>
+              <p class="ohori-spot-desc">
+                호수 가운데 작은 섬들을 잇는 돌다리(칸게츠교 등)와 물 위 정자 <strong>우키미도</strong>를 건너는 핵심 산책 구간입니다. 평지라 걷기 편하고, 오후 4시 전후 낮은 겨울 햇살이 물에 비치는 풍경이 백미입니다.
+              </p>
+            </div>
+            <div class="ohori-spot-foot">
+              <span>평지 산책 · 일몰 명소</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=Ukimido+Ohori+Park+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+                <i class="fa-solid fa-map-pin"></i> 지도
+              </a>
+            </div>
+          </article>
+
+          <article class="ohori-spot-card">
+            <div>
+              <div class="ohori-spot-top">
+                <span class="pill pill-vermilion"><i class="fa-solid fa-torii-gate"></i> 고요한 신사</span>
+                <span class="ohori-walk-badge">공원 남동쪽 도보 8분</span>
+              </div>
+              <h3 class="ohori-spot-title">후쿠오카현 고코쿠 신사 (福岡県護国神社)</h3>
+              <p class="ohori-spot-desc">
+                오호리공원 남쪽 롯폰마츠 방면으로 조금만 걸으면 만나는 신사로, 높다란 원목 도리이와 고요한 숲길이 인상적입니다. 복잡한 도심에서 벗어나 한적한 후쿠오카 분위기를 느끼고 싶을 때 추천합니다.
+              </p>
+            </div>
+            <div class="ohori-spot-foot">
+              <span>무료 입장 · 원목 도리이</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=Fukuoka+Gokoku+Shrine" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+                <i class="fa-solid fa-map-pin"></i> 지도
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ROUTE-BASED RECOMMENDED RESTAURANTS -->
+    <section id="sec-restaurants" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">CURATED DINING</span>
+          <h2 class="section-title">동선별 추천 음식점 리스트</h2>
+        </div>
+        <p class="section-subtitle">나카스 숙소·클리닉·오호리공원·다자이후·하카타역·공항 귀국 동선에 맞춘 추천 식당입니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="filter-bar">
+          <div class="filter-pills" role="tablist" aria-label="동선별 음식점 필터">
+            <button type="button" class="filter-pill active" data-route="전체" onclick="setRestaurantRoute('전체')">전체</button>
+            <button type="button" class="filter-pill" data-route="1일차 · 나카스/텐진/오호리" onclick="setRestaurantRoute('1일차 · 나카스/텐진/오호리')">1일차 · 나카스/텐진/오호리</button>
+            <button type="button" class="filter-pill" data-route="2일차 · 다자이후/하카타역" onclick="setRestaurantRoute('2일차 · 다자이후/하카타역')">2일차 · 다자이후/하카타역</button>
+            <button type="button" class="filter-pill" data-route="3일차 · 공항·귀국 동선" onclick="setRestaurantRoute('3일차 · 공항·귀국 동선')">3일차 · 공항·귀국 동선</button>
+            <button type="button" class="filter-pill" data-route="찜한 곳" onclick="setRestaurantRoute('찜한 곳')">
+              <i class="fa-solid fa-heart" style="color:#E11D48; margin-right:4px;"></i>찜한 곳 (<span id="favCountBadge">0</span>)
+            </button>
+          </div>
+
+          <button id="toggleAddSpotBtn" type="button" class="btn-secondary" onclick="toggleAddSpotPanel()">
+            <i class="fa-solid fa-plus"></i> 나만의 맛집 추가
+          </button>
+        </div>
+
+        <div id="restaurantGrid" class="restaurant-grid"></div>
+
+        <!-- Optional Add Custom Restaurant Form -->
+        <form id="addSpotPanel" class="add-spot-panel hidden" onsubmit="handleAddCustomSpot(event)">
+          <div style="font-size:0.86rem; font-weight:700; margin-bottom:12px;">새로운 추천 맛집 / 카페 추가</div>
+          <div class="input-grid-2">
+            <div>
+              <label for="spotNameInput" class="field-label">식당·카페 이름</label>
+              <input id="spotNameInput" type="text" class="input-control" placeholder="예: 이치란 본점 나카스" required />
+            </div>
+            <div>
+              <label for="spotRouteSelect" class="field-label">동선 분류</label>
+              <select id="spotRouteSelect" class="select-control">
+                <option value="1일차 · 나카스/텐진/오호리">1일차 · 나카스/텐진/오호리</option>
+                <option value="2일차 · 다자이후/하카타역">2일차 · 다자이후/하카타역</option>
+                <option value="3일차 · 공항·귀국 동선">3일차 · 공항·귀국 동선</option>
+              </select>
+            </div>
+            <div>
+              <label for="spotMenuInput" class="field-label">대표 메뉴 / 위치</label>
+              <input id="spotMenuInput" type="text" class="input-control" placeholder="예: 돈코츠 라멘 (나카스)" />
+            </div>
+            <div>
+              <label for="spotPriceInput" class="field-label">예상 가격대</label>
+              <input id="spotPriceInput" type="text" class="input-control" placeholder="예: 1,000~1,500엔" />
+            </div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <label for="spotNoteInput" class="field-label">메모 (휴무일·방문 팁)</label>
+            <input id="spotNoteInput" type="text" class="input-control" placeholder="예: 저녁 식사 후 야식으로 도보 이동 가능" />
+          </div>
+          <div style="display:flex; gap:8px; justify-content:flex-end;">
+            <button type="button" class="btn-secondary" onclick="toggleAddSpotPanel()">취소</button>
+            <button type="submit" class="btn-primary">맛집 저장</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. DECEMBER WEATHER & OUTFIT GUIDE -->
+    <section id="sec-weather" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">WEATHER &amp; PACKING GUIDE</span>
+          <h2 class="section-title">12월 후쿠오카 날씨 &amp; 옷차림 가이드</h2>
+        </div>
+        <p class="section-subtitle">12월 중순 평균 기온 약 4℃~12℃ · 쌀쌀한 바닷바람·젖은 노면·실내 난방 대비</p>
+      </div>
+
+      <div class="card">
+        <div class="weather-grid">
+          <div class="weather-day-card">
+            <div class="weather-day-top">
+              <span>12월 18일 (금) · 1일차</span>
+              <span class="pill pill-indigo">구름 조금 · 바람 주의</span>
+            </div>
+            <div class="weather-temp">5℃ <span style="color:var(--ink-muted); font-weight:400;">/</span> <span class="hi">12℃</span></div>
+            <div class="temp-bar"><div class="temp-bar-fill" style="width: 72%;"></div></div>
+            <p>14:15·14:45 폰타나 클리닉 텐진(2명) 방문 및 오호리공원 산책 시 호숫가 바람과 비·젖은 노면에 대비해 방풍 아우터와 방수·발수 신발을 챙기세요.</p>
+          </div>
+
+          <div class="weather-day-card">
+            <div class="weather-day-top">
+              <span>12월 19일 (토) · 2일차</span>
+              <span class="pill pill-gold">맑고 건조함</span>
+            </div>
+            <div class="weather-temp">4℃ <span style="color:var(--ink-muted); font-weight:400;">/</span> <span class="hi">11℃</span></div>
+            <div class="temp-bar"><div class="temp-bar-fill" style="width: 65%;"></div></div>
+            <p>아침 기온이 4℃ 안팎으로 쌀쌀합니다. 다자이후 야외 이동과 하카타역 실내 쇼핑을 오가므로 벗기 쉬운 레이어드와 여분 양말이 유용합니다.</p>
+          </div>
+
+          <div class="weather-day-card">
+            <div class="weather-day-top">
+              <span>12월 20일 (일) · 3일차</span>
+              <span class="pill pill-pine">대체로 맑음</span>
+            </div>
+            <div class="weather-temp">5℃ <span style="color:var(--ink-muted); font-weight:400;">/</span> <span class="hi">12℃</span></div>
+            <div class="temp-bar"><div class="temp-bar-fill" style="width: 72%;"></div></div>
+            <p>조식 후 공항 이동 및 KE792 귀국 일정에 맞춰 보온성이 좋은 외투와 발이 편한 신발을 착용하세요.</p>
+          </div>
+        </div>
+
+        <div class="outfit-grid">
+          <div class="outfit-box pine">
+            <div class="outfit-box-title"><i class="fa-solid fa-layer-group" style="color:var(--accent-pine);"></i> 추천 레이어드 옷차림 &amp; 신발</div>
+            보온 내의(히트텍 등) + 니트/가디건 + 방풍·발수 외투(코트 또는 두꺼운 패딩) 조합을 추천합니다. 비나 젖은 노면을 고려해 방수·발수 신발과 여분 양말(2켤레 이상)을 준비하고, 실내 난방에 맞춰 겉옷을 여닫기 편하게 입으세요.
+          </div>
+          <div class="outfit-box indigo">
+            <div class="outfit-box-title"><i class="fa-solid fa-mitten" style="color:var(--accent-indigo);"></i> 방한 소품 · 우산 &amp; 보습 관리</div>
+            목도리/머플러와 장갑으로 찬 바람을 막고, 갑작스러운 비에 대비해 기내용 접이식 우산을 챙기세요. 12월 건조한 공기에 대비해 립밤·핸드크림 등 보습용품도 함께 휴대하는 것이 좋습니다.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CHECKLIST, CURRENCY CONVERTER & FREE MEMO -->
+    <section id="sec-tools" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">TRAVEL UTILITIES</span>
+          <h2 class="section-title">준비물 체크리스트 &amp; 여행 유틸리티</h2>
+        </div>
+        <p class="section-subtitle">체크 상태, 항목 추가·삭제·초기화 및 환율 계산값이 브라우저에 자동 저장됩니다.</p>
+      </div>
+
+      <div class="tools-layout">
+        <!-- Packing Checklist -->
+        <div class="card">
+          <div class="progress-header">
+            <span>준비물 체크리스트 진행률</span>
+            <span id="checklistProgressText" class="font-mono-code" style="color:var(--accent-pine);">0 / 16 (0%)</span>
+          </div>
+          <div class="progress-track">
+            <div id="checklistProgressBar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+
+          <div class="filter-pills" style="margin-bottom: 16px;">
+            <button type="button" class="filter-pill cat-tab active" data-cat="전체" onclick="setChecklistCategory('전체')">전체</button>
+            <button type="button" class="filter-pill cat-tab" data-cat="필수품" onclick="setChecklistCategory('필수품')">필수품</button>
+            <button type="button" class="filter-pill cat-tab" data-cat="의류·방한" onclick="setChecklistCategory('의류·방한')">의류·방한</button>
+            <button type="button" class="filter-pill cat-tab" data-cat="전자기기" onclick="setChecklistCategory('전자기기')">전자기기</button>
+            <button type="button" class="filter-pill cat-tab" data-cat="기타" onclick="setChecklistCategory('기타')">기타</button>
+          </div>
+
+          <ul id="checklistItems" class="checklist-list"></ul>
+
+          <form class="checklist-form" onsubmit="handleAddChecklist(event)">
+            <input id="newCheckText" type="text" class="input-control" placeholder="추가할 준비물 입력 (예: 동전지갑, 마스크)" />
+            <select id="newCheckCat" class="select-control">
+              <option value="필수품">필수품</option>
+              <option value="의류·방한">의류·방한</option>
+              <option value="전자기기">전자기기</option>
+              <option value="기타">기타</option>
+            </select>
+            <button type="submit" class="btn-primary" style="flex-shrink:0;">추가</button>
+          </form>
+
+          <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+            <button type="button" class="btn-secondary" onclick="confirmResetChecklist()">
+              <i class="fa-solid fa-rotate-left"></i> 기본 목록 초기화
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Currency Converter -->
+        <div class="right-tools-stack">
+          <div class="card">
+            <h3 class="card-title" style="font-size:1.08rem; margin-bottom:14px;">
+              <i class="fa-solid fa-yen-sign" style="color:var(--accent-vermilion); margin-right:6px;"></i>간편 환율 계산기 (JPY ↔ KRW)
+            </h3>
+
+            <div style="margin-bottom:12px;">
+              <label for="fxRateInput" class="field-label">환율 기준 (100엔당 원화)</label>
+              <input id="fxRateInput" type="number" class="input-control font-mono-code" value="920" min="1" step="1" oninput="convertCurrency('jpy')" />
+            </div>
+
+            <div class="fx-presets" aria-label="빠른 엔화 금액 선택">
+              <button type="button" class="fx-preset-btn" onclick="applyFxPreset(1000)">¥1,000</button>
+              <button type="button" class="fx-preset-btn" onclick="applyFxPreset(3000)">¥3,000</button>
+              <button type="button" class="fx-preset-btn" onclick="applyFxPreset(5000)">¥5,000</button>
+              <button type="button" class="fx-preset-btn" onclick="applyFxPreset(10000)">¥10,000</button>
+            </div>
+
+            <div class="input-grid-2" style="margin-bottom:0;">
+              <div>
+                <label for="jpyInput" class="field-label">엔화 (¥ JPY)</label>
+                <input id="jpyInput" type="number" class="input-control font-mono-code" value="5000" step="100" oninput="convertCurrency('jpy')" />
+              </div>
+              <div>
+                <label for="krwInput" class="field-label">원화 (₩ KRW)</label>
+                <input id="krwInput" type="number" class="input-control font-mono-code" value="46000" step="100" oninput="convertCurrency('krw')" />
+              </div>
+            </div>
+
+            <div id="fxSummaryText" class="fx-result-banner">¥5,000 → 약 ₩46,000</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin:0 0 6px;"><strong>2박 3일 후쿠오카 여행 일정</strong> · 성인 남자 총 3명</p>
+      <p style="margin:0;">가는 편 KE787(12/18) · 오는 편 KE792(12/20) · PNR F5PXRN · 더 로얄 파크 캔버스 후쿠오카 나카스</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
