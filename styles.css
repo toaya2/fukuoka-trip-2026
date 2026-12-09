@@ -1289,6 +1289,160 @@ main {
 }
 
 /* ==========================================================================
+   Fukuoka Transit & Tagless (Contactless) Card Guide
+   ========================================================================== */
+.tagless-hero-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #132238 0%, #1C3A5E 65%, #196B63 100%);
+  color: #FFFFFF;
+  margin-bottom: 20px;
+}
+
+.tagless-hero-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 660px;
+}
+
+.tagless-wave-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: rgba(244, 223, 184, 0.16);
+  border: 1px solid rgba(244, 223, 184, 0.35);
+  color: #F4DFB8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.tagless-hero-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0 0 4px;
+}
+
+.tagless-hero-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  color: rgba(241, 245, 249, 0.88);
+  line-height: 1.55;
+}
+
+.tagless-brands-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.tagless-cap-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #F4DFB8;
+  color: #132238;
+  font-family: 'JetBrains Mono', 'Noto Sans KR', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.brand-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.brand-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+.transit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.transit-card {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: var(--bg-paper);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.transit-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.transit-card h3 {
+  margin: 0;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.transit-steps {
+  margin: 0;
+  padding-left: 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.81rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.tagless-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.tagless-rule-box {
+  padding: 13px 15px;
+  border-radius: 13px;
+  background: var(--accent-gold-soft);
+  border: 1px solid rgba(182, 138, 76, 0.28);
+  font-size: 0.81rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.tagless-rule-box strong {
+  color: #7D5318;
+  display: block;
+  margin-bottom: 3px;
+}
+
+/* ==========================================================================
    Hotel -> Clinic Route Comparison & En-route Stopovers
    ========================================================================== */
 .route-compare-grid {
@@ -2223,6 +2377,8 @@ main {
   }
   .highlights-grid,
   .two-col-grid,
+  .transit-grid,
+  .tagless-rules-grid,
   .route-compare-grid,
   .schedule-layout,
   .ohori-grid,

@@ -60,12 +60,13 @@
       <div class="nav-links">
         <a href="#sec-booking" class="nav-link active">항공 · 숙소</a>
         <a href="#sec-day1-guide" class="nav-link">택시 · 일본어</a>
+        <a href="#sec-transit" class="nav-link">대중교통 · 태그리스</a>
         <a href="#sec-clinic-route" class="nav-link">클리닉 동선</a>
-        <a href="#sec-schedule" class="nav-link">캘린더 &amp; 일정</a>
-        <a href="#sec-ohori" class="nav-link">오호리 볼거리</a>
-        <a href="#sec-restaurants" class="nav-link">동선별 맛집</a>
-        <a href="#sec-weather" class="nav-link">날씨 · 옷차림</a>
-        <a href="#sec-tools" class="nav-link">체크리스트 &amp; 환율</a>
+        <a href="#sec-schedule" class="nav-link">일정표</a>
+        <a href="#sec-ohori" class="nav-link">오호리</a>
+        <a href="#sec-restaurants" class="nav-link">맛집</a>
+        <a href="#sec-weather" class="nav-link">날씨</a>
+        <a href="#sec-tools" class="nav-link">체크리스트</a>
       </div>
 
       <button type="button" class="btn-print" onclick="window.print()">
@@ -520,6 +521,106 @@
             </div>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- 1.7 FUKUOKA PUBLIC TRANSIT & TAGLESS CARD GUIDE -->
+    <section id="sec-transit" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">PUBLIC TRANSIT &amp; CONTACTLESS</span>
+          <h2 class="section-title">후쿠오카 대중교통 이용법 &amp; 태그리스(터치결제) 카드 사용법</h2>
+        </div>
+        <p class="section-subtitle">별도 일본 교통카드(니모카·스이카) 구매 없이 컨택리스 신용·트래블카드로 바로 타고 내리는 방법입니다.</p>
+      </div>
+
+      <div class="card">
+        <!-- Contactless Overview Banner -->
+        <div class="tagless-hero-strip">
+          <div class="tagless-hero-left">
+            <span class="tagless-wave-icon" aria-hidden="true"><i class="fa-solid fa-wifi" style="transform: rotate(90deg);"></i></span>
+            <div>
+              <h3 class="tagless-hero-title">태그리스(터치결제) 카드 한 장이면 후쿠오카 지하철·다자이후 전철 해결!</h3>
+              <p class="tagless-hero-desc">
+                카드 표면에 <strong>비접촉 결제(와이파이 옆모양) 마크</strong>가 있는 신용·체크·트래블카드(트래블월렛, 트래블로그 등) 또는 Apple Pay·Google Pay를 개찰구 전용 리더기에 1초간 대기만 하면 충전·표 구매 없이 바로 탑승됩니다.
+              </p>
+            </div>
+          </div>
+          <div class="tagless-brands-wrap">
+            <span class="tagless-cap-pill"><i class="fa-solid fa-star"></i> 시영 지하철 1일 최대 ¥640 자동 상한</span>
+            <div class="brand-chips" aria-label="지원 카드 브랜드">
+              <span class="brand-chip">VISA</span>
+              <span class="brand-chip">Mastercard</span>
+              <span class="brand-chip">JCB</span>
+              <span class="brand-chip">AMEX</span>
+              <span class="brand-chip">Diners</span>
+              <span class="brand-chip">Discover</span>
+              <span class="brand-chip">UnionPay</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Transit Modes -->
+        <div class="transit-grid">
+          <article class="transit-card">
+            <div class="transit-card-head">
+              <span class="pill pill-pine"><i class="fa-solid fa-train-subway"></i> 전 역 태그리스 지원</span>
+              <span style="font-size:0.72rem; font-weight:700; color:var(--accent-pine);">1일 최대 ¥640</span>
+            </div>
+            <h3>후쿠오카 시영 지하철 (공항선 · 나나쿠마선)</h3>
+            <ul class="transit-steps">
+              <li><strong>주요 구간:</strong> 나카스카와바타 · 텐진 · 오호리코엔 · 하카타 · 후쿠오카공항 이동 시 사용.</li>
+              <li><strong>탑승법:</strong> 개찰구에서 <strong>신용카드 로고·비접촉 마크가 붙은 터치결제 단말기(タッチ決済)</strong>에 "삐빅" 소리가 날 때까지 1초 태그 (승·하차 동일).</li>
+              <li><strong>1일 상한 자동 할인:</strong> 하루(03:00~익일 03:00) 동일 카드로 ¥640 초과 이용 시 <strong>자동으로 ¥640까지만 청구</strong>되므로 1일 패스를 따로 살 필요가 없습니다.</li>
+            </ul>
+          </article>
+
+          <article class="transit-card">
+            <div class="transit-card-head">
+              <span class="pill pill-indigo"><i class="fa-solid fa-train"></i> 전 73역 태그리스 지원</span>
+              <span style="font-size:0.72rem; font-weight:700; color:var(--ink-muted);">2일차 다자이후행</span>
+            </div>
+            <h3>니시테츠 전철 (텐진 ↔ 다자이후역)</h3>
+            <ul class="transit-steps">
+              <li><strong>주요 구간:</strong> 2일차 <strong>니시테츠 후쿠오카(텐진)역 → 후츠카이치 환승 → 다자이후역</strong> (약 30분) 이동 시 그대로 사용.</li>
+              <li><strong>탑승법:</strong> 입장·퇴장 시 터치결제 단말기가 설치된 개찰구에 카드를 태그해 통과합니다.</li>
+              <li><strong>출구 주의:</strong> 다자이후역 동쪽 출구(東口) 등 일부 소형 개찰구에는 단말기가 없으므로 반드시 <strong>중앙 개찰구(中央口)</strong>로 나가세요.</li>
+            </ul>
+          </article>
+
+          <article class="transit-card">
+            <div class="transit-card-head">
+              <span class="pill pill-vermilion"><i class="fa-solid fa-bus"></i> 일부 노선 태그리스</span>
+              <span style="font-size:0.72rem; font-weight:700; color:var(--accent-vermilion);">뒤로 타서 앞으로 하차</span>
+            </div>
+            <h3>니시테츠 버스 (시내버스 · 다자이후 타비토)</h3>
+            <ul class="transit-steps">
+              <li><strong>태그리스 지원 버스 (다자이후 라이너 「타비토」 등):</strong> <strong>뒷문 승차 시 단말기 태그</strong>(정리권 X) → <strong>앞문 하차 시 같은 카드 태그</strong>.</li>
+              <li><strong>태그리스 미지원 일반 시내버스:</strong> 뒷문으로 타면서 <strong>번호표(정리권)</strong> 뽑기 → 앞 전광판에서 번호별 요금 확인 → <strong>앞문 하차 시 현금</strong>(버스 내 환전기 있음) 또는 일본 IC카드 결제.</li>
+              <li><strong>확인 팁:</strong> 승차구(뒷문) 옆에 신용카드 비접촉 마크 단말기가 있는지 보고 탑승하세요.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Critical Rules for 3-Person Group -->
+        <div class="tagless-rules-grid">
+          <div class="tagless-rule-box">
+            <strong><i class="fa-solid fa-users"></i> 1. 성인 3명 필수 수칙 — 반드시 「1인 1카드」!</strong>
+            신용·트래블카드 1장으로 여러 명이 연속 태그하는 것은 <strong>불가능</strong>합니다. 성인 남자 3명 각자 본인 명의의 컨택리스 카드(또는 스마트폰 페이)를 1개씩 지참해 한 명씩 통과하세요.
+          </div>
+          <div class="tagless-rule-box">
+            <strong><i class="fa-solid fa-arrows-rotate"></i> 2. 승·하차는 반드시 「같은 매체」로 태그</strong>
+            같은 카드 번호라도 <strong>실물 카드</strong>와 <strong>Apple Pay·Google Pay</strong>는 별개 매체로 인식됩니다. 탈 때 실물 카드를 썼다면 내릴 때도 실물 카드를 써야 오류 없이 ¥640 상한이 합산됩니다.
+          </div>
+          <div class="tagless-rule-box">
+            <strong><i class="fa-solid fa-hand-pointer"></i> 3. 교통카드(IC) 리더기와 위치 혼동 주의</strong>
+            개찰구에 일본 교통카드(nimoca·Suica)용 패드와 <strong>터치결제(タッチ決済) 리더기</strong>가 따로 붙어 있는 경우가 많습니다. 카드 브랜드 로고와 물결 마크가 있는 리더기에 대세요.
+          </div>
+          <div class="tagless-rule-box">
+            <strong><i class="fa-solid fa-coins"></i> 4. 출국 전 확인 &amp; 일반 버스용 소액 현금</strong>
+            출국 전 카드 앱에서 <strong>해외 원화/외화 컨택리스 결제 활성화</strong> 및 잔액(엔화)을 확인하고, 태그리스 미지원 일반 시내버스 대비 ¥1,000 지폐·동전을 조금 챙겨두면 완벽합니다.
+          </div>
+        </div>
       </div>
     </section>
 

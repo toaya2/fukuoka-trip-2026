@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'fukuoka_2026_1218_1220_homepage_v4';
+const STORAGE_KEY = 'fukuoka_2026_1218_1220_homepage_v5';
 
 const DEFAULT_CHECKLIST = [
   {
@@ -27,7 +27,7 @@ const DEFAULT_CHECKLIST = [
   },
   {
     id: 'item-p4',
-    text: '엔화 현금, 트래블카드/신용카드 및 숙소 도시세 결제 수단 (더 로얄 파크 캔버스 후쿠오카 나카스 현장 도시세 및 현지 결제 대비)',
+    text: '엔화 현금, 태그리스(컨택리스 터치결제) 지원 트래블·신용카드 (성인 3명 1인 1카드 필수!) 및 숙소 도시세 결제 수단',
     cat: '필수품',
     done: false
   },
