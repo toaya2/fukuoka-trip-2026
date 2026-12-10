@@ -241,11 +241,6 @@ let appState = {
   activeRoute: '전체',
   favorites: [],
   customRestaurants: [],
-  dayNotes: {
-    1: ['공항 1층 승강장→나카스 숙소 택시 이동(약 ¥1,800~2,500) 후 캐리어 보관, 점심 식사 및 14:15·14:45 폰타나 클리닉 텐진(총 2명) 방문, 이어 오호리공원 산책'],
-    2: ['호텔 조식 후 다자이후 관광, 오후 하카타역 이동 & 쇼핑·저녁'],
-    3: ['호텔 조식 및 체크아웃 후 공항 이동 & KE792 귀국', DAY3_ADVISORY_NOTE]
-  },
   checklist: DEFAULT_CHECKLIST.map(i => ({ ...i })),
   activeCat: '전체',
   todoChecked: {},
@@ -344,7 +339,6 @@ function loadAppState() {
         ...appState,
         ...parsed,
         flight: { ...appState.flight, ...(parsed.flight || {}) },
-        dayNotes: { ...appState.dayNotes, ...(parsed.dayNotes || {}) },
         completedSteps: { ...(parsed.completedSteps || {}) },
         todoChecked: { ...(parsed.todoChecked || {}) },
         favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
@@ -370,12 +364,6 @@ function loadAppState() {
       appState.checklist.push({ ...defItem });
     }
   });
-
-  if (!Array.isArray(appState.dayNotes[3])) {
-    appState.dayNotes[3] = ['호텔 조식 및 체크아웃 후 공항 이동 & KE792 귀국', DAY3_ADVISORY_NOTE];
-  } else if (!appState.dayNotes[3].some(n => n.includes('마운자로'))) {
-    appState.dayNotes[3].push(DAY3_ADVISORY_NOTE);
-  }
 }
 
 function updateDDay() {
@@ -606,9 +594,6 @@ function selectDay(day) {
     btn.classList.toggle('active', Number(btn.dataset.day) === day);
   });
 
-  const dateLabels = { 1: '12/18(금)', 2: '12/19(토)', 3: '12/20(일)' };
-  document.getElementById('dayNoteHeading').textContent = `${dateLabels[day]} 나만의 일정 메모`;
-
   const advisoryBox = document.getElementById('day3AdvisoryBox');
   if (advisoryBox) {
     advisoryBox.style.display = day === 3 ? 'block' : 'none';
@@ -616,7 +601,6 @@ function selectDay(day) {
 
   renderDecemberCalendar();
   renderTimeline();
-  renderDayNotes();
 }
 
 function toggleStepDone(stepId) {
@@ -659,50 +643,6 @@ function renderTimeline() {
       `;
     })
     .join('');
-}
-
-function renderDayNotes() {
-  const ul = document.getElementById('dayNoteList');
-  const notes = appState.dayNotes[appState.selectedDay] || [];
-
-  if (!notes.length) {
-    ul.innerHTML = '<li style="font-size:0.8rem; color:var(--ink-muted); font-style:italic;">등록된 일자별 메모가 없습니다.</li>';
-    return;
-  }
-
-  ul.innerHTML = notes
-    .map(
-      (note, idx) => `
-      <li class="day-note-item">
-        <span>${escapeHtml(note)}</span>
-        <button type="button" class="btn-icon-remove" onclick="removeDayNote(${idx})" title="삭제" aria-label="메모 삭제">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </li>
-    `
-    )
-    .join('');
-}
-
-function addDayNote() {
-  const input = document.getElementById('dayNoteInput');
-  const text = input.value.trim();
-  if (!text) return;
-  if (!appState.dayNotes[appState.selectedDay]) {
-    appState.dayNotes[appState.selectedDay] = [];
-  }
-  appState.dayNotes[appState.selectedDay].push(text);
-  input.value = '';
-  saveAppState();
-  renderDayNotes();
-  showToast('일정 메모가 추가되었습니다.');
-}
-
-function removeDayNote(index) {
-  appState.dayNotes[appState.selectedDay].splice(index, 1);
-  saveAppState();
-  renderDayNotes();
-  showToast('메모가 삭제되었습니다.');
 }
 
 function getAllRestaurants() {
@@ -1122,10 +1062,6 @@ document.addEventListener('DOMContentLoaded', () => {
   setRestaurantRoute(appState.activeRoute || '전체');
   selectDay(appState.selectedDay || 1);
   initScrollSpy();
-
-  document.getElementById('dayNoteInput').addEventListener('keydown', e => {
-    if (e.key === 'Enter') addDayNote();
-  });
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closePhraseModal();
