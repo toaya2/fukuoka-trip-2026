@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261211b" />
+  <link rel="stylesheet" href="styles.css?v=20261211c" />
 </head>
 <body>
 
@@ -64,7 +64,7 @@
         <a href="#sec-day1-guide" class="nav-link">택시 · 일본어</a>
         <a href="#sec-transit" class="nav-link">대중교통 · 태그리스</a>
         <a href="#sec-clinic-route" class="nav-link">클리닉 동선</a>
-        <a href="#sec-schedule" class="nav-link">일정표</a>
+        <a href="#sec-schedule" class="nav-link">일정</a>
         <a href="#sec-ohori" class="nav-link">오호리</a>
         <a href="#sec-restaurants" class="nav-link">맛집</a>
         <a href="#sec-weather" class="nav-link">날씨</a>
@@ -72,11 +72,7 @@
         <a href="#sec-tools" class="nav-link">체크리스트</a>
       </div>
 
-      <span id="mobileDdayChip" class="mobile-dday-chip">D-8</span>
-
-      <button type="button" class="btn-print" onclick="window.print()">
-        <i class="fa-solid fa-print"></i> 인쇄 / PDF
-      </button>
+      <span id="mobileDdayChip" class="mobile-dday-chip">D-7</span>
     </div>
   </nav>
 
@@ -87,11 +83,6 @@
 
     <div class="container hero-content">
       <div>
-        <div class="hero-eyebrow">
-          <i class="fa-regular fa-snowflake"></i>
-          <span>2026.12.18(금) – 12.20(일) · 성인 남자 총 3명</span>
-        </div>
-
         <h1 class="hero-title" style="margin-bottom:0;">
           2박 3일 후쿠오카 여행 일정
         </h1>
@@ -102,7 +93,7 @@
         <div class="hero-card-top">
           <div>
             <div class="dday-label">DEPARTURE COUNTDOWN</div>
-            <div id="ddayValue" class="dday-value">D-8</div>
+            <div id="ddayValue" class="dday-value">D-7</div>
           </div>
           <div class="hero-date-pill">
             2026.12.18 (금)<br />– 12.20 (일)
@@ -110,10 +101,6 @@
         </div>
 
         <div class="hero-meta-list">
-          <div class="hero-meta-row">
-            <span>여행 인원</span>
-            <strong>성인 남자 총 3명</strong>
-          </div>
           <div class="hero-meta-row">
             <span>가는 편 (12/18)</span>
             <strong id="heroDepSummary" class="font-mono-code">KE787 · 07:45 → 09:15</strong>
@@ -216,7 +203,7 @@
 
           <h3 class="card-title">대한항공 왕복 항공편 (가는 편 · 오는 편)</h3>
           <p class="card-desc">
-            예약번호 <strong class="font-mono-code">F5PXRN</strong>으로 확정된 왕복 일정입니다. 출국·귀국 편명과 시각을 수정하면 일정표에 즉시 반영됩니다.
+            예약번호 <strong class="font-mono-code">F5PXRN</strong>으로 확정된 왕복 항공편입니다.
           </p>
 
           <!-- PNR Copy Banner -->
@@ -273,33 +260,6 @@
                 </div>
               </div>
             </div>
-          </div>
-
-          <!-- Editable Flight Details -->
-          <div class="input-grid-2">
-            <div>
-              <label for="depFlightInput" class="field-label">가는 편 (출국) 편명</label>
-              <input id="depFlightInput" type="text" class="input-control font-mono-code" value="KE787" />
-            </div>
-            <div>
-              <label for="depTimeInput" class="field-label">가는 편 (12/18) 시각</label>
-              <input id="depTimeInput" type="text" class="input-control font-mono-code" value="07:45 → 09:15" placeholder="예: 07:45 → 09:15" />
-            </div>
-            <div>
-              <label for="retFlightInput" class="field-label">오는 편 (귀국) 편명</label>
-              <input id="retFlightInput" type="text" class="input-control font-mono-code" value="KE792" />
-            </div>
-            <div>
-              <label for="retTimeInput" class="field-label">오는 편 (12/20) 시각</label>
-              <input id="retTimeInput" type="text" class="input-control font-mono-code" value="13:45 → 15:10" placeholder="예: 13:45 → 15:10" />
-            </div>
-          </div>
-
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
-            <button type="button" class="btn-primary" onclick="saveFlightDetails()">
-              <i class="fa-solid fa-floppy-disk"></i> 항공 정보 저장
-            </button>
-            <span id="flightSaveStatus" style="font-size:0.8rem; font-weight:700; color:var(--accent-pine);"></span>
           </div>
 
           <!-- Return Flight Carry-on Advisory -->
@@ -850,7 +810,7 @@
       <div class="section-header">
         <div>
           <span class="section-kicker">DAILY ITINERARY</span>
-          <h2 class="section-title">2026년 12월 캘린더 &amp; 일자별 일정</h2>
+          <h2 class="section-title">일정</h2>
         </div>
         <p class="section-subtitle">달력의 18·19·20일 또는 일차 탭을 눌러 세부 동선을 확인하고, 완료한 일정을 체크해 보세요.</p>
       </div>
@@ -1340,7 +1300,7 @@
     </a>
     <a href="#sec-schedule" class="bottom-nav-item" data-group="schedule">
       <i class="fa-regular fa-calendar-check"></i>
-      <span>일정표</span>
+      <span>일정</span>
     </a>
     <a href="#sec-ohori" class="bottom-nav-item" data-group="explore">
       <i class="fa-solid fa-utensils"></i>
@@ -1352,6 +1312,6 @@
     </a>
   </nav>
 
-  <script src="app.js?v=20261211"></script>
+  <script src="app.js?v=20261211c"></script>
 </body>
 </html>

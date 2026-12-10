@@ -418,11 +418,6 @@ function syncFlightUI() {
   const depTime = (appState.flight.depTime || '07:45 → 09:15').trim();
   const retTime = (appState.flight.retTime || '13:45 → 15:10').trim();
 
-  document.getElementById('depFlightInput').value = depNo;
-  document.getElementById('retFlightInput').value = retNo;
-  document.getElementById('depTimeInput').value = depTime;
-  document.getElementById('retTimeInput').value = retTime;
-
   document.getElementById('depFlightBadge').textContent = depNo;
   document.getElementById('retFlightBadge').textContent = retNo;
   document.getElementById('depTimeDisplay').textContent = depTime || '시간 미입력';
@@ -437,21 +432,6 @@ function syncFlightUI() {
 function copyPnrCode() {
   const pnr = (appState.flight.pnr || 'F5PXRN').trim();
   copyTextSafe(pnr, `항공 예약번호 ${pnr}를 복사했습니다.`);
-}
-
-function saveFlightDetails() {
-  appState.flight.depFlightNo = document.getElementById('depFlightInput').value.trim().toUpperCase() || 'KE787';
-  appState.flight.retFlightNo = document.getElementById('retFlightInput').value.trim().toUpperCase() || 'KE792';
-  appState.flight.depTime = document.getElementById('depTimeInput').value.trim();
-  appState.flight.retTime = document.getElementById('retTimeInput').value.trim();
-  saveAppState();
-  syncFlightUI();
-  renderTimeline();
-  document.getElementById('flightSaveStatus').textContent = '저장 완료';
-  setTimeout(() => {
-    document.getElementById('flightSaveStatus').textContent = '';
-  }, 2200);
-  showToast('대한항공 편명 및 시각이 저장되었습니다.');
 }
 
 function jumpToDay(day) {
