@@ -1525,10 +1525,15 @@ main {
   line-height: 1.55;
 }
 
-.tagless-rule-box strong {
+.tagless-rule-box > strong:first-child {
   color: #7D5318;
   display: block;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
+}
+
+.tagless-rule-box strong:not(:first-child) {
+  color: var(--ink-primary);
+  display: inline;
 }
 
 /* ==========================================================================
