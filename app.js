@@ -412,7 +412,8 @@ function syncFlightUI() {
   document.getElementById('retTimeDisplay').textContent = retTime || '시간 미입력';
   document.getElementById('legendDepCode').textContent = depNo;
   document.getElementById('legendRetCode').textContent = retNo;
-  document.getElementById('pnrCodeText').textContent = pnr;
+  const pnrEl = document.getElementById('pnrCodeText');
+  if (pnrEl) pnrEl.textContent = pnr;
   document.getElementById('heroDepSummary').textContent = depTime ? `${depNo} · ${depTime}` : depNo;
   document.getElementById('heroRetSummary').textContent = retTime ? `${retNo} · ${retTime}` : retNo;
 }
