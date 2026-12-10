@@ -319,16 +319,30 @@ function updateDDay() {
   const retUtc = Date.UTC(2026, 11, 20);
   const diffDays = Math.round((depUtc - todayUtc) / (1000 * 60 * 60 * 24));
   const el = document.getElementById('ddayValue');
+  const mobileChip = document.getElementById('mobileDdayChip');
 
+  let label = '여행 완료';
   if (diffDays > 0) {
-    el.textContent = `D-${diffDays}`;
+    label = `D-${diffDays}`;
   } else if (diffDays === 0) {
-    el.textContent = 'D-DAY!';
+    label = 'D-DAY!';
   } else if (todayUtc <= retUtc) {
-    el.textContent = '여행 중';
-  } else {
-    el.textContent = '여행 완료';
+    label = '여행 중';
   }
+
+  el.textContent = label;
+  if (mobileChip) mobileChip.textContent = label;
+}
+
+function toggleMobileCalendar() {
+  const card = document.getElementById('calendarCard');
+  const btn = document.getElementById('calendarToggleBtn');
+  if (!card || !btn) return;
+  const collapsed = card.classList.toggle('is-collapsed');
+  btn.setAttribute('aria-expanded', String(!collapsed));
+  btn.innerHTML = collapsed
+    ? '<span>달력 열기</span> <i class="fa-solid fa-chevron-down"></i>'
+    : '<span>달력 접기</span> <i class="fa-solid fa-chevron-up"></i>';
 }
 
 function syncFlightUI() {
@@ -901,9 +915,22 @@ function convertCurrency(source) {
 
 function initScrollSpy() {
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  const bottomItems = Array.from(document.querySelectorAll('.bottom-nav-item'));
   const sections = navLinks
     .map(link => document.querySelector(link.getAttribute('href')))
     .filter(Boolean);
+
+  const sectionToBottomGroup = {
+    '#sec-booking': 'booking',
+    '#sec-day1-guide': 'move',
+    '#sec-transit': 'move',
+    '#sec-clinic-route': 'move',
+    '#sec-schedule': 'schedule',
+    '#sec-ohori': 'explore',
+    '#sec-restaurants': 'explore',
+    '#sec-weather': 'explore',
+    '#sec-tools': 'tools'
+  };
 
   if (!('IntersectionObserver' in window) || !sections.length) return;
 
@@ -912,11 +939,21 @@ function initScrollSpy() {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           const id = '#' + entry.target.id;
-          navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
+          navLinks.forEach(l => {
+            const isActive = l.getAttribute('href') === id;
+            l.classList.toggle('active', isActive);
+            if (isActive && window.innerWidth <= 768) {
+              l.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+          });
+          const grp = sectionToBottomGroup[id];
+          if (grp) {
+            bottomItems.forEach(item => item.classList.toggle('active', item.dataset.group === grp));
+          }
         }
       });
     },
-    { rootMargin: '-25% 0px -65% 0px' }
+    { rootMargin: '-22% 0px -65% 0px' }
   );
 
   sections.forEach(sec => observer.observe(sec));

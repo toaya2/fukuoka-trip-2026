@@ -180,6 +180,95 @@ h1, h2, h3, .font-serif-editorial {
   color: #FFFFFF;
 }
 
+.mobile-dday-chip {
+  display: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--ink-primary);
+  color: #F4DFB8;
+  white-space: nowrap;
+}
+
+/* Mobile Quick Actions Bar */
+.quick-actions-wrap {
+  margin: -22px 0 34px;
+  position: relative;
+  z-index: 4;
+}
+
+.quick-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.quick-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--ink-primary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.quick-action-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-vermilion);
+  box-shadow: var(--shadow-md);
+}
+
+.quick-action-btn i {
+  font-size: 0.98rem;
+}
+
+.quick-action-btn.qa-taxi i { color: var(--accent-vermilion); }
+.quick-action-btn.qa-jp i { color: var(--accent-pine); }
+.quick-action-btn.qa-tagless i { color: var(--accent-indigo); }
+.quick-action-btn.qa-fx i { color: var(--accent-gold); }
+
+.swipe-hint {
+  display: none;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin: 0 0 8px 2px;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Mobile Calendar Toggle */
+.cal-toggle-btn {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Sticky Mobile Bottom Tab Bar */
+.mobile-bottom-nav {
+  display: none;
+}
+
 /* ==========================================================================
    Editorial Hero Banner
    ========================================================================== */
@@ -2368,14 +2457,14 @@ main {
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Responsive Breakpoints (Tablet & Mobile-First App Experience)
    ========================================================================== */
 @media (max-width: 992px) {
   .hero-content {
     grid-template-columns: 1fr;
-    padding: 44px 0 56px;
+    gap: 20px;
+    padding: 32px 0 46px;
   }
-  .highlights-grid,
   .two-col-grid,
   .transit-grid,
   .tagless-rules-grid,
@@ -2383,10 +2472,12 @@ main {
   .schedule-layout,
   .ohori-grid,
   .restaurant-grid,
-  .weather-grid,
   .outfit-grid,
   .tools-layout {
     grid-template-columns: 1fr;
+  }
+  .timeline-card {
+    order: -1;
   }
   .calendar-card,
   .right-tools-stack {
@@ -2394,31 +2485,485 @@ main {
   }
 }
 
-@media (max-width: 640px) {
-  .taxi-stats-row {
-    grid-template-columns: 1fr;
+@media (max-width: 768px) {
+  body {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    overflow-x: hidden;
   }
+
+  .container {
+    padding: 0 14px;
+  }
+
+  /* Slim Mobile Top Header + Single-Row Pill Strip */
+  .site-nav {
+    background: rgba(250, 248, 244, 0.94);
+  }
+
   .nav-inner {
     height: auto;
-    padding: 10px 0;
+    padding: 9px 0 8px;
     flex-wrap: wrap;
+    gap: 6px 10px;
   }
+
+  .nav-brand {
+    font-size: 0.9rem;
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    font-size: 0.82rem;
+  }
+
+  .brand-sub {
+    font-size: 0.64rem;
+  }
+
+  .btn-print {
+    display: none;
+  }
+
+  .mobile-dday-chip {
+    display: inline-flex;
+    align-items: center;
+  }
+
   .nav-links {
     order: 3;
-    width: 100%;
-    padding-top: 6px;
+    width: calc(100% + 28px);
+    margin: 2px -14px 0;
+    padding: 4px 14px 4px;
+    gap: 6px;
+    -webkit-overflow-scrolling: touch;
   }
+
+  .nav-link {
+    font-size: 0.78rem;
+    padding: 7px 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .nav-link.active {
+    border-color: var(--ink-primary);
+  }
+
+  /* Compact Mobile Hero */
+  .hero {
+    min-height: 250px;
+  }
+
+  .hero-content {
+    padding: 22px 0 42px;
+    gap: 16px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    padding: 5px 11px;
+    margin-bottom: 10px;
+  }
+
+  .hero-title {
+    font-size: 1.55rem;
+    line-height: 1.25;
+  }
+
+  .hero-card {
+    padding: 16px 18px;
+    border-radius: 18px;
+  }
+
+  .hero-card-top {
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+  }
+
+  .dday-value {
+    font-size: 1.75rem;
+  }
+
+  .hero-meta-list {
+    gap: 7px;
+    font-size: 0.8rem;
+  }
+
+  /* Swipeable 3-Day Highlight Carousel */
+  .highlights-strip {
+    margin-top: -24px;
+    margin-bottom: 18px;
+  }
+
+  .swipe-hint {
+    display: flex;
+  }
+
+  .highlights-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    padding: 2px 14px 10px;
+    margin: 0 -14px;
+    scrollbar-width: none;
+  }
+
+  .highlights-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .highlight-card {
+    flex: 0 0 82vw;
+    max-width: 320px;
+    scroll-snap-align: start;
+  }
+
+  .highlight-thumb {
+    height: 104px;
+  }
+
+  .highlight-body {
+    padding: 12px 14px 14px;
+  }
+
+  .highlight-body h3 {
+    font-size: 0.94rem;
+  }
+
+  .highlight-body p {
+    font-size: 0.78rem;
+  }
+
+  /* Mobile Quick Actions Tile Grid */
+  .quick-actions-wrap {
+    margin: 0 0 28px;
+  }
+
+  .quick-actions-grid {
+    gap: 8px;
+  }
+
+  .quick-action-btn {
+    flex-direction: column;
+    gap: 5px;
+    padding: 11px 6px;
+    font-size: 0.73rem;
+    text-align: center;
+    border-radius: 13px;
+    min-height: 62px;
+  }
+
+  .quick-action-btn i {
+    font-size: 1.12rem;
+  }
+
+  /* Section & Card Spacing */
+  main {
+    padding-bottom: 28px;
+  }
+
+  .section-block {
+    margin-bottom: 34px;
+    scroll-margin-top: 108px;
+  }
+
+  .section-header {
+    margin-bottom: 14px;
+    gap: 6px;
+  }
+
+  .section-kicker {
+    font-size: 0.66rem;
+  }
+
+  .section-title {
+    font-size: 1.24rem;
+    line-height: 1.3;
+  }
+
+  .section-subtitle {
+    font-size: 0.8rem;
+  }
+
+  .card {
+    padding: 18px 15px;
+    border-radius: 18px;
+  }
+
+  .card-title {
+    font-size: 1.06rem;
+  }
+
+  .card-desc {
+    font-size: 0.82rem;
+    margin-bottom: 14px;
+  }
+
+  /* Boarding Pass & PNR Touch Polish */
+  .pnr-box {
+    padding: 12px 14px;
+  }
+
+  .pnr-code {
+    font-size: 1.12rem;
+  }
+
+  .btn-copy-pnr {
+    min-height: 36px;
+    padding: 7px 11px;
+  }
+
+  .flight-leg-card {
+    padding: 12px 13px;
+  }
+
+  .airport-code {
+    font-size: 0.98rem;
+  }
+
+  /* Keep Taxi Stats as Compact 3-Column Strip */
+  .taxi-stats-row {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .taxi-stat-box {
+    padding: 9px 6px;
+  }
+
+  .taxi-stat-label {
+    font-size: 0.64rem;
+  }
+
+  .taxi-stat-val {
+    font-size: 0.78rem;
+  }
+
+  /* Tagless Banner Mobile Stack */
+  .tagless-hero-strip {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .tagless-brands-wrap {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .brand-chips {
+    justify-content: flex-start;
+  }
+
+  /* Mobile Collapsible Calendar */
+  .cal-toggle-btn {
+    display: inline-flex;
+  }
+
+  .calendar-card.is-collapsed .cal-body {
+    display: none;
+  }
+
+  .calendar-card.is-collapsed .cal-header {
+    margin-bottom: 0;
+  }
+
+  .cal-cell {
+    height: 36px;
+    font-size: 0.78rem;
+  }
+
+  /* Single-Row Scrollable Tabs & Filter Pills */
+  .day-tabs,
+  .filter-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: calc(100% + 30px);
+    margin-left: -15px;
+    margin-right: -15px;
+    padding: 0 15px 4px;
+    scrollbar-width: none;
+  }
+
+  .day-tabs::-webkit-scrollbar,
+  .filter-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .day-tab,
+  .filter-pill {
+    flex-shrink: 0;
+    min-height: 38px;
+  }
+
+  /* Timeline Touch Ergonomics */
+  .timeline {
+    padding-left: 22px;
+    gap: 11px;
+  }
+
+  .timeline::before {
+    left: 6px;
+  }
+
+  .timeline-marker {
+    left: -21px;
+    width: 12px;
+    height: 12px;
+  }
+
+  .timeline-item {
+    padding: 13px 14px;
+  }
+
+  .timeline-head {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .timeline-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .timeline-map-chip,
+  .timeline-done-btn {
+    padding: 5px 11px;
+    font-size: 0.74rem;
+  }
+
+  /* Swipeable 3-Day Weather Carousel */
+  .weather-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 12px;
+    padding: 2px 15px 8px;
+    margin: 0 -15px 16px;
+    scrollbar-width: none;
+  }
+
+  .weather-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .weather-day-card {
+    flex: 0 0 80vw;
+    max-width: 300px;
+    scroll-snap-align: start;
+    padding: 16px;
+  }
+
+  /* Prevent iOS Input Auto-Zoom + Comfortable Tap Size */
+  .input-control,
+  .select-control,
+  .textarea-control {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    min-height: 40px;
+  }
+
+  .phrase-mini-btn {
+    padding: 6px 10px;
+    font-size: 0.74rem;
+    min-height: 34px;
+  }
+
   .input-grid-2 {
     grid-template-columns: 1fr;
   }
+
+  .fx-pair-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
   .checklist-form {
     flex-direction: column;
   }
+
   .checklist-form .select-control {
     width: 100%;
   }
-  .card {
-    padding: 20px;
+
+  .checklist-list {
+    max-height: none;
+  }
+
+  /* High-Contrast Bottom-Sheet Phrase Modal on Mobile */
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .phrase-modal-box,
+  .modal-box {
+    max-width: 100%;
+    border-radius: 24px 24px 0 0;
+    padding: 26px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .phrase-modal-jp {
+    font-size: 1.65rem;
+    line-height: 1.45;
+  }
+
+  /* Toast above Bottom Nav */
+  .toast {
+    left: 14px;
+    right: 14px;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    justify-content: center;
+  }
+
+  /* Sticky Mobile Bottom Tab Bar */
+  .mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border-subtle);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -6px 24px rgba(19, 34, 56, 0.08);
+  }
+
+  .bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 5px 2px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--ink-muted);
+    font-size: 0.66rem;
+    font-weight: 700;
+    transition: color 0.18s ease, background 0.18s ease;
+  }
+
+  .bottom-nav-item i {
+    font-size: 1.05rem;
+  }
+
+  .bottom-nav-item.active {
+    color: var(--accent-vermilion);
+    background: var(--accent-vermilion-soft);
   }
 }
 
@@ -2427,6 +2972,10 @@ main {
    ========================================================================== */
 @media print {
   .site-nav,
+  .mobile-bottom-nav,
+  .quick-actions-wrap,
+  .swipe-hint,
+  .cal-toggle-btn,
   .btn-print,
   .btn-copy-pnr,
   .note-input-row,
