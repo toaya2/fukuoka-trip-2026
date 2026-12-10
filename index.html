@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261210m" />
+  <link rel="stylesheet" href="styles.css?v=20261211" />
 </head>
 <body>
 
@@ -68,6 +68,7 @@
         <a href="#sec-ohori" class="nav-link">오호리</a>
         <a href="#sec-restaurants" class="nav-link">맛집</a>
         <a href="#sec-weather" class="nav-link">날씨</a>
+        <a href="#sec-todo" class="nav-link">출발 To-Do</a>
         <a href="#sec-tools" class="nav-link">체크리스트</a>
       </div>
 
@@ -1195,6 +1196,44 @@
       </div>
     </section>
 
+    <!-- 4.5 D-7 COUNTDOWN REVERSE TO-DO CHECKLIST -->
+    <section id="sec-todo" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">COUNTDOWN TO-DO · D-7 TO D-DAY</span>
+          <h2 class="section-title">출발 전 역순 점검 To-Do 리스트</h2>
+        </div>
+        <p class="section-subtitle">D-7(12/11)부터 출발 당일(12/18)과 귀국일(12/20)까지 시점별로 꼭 챙겨야 할 핵심 점검 항목입니다.</p>
+      </div>
+
+      <div class="card">
+        <div class="progress-header">
+          <span>출발 전 To-Do 완료율</span>
+          <span id="todoProgressText" class="font-mono-code" style="color:var(--accent-vermilion);">0 / 20 (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div id="todoProgressBar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+
+        <div class="filter-pills" style="margin-bottom: 16px;" role="tablist" aria-label="D-Day 단계 필터">
+          <button type="button" class="filter-pill todo-tab active" data-stage="전체" onclick="setTodoStage('전체')">전체</button>
+          <button type="button" class="filter-pill todo-tab" data-stage="D-7" onclick="setTodoStage('D-7')">D-7 (12/11)</button>
+          <button type="button" class="filter-pill todo-tab" data-stage="D-5" onclick="setTodoStage('D-5')">D-5 (12/13)</button>
+          <button type="button" class="filter-pill todo-tab" data-stage="D-3" onclick="setTodoStage('D-3')">D-3 (12/15)</button>
+          <button type="button" class="filter-pill todo-tab" data-stage="D-1" onclick="setTodoStage('D-1')">D-1 (12/17)</button>
+          <button type="button" class="filter-pill todo-tab" data-stage="D-Day" onclick="setTodoStage('D-Day')">D-Day (12/18~20)</button>
+        </div>
+
+        <div id="todoStageList" class="todo-stage-list"></div>
+
+        <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+          <button type="button" class="btn-secondary" onclick="confirmResetTodos()">
+            <i class="fa-solid fa-rotate-left"></i> To-Do 체크 초기화
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- 5. CHECKLIST, CURRENCY CONVERTER & FREE MEMO -->
     <section id="sec-tools" class="section-block">
       <div class="section-header">
@@ -1307,12 +1346,12 @@
       <i class="fa-solid fa-utensils"></i>
       <span>볼거리·맛집</span>
     </a>
-    <a href="#sec-tools" class="bottom-nav-item" data-group="tools">
+    <a href="#sec-todo" class="bottom-nav-item" data-group="tools">
       <i class="fa-solid fa-list-check"></i>
       <span>준비·환율</span>
     </a>
   </nav>
 
-  <script src="app.js?v=20261210m"></script>
+  <script src="app.js?v=20261211"></script>
 </body>
 </html>

@@ -165,6 +165,69 @@ const DEFAULT_RESTAURANTS = [
   }
 ];
 
+const COUNTDOWN_TODOS = [
+  {
+    stage: 'D-7',
+    dateLabel: '12/11 (금) · 예약·서류·결제 확정',
+    minDiff: 6,
+    maxDiff: 99,
+    items: [
+      { id: 'td-7-1', title: '3명 여권 유효기간 & 영문명 대조', detail: '항공 예약(KE787 / KE792 · PNR F5PXRN) 영문 성함과 3명 여권 철자 일치 확인' },
+      { id: 'td-7-2', title: '폰타나 클리닉 텐진(2명 · 14:15 / 14:45) 사전 문진 확인', detail: '클리닉 안내 메일·사전 문진표 작성 여부 및 신분증·예약내역 점검' },
+      { id: 'td-7-3', title: '2일차(12/19 토) 저녁 모츠나베 3명 사전 예약', detail: '토요일 저녁 하카타역(마에다야·에치고야·오오야마)은 대기가 길어 미리 3인석 예약 권장' },
+      { id: 'td-7-4', title: '태그리스(컨택리스) 카드 1인 1장 확인', detail: '성인 3명 각자 비접촉(물결 마크) 지원 트래블·신용카드 보유 확인 (미보유 시 즉시 발급·페이 등록)' },
+      { id: 'td-7-5', title: '통신(eSIM / 유심 / 로밍) 3명 준비', detail: '일본 데이터 eSIM 또는 통신사 로밍 사전 신청' }
+    ]
+  },
+  {
+    stage: 'D-5',
+    dateLabel: '12/13 (일) · 입국 등록·특수 준비물',
+    minDiff: 4,
+    maxDiff: 5,
+    items: [
+      { id: 'td-5-1', title: '비짓재팬웹(Visit Japan Web) 3명 각각 등록', detail: '항공편(KE787)·숙소(福岡県福岡市博多区中洲5-6-20) 입력 후 입국·세관 QR코드 생성' },
+      { id: 'td-5-2', title: '귀국용 보냉백 & 젤 아이스팩 준비', detail: '귀국일(12/20) 마운자로 펜 기내 휴대용 보냉백과 위탁 분리용 젤 아이스팩 구비 확인' },
+      { id: 'td-5-3', title: '환전 및 트래블카드 엔화 충전', detail: '3명 카드 앱 해외 컨택리스 결제 ON + 엔화 충전, 일반 버스·일본정원·간식·도시세용 소액 현금 준비' },
+      { id: 'td-5-4', title: '겨울 의류·방수 신발 & 전자기기 점검', detail: '방풍·발수 외투, 방수 신발, 히트텍·목도리·장갑, 일본 110V 어댑터, 보조배터리, 기내용 우산 확인' }
+    ]
+  },
+  {
+    stage: 'D-3',
+    dateLabel: '12/15 (화) · 날씨 최종 확인·오프라인 저장',
+    minDiff: 2,
+    maxDiff: 3,
+    items: [
+      { id: 'td-3-1', title: '12/18~12/20 후쿠오카 현지 일기예보 확인', detail: '비 예보 강도·최저기온(4~5℃) 확인 후 방한 소품·우산·여분 양말 최종 조정' },
+      { id: 'td-3-2', title: '필수 예약·QR코드 모바일 스크린샷 저장', detail: '항공 e-티켓(F5PXRN), 숙소·클리닉 예약내역, 3명 비짓재팬 QR캡처 및 홈페이지 홈 화면 추가' },
+      { id: 'td-3-3', title: '1일차 공항→숙소 택시 전략 공유', detail: '큰 위탁 캐리어 3개라면 공항 1층 승강장에서 JPN TAXI(검은색 박스형) 또는 대형 택시 탑승 합의' }
+    ]
+  },
+  {
+    stage: 'D-1',
+    dateLabel: '12/17 (목) · 체크인·패킹 마무리',
+    minDiff: 1,
+    maxDiff: 1,
+    items: [
+      { id: 'td-1-1', title: '대한항공 KE787 온라인 체크인 (출발 24시간 전)', detail: '3명 좌석 지정 및 모바일 탑승권 저장' },
+      { id: 'td-1-2', title: '기내 vs 위탁 수하물 최종 분리 패킹', detail: '기내: 여권·태그리스 카드·현금·보조배터리·우산·보냉백 / 위탁: 100ml 초과 액체·젤 아이스팩·110V 어댑터' },
+      { id: 'td-1-3', title: 'eSIM 설치 및 보조배터리·폰 100% 완충', detail: '출국 전 eSIM 프로파일만 사전 설치 (데이터 로밍 개통은 후쿠오카 도착 후)' },
+      { id: 'td-1-4', title: '내일 새벽 공항 이동 알람 최종 확정', detail: 'KE787 07:45 출발이므로 최소 05:30~05:45 공항 도착 역산해 기상·이동 시간 확정' }
+    ]
+  },
+  {
+    stage: 'D-Day',
+    dateLabel: '12/18 (금) 출발 & 12/20 (일) 귀국 체크',
+    minDiff: -99,
+    maxDiff: 0,
+    items: [
+      { id: 'td-0-1', title: '[12/18 출발 직전] 필수 소지품 3명 최종 확인', detail: '여권 · 태그리스 카드(1인 1장) · 엔화 현금 · 보조배터리 · 클리닉(2명) 예약내역' },
+      { id: 'td-0-2', title: '[12/18 도착 후] 공항 택시 탑승 & 숙소 캐리어 3개 보관', detail: '국제선 1층 택시 승강장 → 기사님 주소 제시 → 호텔 프런트 보관(スーツケースは3つです)' },
+      { id: 'td-0-3', title: '[12/19 토 저녁] 귀국편 KE792 온라인 체크인', detail: '12/20(일) 13:45 귀국편 좌석 확인 및 숙소 냉장고 보관 상태 점검' },
+      { id: 'td-0-4', title: '[12/20 귀국 체크아웃 직전] 마운자로 펜·아이스팩 분리', detail: '마운자로 펜은 호텔 냉장고→보냉백으로 기내 수하물 휴대 / 100ml 초과 젤 아이스팩은 위탁수하물 분리' }
+    ]
+  }
+];
+
 let appState = {
   flight: {
     depFlightNo: 'KE787',
@@ -185,6 +248,8 @@ let appState = {
   },
   checklist: DEFAULT_CHECKLIST.map(i => ({ ...i })),
   activeCat: '전체',
+  todoChecked: {},
+  activeTodoStage: '전체',
   fx: { rate: 920, jpy: 5000, krw: 46000 }
 };
 
@@ -281,6 +346,7 @@ function loadAppState() {
         flight: { ...appState.flight, ...(parsed.flight || {}) },
         dayNotes: { ...appState.dayNotes, ...(parsed.dayNotes || {}) },
         completedSteps: { ...(parsed.completedSteps || {}) },
+        todoChecked: { ...(parsed.todoChecked || {}) },
         favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
         customRestaurants: Array.isArray(parsed.customRestaurants) ? parsed.customRestaurants : [],
         fx: { ...appState.fx, ...(parsed.fx || {}) },
@@ -790,6 +856,98 @@ function renderRestaurants() {
     .join('');
 }
 
+function getTripDiffDays() {
+  const now = new Date();
+  const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const depUtc = Date.UTC(2026, 11, 18);
+  return Math.round((depUtc - todayUtc) / (1000 * 60 * 60 * 24));
+}
+
+function setTodoStage(stage) {
+  appState.activeTodoStage = stage;
+  saveAppState();
+  document.querySelectorAll('.todo-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.stage === stage);
+  });
+  renderCountdownTodos();
+}
+
+function toggleTodoItem(id) {
+  appState.todoChecked[id] = !appState.todoChecked[id];
+  saveAppState();
+  renderCountdownTodos();
+}
+
+function confirmResetTodos() {
+  openConfirm(
+    '출발 전 To-Do 초기화',
+    '체크해 둔 출발 전 To-Do 항목을 모두 해제할까요?',
+    () => {
+      appState.todoChecked = {};
+      saveAppState();
+      renderCountdownTodos();
+      showToast('출발 전 To-Do 체크가 초기화되었습니다.');
+    }
+  );
+}
+
+function renderCountdownTodos() {
+  const container = document.getElementById('todoStageList');
+  if (!container) return;
+
+  const allItems = COUNTDOWN_TODOS.flatMap(g => g.items);
+  const doneTotal = allItems.filter(i => appState.todoChecked[i.id]).length;
+  const pct = allItems.length ? Math.round((doneTotal / allItems.length) * 100) : 0;
+
+  const progText = document.getElementById('todoProgressText');
+  const progBar = document.getElementById('todoProgressBar');
+  if (progText) progText.textContent = `${doneTotal} / ${allItems.length} (${pct}%)`;
+  if (progBar) progBar.style.width = `${pct}%`;
+
+  const diffDays = getTripDiffDays();
+  const visibleGroups =
+    appState.activeTodoStage === '전체'
+      ? COUNTDOWN_TODOS
+      : COUNTDOWN_TODOS.filter(g => g.stage === appState.activeTodoStage);
+
+  container.innerHTML = visibleGroups
+    .map(group => {
+      const isToday = diffDays >= group.minDiff && diffDays <= group.maxDiff;
+      const stageDone = group.items.filter(i => appState.todoChecked[i.id]).length;
+      return `
+        <div class="todo-stage-group${isToday ? ' is-today' : ''}">
+          <div class="todo-stage-head">
+            <div class="todo-stage-title-wrap">
+              <span class="todo-stage-badge">${escapeHtml(group.stage)}</span>
+              ${isToday ? '<span class="todo-today-tag">지금 점검</span>' : ''}
+              <h3 class="todo-stage-title">${escapeHtml(group.dateLabel)}</h3>
+            </div>
+            <span class="todo-stage-count">${stageDone} / ${group.items.length}</span>
+          </div>
+          <ul class="todo-items-ul">
+            ${group.items
+              .map(item => {
+                const checked = Boolean(appState.todoChecked[item.id]);
+                return `
+                  <li>
+                    <label class="todo-item${checked ? ' done' : ''}">
+                      <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTodoItem('${item.id}')" />
+                      <span class="todo-item-content">
+                        <span class="todo-item-title">${escapeHtml(item.title)}</span>
+                        <span class="todo-item-detail">— ${escapeHtml(item.detail)}</span>
+                      </span>
+                    </label>
+                  </li>
+                `;
+              })
+              .join('')}
+          </ul>
+        </div>
+      `;
+    })
+    .join('');
+}
+
 function setChecklistCategory(cat) {
   appState.activeCat = cat;
   saveAppState();
@@ -929,6 +1087,7 @@ function initScrollSpy() {
     '#sec-ohori': 'explore',
     '#sec-restaurants': 'explore',
     '#sec-weather': 'explore',
+    '#sec-todo': 'tools',
     '#sec-tools': 'tools'
   };
 
@@ -978,6 +1137,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('krwInput').value = appState.fx.krw ?? 46000;
   convertCurrency('jpy');
 
+  setTodoStage(appState.activeTodoStage || '전체');
   setChecklistCategory(appState.activeCat || '전체');
   setRestaurantRoute(appState.activeRoute || '전체');
   selectDay(appState.selectedDay || 1);
