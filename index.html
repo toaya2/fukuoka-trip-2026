@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261211g" />
+  <link rel="stylesheet" href="styles.css?v=20261211h" />
 </head>
 <body>
 
@@ -819,7 +819,23 @@
             <span id="dayProgressPill" class="day-progress-pill">진행 0 / 6</span>
           </div>
 
+          <div class="schedule-utility-row">
+            <div id="daySunCutoff" class="sun-cutoff-info">
+              <i class="fa-solid fa-sun"></i>
+              <span>12/18 일출 07:17 · 일몰 17:13 (일본정원 16:45 / 미술관 17:00 입장 마감)</span>
+            </div>
+            <a href="assets/fukuoka-2026-map.kml" download="fukuoka-2026-map.kml" class="btn-kml-download" title="Google 내 지도·Organic Maps에서 바로 불러오기">
+              <i class="fa-solid fa-map"></i> 오프라인 KML 지도
+            </a>
+          </div>
+
           <div id="timelineList" class="timeline"></div>
+
+          <!-- Day-specific Rain / Backup Plan B -->
+          <div id="dayPlanBBox" class="plan-b-box">
+            <div class="plan-b-title"><i class="fa-solid fa-cloud-rain"></i> <span>우천 · 돌발 상황 플랜 B</span></div>
+            <p id="dayPlanBText" style="margin:0;"></p>
+          </div>
 
           <!-- Day 3 Special Advisory Banner -->
           <div id="day3AdvisoryBox" class="advisory-box" style="display:none;">
@@ -833,6 +849,19 @@
               귀국일(<strong>12/20</strong>)에는 호텔 냉장고에서 꺼낸 직후 <strong>보냉백</strong>에 넣어 이동하시고,
               아이스팩은 <span class="text-checked">위탁수하물</span>로 분리하시는 게 안전합니다.
             </p>
+          </div>
+
+          <!-- On-trip Quick Mode Prompt Copier (trip-planner skill) -->
+          <div class="ontrip-quick-box">
+            <span><i class="fa-solid fa-bolt" style="color:var(--accent-gold); margin-right:5px;"></i><strong>현지 실시간 대처:</strong> 질문 복사 후 AI에게 바로 물어보기</span>
+            <div class="ontrip-quick-btns">
+              <button type="button" class="phrase-mini-btn" onclick="copyTextSafe('trip-planner 스킬로 지금 후쿠오카 [현재 위치] 근처에서 1~2시간 남는데, 지금 바로 열려 있는 볼거리·카페 2~3곳(도보 시간·지도 링크 포함) 추천해 줘.', '빈 시간 추천 질문을 복사했습니다.')">
+                <i class="fa-regular fa-clock"></i> 빈 시간 채우기
+              </button>
+              <button type="button" class="phrase-mini-btn" onclick="copyTextSafe('trip-planner 스킬로 지금 후쿠오카에 비가 많이 와서 오늘 남은 일정만 실내 위주 플랜 B로 빠르게 다시 짜줘. (확정 예약은 유지)', '우천 일정 재조정 질문을 복사했습니다.')">
+                <i class="fa-solid fa-umbrella"></i> 비 올 때 일정 재조정
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -850,14 +879,14 @@
 
       <div class="card">
         <div class="ohori-route-bar">
-          <span class="ohori-route-label"><i class="fa-solid fa-route"></i> 12/18(금) 추천 산책 동선</span>
-          <span class="ohori-route-step">호수 산책로 · 수변 카페</span>
+          <span class="ohori-route-label"><i class="fa-solid fa-route"></i> 12/18(금) 추천 동선 (일몰 17:13)</span>
+          <span class="ohori-route-step">일본정원 (16:45 마감)</span>
           <i class="fa-solid fa-chevron-right ohori-route-arrow"></i>
-          <span class="ohori-route-step">후쿠오카시 미술관 (노란 호박)</span>
+          <span class="ohori-route-step">후쿠오카시 미술관 (17:00 마감)</span>
           <i class="fa-solid fa-chevron-right ohori-route-arrow"></i>
-          <span class="ohori-route-step">오호리 일본정원</span>
+          <span class="ohori-route-step">호수 산책 · 카페</span>
           <i class="fa-solid fa-chevron-right ohori-route-arrow"></i>
-          <span class="ohori-route-step">후쿠오카성터 노을 감상</span>
+          <span class="ohori-route-step">후쿠오카성터 노을</span>
         </div>
 
         <div class="ohori-grid">
@@ -869,11 +898,11 @@
               </div>
               <h3 class="ohori-spot-title">후쿠오카시 미술관 (쿠사마 야요이 노란 호박)</h3>
               <p class="ohori-spot-desc">
-                입구 야외의 <strong>쿠사마 야요이 〈노란 호박〉</strong> 조형물은 무료로 사진 찍기 좋은 명소입니다. 12월 추운 오후에 따뜻한 실내 전시와 뮤지엄 카페에서 쉬어가기 좋습니다. (월요일 휴관 · 12/18 금 정상 개관)
+                입구 야외의 <strong>쿠사마 야요이 〈노란 호박〉</strong> 조형물은 무료로 사진 찍기 좋은 명소입니다. 12월 추운 오후에 따뜻한 실내 전시(상설전 ¥200)와 뮤지엄 카페에서 쉬어가기 좋습니다. (월요일 휴관 · 12/18 금 정상 개관)
               </p>
             </div>
             <div class="ohori-spot-foot">
-              <span>실내 관람 · 포토스팟</span>
+              <span>09:30~17:30 (17:00 입장 마감)</span>
               <a href="https://www.google.com/maps/search/?api=1&query=Fukuoka+Art+Museum" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
                 <i class="fa-solid fa-map-pin"></i> 지도
               </a>
@@ -888,11 +917,11 @@
               </div>
               <h3 class="ohori-spot-title">오호리공원 일본정원 (大濠公園 日本庭園)</h3>
               <p class="ohori-spot-desc">
-                소나무, 연못, 다실이 어우러진 아담하고 정갈한 회유식 일본 전통 정원입니다. 입장료(약 ¥250)가 저렴하고 한적해 겨울 오후 차분하게 산책하며 사진 남기기에 좋습니다. (월요일 휴원 · 12/18 금 정상 개관)
+                소나무, 연못, 다실이 어우러진 아담하고 정갈한 회유식 일본 전통 정원입니다. 입장료(¥250)가 저렴하고 한적해 겨울 오후 차분하게 산책하며 사진 남기기에 좋습니다. (월요일 휴원 · 12/18 금 정상 개관)
               </p>
             </div>
             <div class="ohori-spot-foot">
-              <span>입장 약 ¥250 · 17:00 마감</span>
+              <span>09:00~17:00 (16:45 입장 마감 · ¥250)</span>
               <a href="https://www.google.com/maps/search/?api=1&query=Ohori+Park+Japanese+Garden+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
                 <i class="fa-solid fa-map-pin"></i> 지도
               </a>
@@ -1255,7 +1284,7 @@
     </a>
   </nav>
 
-  <script src="app.js?v=20261211f"></script>
+  <script src="app.js?v=20261211h"></script>
   <script src="editor.js?v=20261211"></script>
 </body>
 </html>

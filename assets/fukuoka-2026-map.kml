@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>2026.12.18–12.20 후쿠오카 2박 3일 여행 지도</name>
+    <description>성인 남자 3명 후쿠오카 2박 3일 주요 거점(공항·숙소·폰타나 클리닉·오호리공원·다자이후·하카타역) 오프라인 KML 지도 (2026-12-11 기준 검증)</description>
+
+    <Folder>
+      <name>1일차 · 12/18(금) 공항·나카스·텐진·오호리</name>
+
+      <Placemark>
+        <name>후쿠오카공항 국제선 터미널 (FUK)</name>
+        <description>대한항공 KE787 입국 (07:45→09:15) · 1층 도착 로비 앞 택시 승강장에서 숙소 이동 (약 15~20분, ¥1,800~2,500)</description>
+        <Point>
+          <coordinates>130.4506,33.5859,0</coordinates>
+        </Point>
+      </Placemark>
+
+      <Placemark>
+        <name>더 로얄 파크 캔버스 후쿠오카 나카스 (숙소 · 2박)</name>
+        <description>福岡県福岡市博多区中洲5-6-20 · 1일차 캐리어 보관(3개) 후 이동, 2·3일차 호텔 조식</description>
+        <Point>
+          <coordinates>130.4073,33.5933,0</coordinates>
+        </Point>
+      </Placemark>
+
+      <Placemark>
+        <name>폰타나 클리닉 텐진 (FONTANA CLINIC 天神)</name>
+        <description>福岡県福岡市中央区今泉1-18-23 カーサフォンタナビル 2층 · 12/18(금) 총 2명 예약 (1차 14:15 / 2차 14:45)</description>
+        <Point>
+          <coordinates>130.3985,33.5849,0</coordinates>
+        </Point>
+      </Placemark>
+
+      <Placemark>
+        <name>오호리공원 (Ohori Park)</name>
+        <description>12/18 일몰 17:13 · 둘레 약 2km 호수 산책로·돌다리·스타벅스 오호리공원점</description>
+        <Point>
+          <coordinates>130.3772,33.5847,0</coordinates>
+        </Point>
+      </Placemark>
+
+      <Placemark>
+        <name>후쿠오카시 미술관 (쿠사마 야요이 노란 호박)</name>
+        <description>09:30~17:30 (입장 마감 17:00) · 상설전 ¥200 · 야외 노란 호박 무료 · 월 휴관 (12/18 금 정상 개관)</description>
+        <Point>
+          <coordinates>130.3797,33.5839,0</coordinates>
+        </Point>
+      </Placemark>
+
+      <Placemark>
+        <name>오호리공원 일본정원</name>
+        <description>09:00~17:00 (입장 마감 16:45) · 입장료 ¥250 · 월 휴원 (12/18 금 정상 개관)</description>
+        <Point>
+          <coordinates>130.3765,33.5824,0</coordinates>
+        </Point>
+      </Placemark>
+
+      <Placemark>
+        <name>마이즈루 공원 &amp; 후쿠오카성터 (천수대)</name>
+        <description>무료 입장 · 17:13 일몰 전후 노을 전망 명소</description>
+        <Point>
+          <coordinates>130.3830,33.5842,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+
+    <Folder>
+      <name>2일차 · 12/19(토) 다자이후·하카타역</name>
+
+      <Placemark>
+        <name>다자이후 텐만구 (太宰府天満宮)</name>
+        <description>12월 개문 06:30~18:30 (무료) · 보물전 09:00~16:30(16:00 마감) · 니시테츠 전철 태그리스 이용 시 중앙 개찰구 이용</description>
+        <Point>
+          <coordinates>130.5330,33.5152,0</coordinates>
+        </Point>
+      </Placemark>
+
+      <Placemark>
+        <name>하카타역 (Hakata Station)</name>
+        <description>2일차 오후~저녁 쇼핑(아뮤플라자·한큐·KITTE) 및 모츠나베 저녁 (마에다야 17:00~24:00 / 오오야마 데이토스 11:00~23:00 / 에치고야 17:00~23:00)</description>
+        <Point>
+          <coordinates>130.4206,33.5898,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+
+    <Folder>
+      <name>3일차 · 12/20(일) 귀국</name>
+
+      <Placemark>
+        <name>후쿠오카공항 국제선 출국 (KE792)</name>
+        <description>13:45→15:10 귀국 · 마운자로 펜은 보냉백(기내 수하물), 100ml 초과 젤 아이스팩은 위탁수하물 분리</description>
+        <Point>
+          <coordinates>130.4506,33.5859,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

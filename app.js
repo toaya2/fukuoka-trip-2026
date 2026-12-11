@@ -106,51 +106,51 @@ const DEFAULT_RESTAURANTS = [
   {
     id: 'rest-yabukin',
     route: '1일차 · 나카스/텐진/오호리',
-    tag: '1일차 점심 · 텐진~오호리 동선',
+    tag: '1일차 점심 · 11:30~15:00 (L.O. 14:30)',
     name: '테우치 소바 야부킨 (手打ちそばやぶ金)',
     menu: '수타 소바 정식 (다이묘 2-1-16)',
     price: '점심 1,000~1,999엔 내외',
-    note: '수요일 휴무 · 14:15·14:45 폰타나 클리닉 텐진(2명) 방문 전 부담 없이 가볍게 식사하기 좋은 수타 소바 전문점입니다.',
+    note: '수요일 휴무(12/18 금 영업) · 수타 소바 수량 한정(재료 소진 시 조기 마감)이므로 12:00 전후 방문 추천. 14:15 클리닉 전 가볍게 식사하기 좋습니다.',
     mapQuery: '手打ちそばやぶ金 大名 福岡'
   },
   {
     id: 'rest-hakko',
     route: '1일차 · 나카스/텐진/오호리',
-    tag: '1일차 점심 · 오호리공원 인접',
+    tag: '1일차 점심 · 11:30~14:00 (조기 마감 주의)',
     name: '핫코 쇼쿠도 (HAKKO食堂)',
     menu: '고등어·돼지고기·닭날개 누카다키 정식 (오테몬 3-2-26)',
     price: '점심 1,000~1,999엔 내외',
-    note: '월·일 휴무 · 오호리코엔역 4번 출구 도보 약 2분 거리로 12/18(금) 일정 및 오호리공원 산책과 동선이 잘 맞습니다.',
+    note: '일·월 휴무(12/18 금 영업) · 점심 14:00 마감(저녁 17:00~22:00)이므로 12:30 이전 방문 권장. 오호리코엔역 4번 출구 도보 2분 거리입니다.',
     mapQuery: 'HAKKO食堂 福岡 大濠公園'
   },
   {
     id: 'rest-yoshida',
     route: '1일차 · 나카스/텐진/오호리',
-    tag: '1일차 점심 · 든든한 식사',
+    tag: '1일차 점심 · 11:30~14:30 (L.O. 14:30)',
     name: '돈카츠 요시다 (とんかつ よしだ)',
     menu: '저온 조리 돈카츠 (게고 2-18-13)',
     price: '점심 2,000~2,999엔 내외',
-    note: '화·수 휴무 · 아카사카역 도보 약 6분 거리로 클리닉·오호리 이동 전 든든한 점심을 원할 때 추천합니다.',
+    note: '화·수 휴무(12/18 금 영업 · 저녁 18:00~20:00) · 아카사카역 도보 약 6분 거리로 클리닉·오호리 이동 전 든든한 점심을 원할 때 추천합니다.',
     mapQuery: 'とんかつ よしだ 今泉 警固 福岡'
   },
   {
     id: 'rest-dazaifu',
     route: '2일차 · 다자이후/하카타역',
-    tag: '2일차 낮 · 다자이후 참배길',
+    tag: '2일차 낮 · 텐만구 06:30~18:30',
     name: '다자이후 참배길 간식·명란 요리 (후쿠야 다자이후점·카사노야·테라다야)',
     menu: '우메가에모치, 명란차즈케 등 참배길 간식·정식',
     price: '간식·식사 500~2,000엔 내외',
-    note: '다자이후 텐만구 참배길 산책 중 가볍게 즐기기 좋으며, 카사노야·테라다야 등 참배길 일대 찻집·식당과 함께 둘러보기 편합니다.',
+    note: '12월 다자이후 텐만구 개문 06:30~18:30(보물전 16:00 입장 마감). 참배길 찻집·상점은 보통 09:30~17:00 영업하므로 낮 시간대 방문이 적당합니다.',
     mapQuery: '太宰府天満宮 参道 福岡'
   },
   {
     id: 'rest-hakata-motsu',
     route: '2일차 · 다자이후/하카타역',
-    tag: '2일차 저녁 · 하카타역 쇼핑·저녁',
+    tag: '2일차 저녁 · 토요일 3인 예약 권장',
     name: '하카타 모츠나베 마에다야 하카타점 · 에치고야 · 오오야마',
     menu: '모츠나베(소곱창 전골), 참깨 고등어, 명란 요리',
     price: '저녁 2,000~3,999엔 내외',
-    note: '12/19(토) 다자이후 관광 후 하카타역 이동 동선에 맞춰 저녁 식사와 쇼핑을 함께하기 좋은 하카타역 주변 대표 맛집들입니다.',
+    note: '마에다야 17:00~24:00(L.O. 23:00) · 오오야마 데이토스 B1F 11:00~23:00(브레이크 없음·L.O. 22:30) · 에치고야 17:00~23:00(L.O. 22:30). 12/19(토) 저녁은 웨이팅이 길어 예약 권장!',
     mapQuery: '博多もつ鍋 前田屋 博多店'
   },
   {
@@ -482,6 +482,24 @@ function renderDecemberCalendar() {
   }
 }
 
+const DAY_META = {
+  1: {
+    sunCutoff: '12/18 일출 07:17 · 일몰 17:13 (일본정원 16:45 / 미술관 17:00 입장 마감)',
+    planB:
+      '비·강풍 시 ① 숙소→클리닉 이동은 텐진 지하상가 실내 직통 또는 201·203번 버스(今泉一丁目 하차 도보 1분) 이용 ② 클리닉 후 오호리공원 야외 산책 대신 후쿠오카시 미술관(실내 · 17:00 입장 마감) + 스타벅스 오호리공원점 / 텐진 파르코·빅카메라 실내 코스로 전환하세요.'
+  },
+  2: {
+    sunCutoff: '12/19 일출 07:18 · 일몰 17:13 (다자이후 06:30~18:30 / 보물전 16:00 마감)',
+    planB:
+      '폭우·추위 심할 때 다자이후 참배길은 1시간 내외(본전 참배 + 우메가에모치)로 단축하고, 하카타역 직결 실내 복합시설(아뮤플라자·하카타 한큐·KITTE·데이토스 B1F 오오야마 모츠나베) 중심으로 여유롭게 즐기세요.'
+  },
+  3: {
+    sunCutoff: '12/20 KE792 13:45 출발 (최소 11:30~11:45 공항 도착 권장)',
+    planB:
+      '비가 오거나 짐이 무거울 경우 지하철·셔틀 환승 대신 호텔 프런트에서 택시를 불러 공항 국제선(약 15~20분)으로 바로 이동하시는 것이 훨씬 안전합니다.'
+  }
+};
+
 function getScheduleItems() {
   const depNo = appState.flight.depFlightNo || 'KE787';
   const retNo = appState.flight.retFlightNo || 'KE792';
@@ -497,22 +515,26 @@ function getScheduleItems() {
         title: `${depNo} 입국 (예약번호 ${pnr}) & 공항→호텔 택시 이동`,
         desc: `대한항공 ${depNo}(예약번호 ${pnr}) 입국 후 국제선 1층 도착 로비 앞 택시 승강장에서 택시 탑승(자동문). 약 15~20분 소요, 예상 요금 약 ¥1,800~¥2,500(현금·카드 가능).`,
         mapQuery: 'Fukuoka Airport International Terminal',
+        hopUrl: 'https://www.google.com/maps/dir/?api=1&origin=Fukuoka+Airport+International+Terminal&destination=The+Royal+Park+Canvas+Fukuoka+Nakasu&travelmode=driving',
+        hopLabel: '공항→숙소 경로',
         highlight: false
       },
       {
         id: 'd1-2',
         time: '숙소 경유 · 캐리어 보관',
         title: '더 로얄 파크 캔버스 후쿠오카 나카스 캐리어 보관',
-        desc: '프런트에서 「チェックイン前に荷物を預かっていただけますか？」(체크인 마에니 니모츠오 아즈캇테 이타다케마스카?) 회화를 활용해 캐리어를 맡기고 가벼운 차림으로 이동합니다.',
+        desc: '프런트에서 「チェックイン前に荷物を預かっていただけますか？」(체크인 마에니 니모츠오 아즈캇테 이타다케마스카?) 회화를 활용해 캐리어 3개를 맡기고 가벼운 차림으로 이동합니다.',
         mapQuery: 'The Royal Park Canvas Fukuoka Nakasu',
         highlight: false
       },
       {
         id: 'd1-3',
-        time: '점심 시간',
+        time: '점심 (11:30~13:30 권장)',
         title: '점심 식사 (나카스 · 텐진 · 오호리 동선)',
-        desc: '테우치 소바 야부킨, 핫코 쇼쿠도, 돈카츠 요시다 등 클리닉 이동 동선에 맞춘 점심 식사를 즐깁니다.',
+        desc: '12/18(금) 모두 정상 영업 — 야부킨(11:30~15:00 · 소진 마감), 핫코 쇼쿠도(11:30~14:00 마감 주의), 돈카츠 요시다(11:30~14:30) 중 선택.',
         mapQuery: 'Tenjin Fukuoka',
+        hopUrl: 'https://www.google.com/maps/dir/?api=1&origin=The+Royal+Park+Canvas+Fukuoka+Nakasu&destination=Tenjin+Fukuoka&travelmode=walking',
+        hopLabel: '숙소→텐진 도보',
         highlight: false
       },
       {
@@ -521,22 +543,28 @@ function getScheduleItems() {
         title: '병원 예약 · 후쿠오카 폰타나 클리닉 텐진 (FONTANA CLINIC 天神 · 총 2명)',
         desc: '주소: 福岡県福岡市中央区今泉1-18-23 2층 (호텔에서 도보 15~20분 / 버스 10~15분 · 「今泉一丁目」 하차 도보 1분). 1차 14:15 / 2차 14:45 순차 예약 — 2명 모두 여권·예약내역 지참 및 사전 문진 확인.',
         mapQuery: '福岡県福岡市中央区今泉1-18-23 FONTANA CLINIC',
+        hopUrl: 'https://www.google.com/maps/dir/?api=1&origin=The+Royal+Park+Canvas+Fukuoka+Nakasu&destination=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E4%BB%8A%E6%B3%891-18-23&travelmode=walking',
+        hopLabel: '숙소→클리닉 길찾기',
         highlight: true
       },
       {
         id: 'd1-5',
-        time: '오후 산책',
-        title: '오호리공원 산책',
-        desc: '클리닉 일정 후 오호리공원 연못 주변 산책로를 따라 여유롭게 걸으며 오후 시간을 보냅니다.',
+        time: '오후 산책 (일몰 17:13 전)',
+        title: '오호리공원 산책 · 일본정원(16:45 마감) · 미술관(17:00 마감)',
+        desc: '클리닉 종료(15:30~) 후 바로 이동해 일본정원(16:45 입장 마감) 또는 후쿠오카시 미술관(17:00 입장 마감·노란 호박)을 먼저 보고, 17:13 일몰 전후 호수 산책로를 걷는 순서가 알찹니다.',
         mapQuery: 'Ohori Park Fukuoka',
+        hopUrl: 'https://www.google.com/maps/dir/?api=1&origin=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E4%BB%8A%E6%B3%891-18-23&destination=Ohori+Park+Fukuoka&travelmode=transit',
+        hopLabel: '클리닉→오호리 길찾기',
         highlight: false
       },
       {
         id: 'd1-6',
         time: '저녁 · 숙소 복귀',
         title: '숙소 체크인 및 나카스 저녁 시간',
-        desc: '더 로얄 파크 캔버스 후쿠오카 나카스로 돌아와 체크인하고 나카스 주변에서 저녁 식사 및 휴식을 취합니다.',
+        desc: '오호리코엔역에서 시영 지하철 공항선(태그리스 지원)으로 나카스카와바타역 복귀 → 숙소 체크인 후 나카스 주변에서 저녁 식사 및 휴식.',
         mapQuery: 'Nakasu Fukuoka',
+        hopUrl: 'https://www.google.com/maps/dir/?api=1&origin=Ohori+Park+Fukuoka&destination=The+Royal+Park+Canvas+Fukuoka+Nakasu&travelmode=transit',
+        hopLabel: '오호리→숙소 길찾기',
         highlight: false
       }
     ],
@@ -551,18 +579,22 @@ function getScheduleItems() {
       },
       {
         id: 'd2-2',
-        time: '오전~낮 · 다자이후',
+        time: '오전~낮 · 다자이후 (06:30~18:30)',
         title: '다자이후 관광 (다자이후 텐만구 & 참배길)',
-        desc: '다자이후로 이동해 다자이후 텐만구와 참배길 주변을 둘러보며 우메가에모치 등 산책과 간식을 즐깁니다.',
+        desc: '니시테츠 후쿠오카(텐진)역 → 후츠카이치 환승 → 다자이후역(태그리스 전 역 지원 · 중앙 개찰구 이용). 텐만구 참배(무료)와 참배길 우메가에모치·간식을 즐깁니다.',
         mapQuery: 'Dazaifu Tenmangu Fukuoka',
+        hopUrl: 'https://www.google.com/maps/dir/?api=1&origin=The+Royal+Park+Canvas+Fukuoka+Nakasu&destination=Dazaifu+Tenmangu+Fukuoka&travelmode=transit',
+        hopLabel: '숙소→다자이후 길찾기',
         highlight: false
       },
       {
         id: 'd2-3',
         time: '오후~저녁 · 하카타역',
-        title: '하카타역 이동 & 쇼핑·저녁',
-        desc: '하카타역으로 이동해 쇼핑과 모츠나베 저녁 식사를 마친 뒤 더 로얄 파크 캔버스 후쿠오카 나카스로 돌아옵니다.',
+        title: '하카타역 이동 & 쇼핑·모츠나베 저녁',
+        desc: '다자이후 라이너 버스 「타비토」(태그리스 지원) 또는 전철로 하카타역 이동 → 쇼핑 및 모츠나베 저녁(마에다야 17:00~ / 오오야마 데이토스 11:00~23:00 / 에치고야 17:00~) 후 숙소 복귀.',
         mapQuery: 'Hakata Station Fukuoka',
+        hopUrl: 'https://www.google.com/maps/dir/?api=1&origin=Dazaifu+Tenmangu+Fukuoka&destination=Hakata+Station+Fukuoka&travelmode=transit',
+        hopLabel: '다자이후→하카타 길찾기',
         highlight: false
       }
     ],
@@ -579,8 +611,10 @@ function getScheduleItems() {
         id: 'd3-2',
         time: `오전~오후 · 대한항공 ${retNo}${retT}`,
         title: `후쿠오카 공항 이동 & ${retNo} 귀국 (예약번호 ${pnr})`,
-        desc: `후쿠오카 공항으로 이동해 위탁수하물(아이스팩 분리) 접수 및 출국 수속 후 대한항공 ${retNo}(예약번호 ${pnr})편 기내 수하물로 마운자로 펜을 소지해 귀국합니다.`,
+        desc: `최소 11:30~11:45 공항 국제선 도착 권장. 위탁수하물(아이스팩 분리) 접수 및 출국 수속 후 대한항공 ${retNo}(예약번호 ${pnr})편 기내 수하물로 마운자로 펜을 소지해 귀국합니다.`,
         mapQuery: 'Fukuoka Airport International Terminal',
+        hopUrl: 'https://www.google.com/maps/dir/?api=1&origin=The+Royal+Park+Canvas+Fukuoka+Nakasu&destination=Fukuoka+Airport+International+Terminal&travelmode=driving',
+        hopLabel: '숙소→공항 길찾기',
         highlight: false
       }
     ]
@@ -594,6 +628,16 @@ function selectDay(day) {
   document.querySelectorAll('.day-tab').forEach(btn => {
     btn.classList.toggle('active', Number(btn.dataset.day) === day);
   });
+
+  const meta = DAY_META[day];
+  const sunEl = document.getElementById('daySunCutoff');
+  const planBEl = document.getElementById('dayPlanBText');
+  if (meta && sunEl) {
+    sunEl.innerHTML = `<i class="fa-solid fa-sun"></i><span>${escapeHtml(meta.sunCutoff)}</span>`;
+  }
+  if (meta && planBEl) {
+    planBEl.textContent = meta.planB;
+  }
 
   const advisoryBox = document.getElementById('day3AdvisoryBox');
   if (advisoryBox) {
@@ -630,6 +674,11 @@ function renderTimeline() {
           <div class="timeline-head">
             <div class="timeline-time">${escapeHtml(item.time)}</div>
             <div class="timeline-actions">
+              ${
+                item.hopUrl
+                  ? `<a href="${item.hopUrl}" target="_blank" rel="noopener noreferrer" class="timeline-hop-chip"><i class="fa-solid fa-diamond-turn-right"></i> ${escapeHtml(item.hopLabel || '길찾기')}</a>`
+                  : ''
+              }
               <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}" target="_blank" rel="noopener noreferrer" class="timeline-map-chip">
                 <i class="fa-solid fa-map-pin"></i> 지도
               </a>

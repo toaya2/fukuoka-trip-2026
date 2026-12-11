@@ -1180,6 +1180,111 @@ main {
   border-radius: 999px;
 }
 
+.schedule-utility-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: var(--accent-indigo-soft);
+  border: 1px solid rgba(29, 53, 87, 0.14);
+  font-size: 0.78rem;
+  color: var(--ink-primary);
+}
+
+.sun-cutoff-info {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.sun-cutoff-info i {
+  color: var(--accent-vermilion);
+  flex-shrink: 0;
+}
+
+.btn-kml-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--ink-primary);
+  color: #F4DFB8;
+  text-decoration: none;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: opacity 0.18s ease;
+}
+
+.btn-kml-download:hover {
+  opacity: 0.9;
+}
+
+.timeline-hop-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-pine);
+  background: var(--accent-pine-soft);
+  border: 1px solid rgba(25, 107, 99, 0.25);
+  padding: 3px 9px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.timeline-hop-chip:hover {
+  background: var(--accent-pine);
+  color: #FFFFFF;
+}
+
+.plan-b-box {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: #F0F6FC;
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  line-height: 1.58;
+}
+
+.plan-b-title {
+  font-weight: 800;
+  color: #1E40AF;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.ontrip-quick-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: var(--bg-paper);
+  border: 1px dashed var(--border-strong);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.77rem;
+  color: var(--ink-secondary);
+}
+
+.ontrip-quick-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .timeline {
   position: relative;
   padding-left: 28px;
@@ -1262,6 +1367,7 @@ main {
 
 .timeline-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
