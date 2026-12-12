@@ -3,7 +3,7 @@ const STORAGE_KEY = 'fukuoka_2026_1218_1220_homepage_v5';
 const DEFAULT_CHECKLIST = [
   {
     id: 'item-p1',
-    text: '여권 (유효기간 확인) 및 항공 e-티켓 (가는 편 KE787 / 오는 편 KE792 · F5PXRN)',
+    text: '여권 (유효기간 확인) 및 항공 e-티켓 (가는 편 KE787 / 오는 편 KE792)',
     cat: '필수품',
     done: false
   },
@@ -172,7 +172,7 @@ const COUNTDOWN_TODOS = [
     minDiff: 6,
     maxDiff: 99,
     items: [
-      { id: 'td-7-1', title: '3명 여권 유효기간 & 영문명 대조', detail: '항공 예약(KE787 / KE792 · PNR F5PXRN) 영문 성함과 3명 여권 철자 일치 확인' },
+      { id: 'td-7-1', title: '3명 여권 유효기간 & 영문명 대조', detail: '항공 예약(KE787 / KE792) 영문 성함과 3명 여권 철자 일치 확인' },
       { id: 'td-7-2', title: '폰타나 클리닉 텐진(2명 · 14:15 / 14:45) 사전 문진 확인', detail: '클리닉 안내 메일·사전 문진표 작성 여부 및 신분증·예약내역 점검' },
       { id: 'td-7-3', title: '2일차(12/19 토) 저녁 모츠나베 3명 사전 예약', detail: '토요일 저녁 하카타역(마에다야·에치고야·오오야마)은 대기가 길어 미리 3인석 예약 권장' },
       { id: 'td-7-4', title: '태그리스(컨택리스) 카드 1인 1장 확인', detail: '성인 3명 각자 비접촉(물결 마크) 지원 트래블·신용카드 보유 확인 (미보유 시 즉시 발급·페이 등록)' },
@@ -198,7 +198,7 @@ const COUNTDOWN_TODOS = [
     maxDiff: 3,
     items: [
       { id: 'td-3-1', title: '12/18~12/20 후쿠오카 현지 일기예보 확인', detail: '비 예보 강도·최저기온(4~5℃) 확인 후 방한 소품·우산·여분 양말 최종 조정' },
-      { id: 'td-3-2', title: '필수 예약·QR코드 모바일 스크린샷 저장', detail: '항공 e-티켓(F5PXRN), 숙소·클리닉 예약내역, 3명 비짓재팬 QR캡처 및 홈페이지 홈 화면 추가' },
+      { id: 'td-3-2', title: '필수 예약·QR코드 모바일 스크린샷 저장', detail: '항공 e-티켓, 숙소·클리닉 예약내역, 3명 비짓재팬 QR캡처 및 홈페이지 홈 화면 추가' },
       { id: 'td-3-3', title: '1일차 공항→숙소 택시 전략 공유', detail: '큰 위탁 캐리어 3개라면 공항 1층 승강장에서 JPN TAXI(검은색 박스형) 또는 대형 택시 탑승 합의' }
     ]
   },
@@ -232,7 +232,6 @@ let appState = {
   flight: {
     depFlightNo: 'KE787',
     retFlightNo: 'KE792',
-    pnr: 'F5PXRN',
     depTime: '07:45 → 09:15',
     retTime: '13:45 → 15:10'
   },
@@ -354,9 +353,14 @@ function loadAppState() {
     console.error('Failed to load state:', err);
   }
 
-  if (!appState.flight.pnr) appState.flight.pnr = 'F5PXRN';
   if (!appState.flight.depFlightNo) appState.flight.depFlightNo = 'KE787';
   if (!appState.flight.retFlightNo) appState.flight.retFlightNo = 'KE792';
+  if (appState.flight.pnr) delete appState.flight.pnr;
+
+  appState.checklist = appState.checklist.map(item => ({
+    ...item,
+    text: String(item.text || '').replace(/\s*·\s*F5PXRN/gi, '')
+  }));
 
   const existingIds = new Set(appState.checklist.map(i => i.id));
   DEFAULT_CHECKLIST.forEach(defItem => {
@@ -402,7 +406,6 @@ function toggleMobileCalendar() {
 function syncFlightUI() {
   const depNo = (appState.flight.depFlightNo || 'KE787').trim() || 'KE787';
   const retNo = (appState.flight.retFlightNo || 'KE792').trim() || 'KE792';
-  const pnr = (appState.flight.pnr || 'F5PXRN').trim() || 'F5PXRN';
   const depTime = (appState.flight.depTime || '07:45 → 09:15').trim();
   const retTime = (appState.flight.retTime || '13:45 → 15:10').trim();
 
@@ -412,15 +415,8 @@ function syncFlightUI() {
   document.getElementById('retTimeDisplay').textContent = retTime || '시간 미입력';
   document.getElementById('legendDepCode').textContent = depNo;
   document.getElementById('legendRetCode').textContent = retNo;
-  const pnrEl = document.getElementById('pnrCodeText');
-  if (pnrEl) pnrEl.textContent = pnr;
   document.getElementById('heroDepSummary').textContent = depTime ? `${depNo} · ${depTime}` : depNo;
   document.getElementById('heroRetSummary').textContent = retTime ? `${retNo} · ${retTime}` : retNo;
-}
-
-function copyPnrCode() {
-  const pnr = (appState.flight.pnr || 'F5PXRN').trim();
-  copyTextSafe(pnr, `항공 예약번호 ${pnr}를 복사했습니다.`);
 }
 
 function jumpToDay(day) {
@@ -509,7 +505,6 @@ const DAY_META = {
 function getScheduleItems() {
   const depNo = appState.flight.depFlightNo || 'KE787';
   const retNo = appState.flight.retFlightNo || 'KE792';
-  const pnr = appState.flight.pnr || 'F5PXRN';
   const depT = appState.flight.depTime ? ` (${appState.flight.depTime})` : '';
   const retT = appState.flight.retTime ? ` (${appState.flight.retTime})` : '';
 
@@ -518,8 +513,8 @@ function getScheduleItems() {
       {
         id: 'd1-1',
         time: `오전 · 대한항공 ${depNo}${depT}`,
-        title: `${depNo} 입국 (예약번호 ${pnr}) & 공항→호텔 택시 이동`,
-        desc: `대한항공 ${depNo}(예약번호 ${pnr}) 입국 후 국제선 1층 도착 로비 앞 택시 승강장에서 택시 탑승(자동문). 약 15~20분 소요, 예상 요금 약 ¥1,800~¥2,500(현금·카드 가능).`,
+        title: `${depNo} 입국 & 공항→호텔 택시 이동`,
+        desc: `대한항공 ${depNo} 입국 후 국제선 1층 도착 로비 앞 택시 승강장에서 택시 탑승(자동문). 약 15~20분 소요, 예상 요금 약 ¥1,800~¥2,500(현금·카드 가능).`,
         mapQuery: 'Fukuoka Airport International Terminal',
         hopUrl: 'https://www.google.com/maps/dir/?api=1&origin=Fukuoka+Airport+International+Terminal&destination=The+Royal+Park+Canvas+Fukuoka+Nakasu&travelmode=driving',
         hopLabel: '공항→숙소 경로',
@@ -616,8 +611,8 @@ function getScheduleItems() {
       {
         id: 'd3-2',
         time: `오전~오후 · 대한항공 ${retNo}${retT}`,
-        title: `후쿠오카 공항 이동 & ${retNo} 귀국 (예약번호 ${pnr})`,
-        desc: `최소 11:30~11:45 공항 국제선 도착 권장. 위탁수하물(아이스팩 분리) 접수 및 출국 수속 후 대한항공 ${retNo}(예약번호 ${pnr})편 기내 수하물로 마운자로 펜을 소지해 귀국합니다.`,
+        title: `후쿠오카 공항 이동 & ${retNo} 귀국`,
+        desc: `최소 11:30~11:45 공항 국제선 도착 권장. 위탁수하물(아이스팩 분리) 접수 및 출국 수속 후 대한항공 ${retNo}편 기내 수하물로 마운자로 펜을 소지해 귀국합니다.`,
         mapQuery: 'Fukuoka Airport International Terminal',
         hopUrl: 'https://www.google.com/maps/dir/?api=1&origin=The+Royal+Park+Canvas+Fukuoka+Nakasu&destination=Fukuoka+Airport+International+Terminal&travelmode=driving',
         hopLabel: '숙소→공항 길찾기',
@@ -1152,15 +1147,42 @@ function collapseAllMobileSections() {
   });
 }
 
-function forceReloadLatest() {
+async function forceReloadLatest() {
   const btn = document.getElementById('appRefreshBtn');
   if (btn) btn.disabled = true;
+  if (!navigator.onLine) {
+    if (btn) btn.disabled = false;
+    if (typeof showToast === 'function') {
+      showToast('오프라인 상태입니다. 저장된 화면으로 동작 중입니다.');
+    }
+    return;
+  }
   if (typeof showToast === 'function') {
     showToast('최신 화면을 불러오는 중입니다…');
+  }
+  try {
+    if ('caches' in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map(k => caches.delete(k)));
+    }
+    if ('serviceWorker' in navigator) {
+      const reg = await navigator.serviceWorker.getRegistration();
+      if (reg) await reg.update();
+    }
+  } catch (e) {
+    // Ignore cache clear errors
   }
   const url = new URL(window.location.href);
   url.searchParams.set('v', Date.now().toString(36));
   window.location.replace(url.toString());
+}
+
+function registerOfflineServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
 }
 
 function goMobileHome(e) {
@@ -1308,6 +1330,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollSpy();
   initMobileCollapsibles();
   updateNavHeightVar();
+  registerOfflineServiceWorker();
   window.addEventListener('resize', updateNavHeightVar);
   window.addEventListener('load', updateNavHeightVar);
 
