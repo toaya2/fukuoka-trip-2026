@@ -1194,10 +1194,15 @@ document.addEventListener('DOMContentLoaded', () => {
   updateDDay();
   syncFlightUI();
 
-  document.getElementById('fxRateInput').value = appState.fx.rate ?? 920;
-  document.getElementById('jpyInput').value = appState.fx.jpy ?? 5000;
-  document.getElementById('krwInput').value = appState.fx.krw ?? 46000;
-  convertCurrency('jpy');
+  const fxRateEl = document.getElementById('fxRateInput');
+  const jpyEl = document.getElementById('jpyInput');
+  const krwEl = document.getElementById('krwInput');
+  if (fxRateEl && jpyEl && krwEl) {
+    fxRateEl.value = appState.fx.rate ?? 920;
+    jpyEl.value = appState.fx.jpy ?? 5000;
+    krwEl.value = appState.fx.krw ?? 46000;
+    convertCurrency('jpy');
+  }
 
   setTodoStage(appState.activeTodoStage || '전체');
   setChecklistCategory(appState.activeCat || '전체');
