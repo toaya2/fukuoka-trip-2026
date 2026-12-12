@@ -1205,12 +1205,7 @@ function initMobileCollapsibles() {
 }
 
 function initScrollSpy() {
-  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
   const bottomItems = Array.from(document.querySelectorAll('.bottom-nav-item'));
-  const sections = navLinks
-    .map(link => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
-
   const sectionToBottomGroup = {
     '#sec-booking': 'booking',
     '#sec-day1-guide': 'move',
@@ -1225,6 +1220,10 @@ function initScrollSpy() {
     '#sec-tools': 'tools'
   };
 
+  const sections = Object.keys(sectionToBottomGroup)
+    .map(sel => document.querySelector(sel))
+    .filter(Boolean);
+
   if (!('IntersectionObserver' in window) || !sections.length) return;
 
   const observer = new IntersectionObserver(
@@ -1232,13 +1231,6 @@ function initScrollSpy() {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           const id = '#' + entry.target.id;
-          navLinks.forEach(l => {
-            const isActive = l.getAttribute('href') === id;
-            l.classList.toggle('active', isActive);
-            if (isActive && window.innerWidth <= 768) {
-              l.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-            }
-          });
           const grp = sectionToBottomGroup[id];
           if (grp) {
             bottomItems.forEach(item => item.classList.toggle('active', item.dataset.group === grp));
