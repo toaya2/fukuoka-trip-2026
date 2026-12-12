@@ -106,6 +106,15 @@ h1, h2, h3, .font-serif-editorial {
   white-space: nowrap;
 }
 
+.brand-mark-img {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(19, 34, 56, 0.2);
+  flex-shrink: 0;
+}
+
 .brand-mark {
   width: 34px;
   height: 34px;
@@ -2785,7 +2794,8 @@ main {
     gap: 8px;
   }
 
-  .brand-mark {
+  .brand-mark,
+  .brand-mark-img {
     width: 30px;
     height: 30px;
     border-radius: 9px;
