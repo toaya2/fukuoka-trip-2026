@@ -1104,7 +1104,16 @@ function initMobileCollapsibles() {
       const a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
       if (!a) return;
       const id = a.getAttribute('href').slice(1);
-      if (id) expandSectionFor(document.getElementById(id));
+      if (!id) return;
+      const targetEl = document.getElementById(id);
+      if (!targetEl) return;
+      e.preventDefault();
+      expandSectionFor(targetEl);
+      updateNavHeightVar();
+      targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+      if (history.replaceState) {
+        history.replaceState(null, '', '#' + id);
+      }
     },
     true
   );

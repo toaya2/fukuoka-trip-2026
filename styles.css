@@ -2760,7 +2760,7 @@ main {
 @media (max-width: 768px) {
   body {
     padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .container {
@@ -2807,9 +2807,9 @@ main {
 
   .nav-links {
     order: 3;
-    width: calc(100% + 28px);
-    margin: 2px -14px 0;
-    padding: 4px 14px 4px;
+    width: 100%;
+    margin: 2px 0 0;
+    padding: 4px 2px;
     gap: 6px;
     -webkit-overflow-scrolling: touch;
   }
@@ -3240,6 +3240,13 @@ main {
   .bottom-nav-item.active {
     color: var(--accent-vermilion);
     background: var(--accent-vermilion-soft);
+  }
+
+  .site-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 14px;
   }
 }
 
