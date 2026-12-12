@@ -245,7 +245,7 @@ let appState = {
   activeCat: '전체',
   todoChecked: {},
   activeTodoStage: '전체',
-  fx: { rate: 920, jpy: 5000, krw: 46000 }
+  fx: { rate: 821.88, jpy: 5000, krw: 41094, updatedAt: '' }
 };
 
 let toastTimer = null;
@@ -1018,33 +1018,105 @@ function confirmResetChecklist() {
   );
 }
 
+function updateFxRateDisplay() {
+  const rate = Number(appState.fx.rate) || 821.88;
+  const rateEl = document.getElementById('fxLiveRateText');
+  const badgeEl = document.getElementById('fxUpdatedBadge');
+  if (rateEl) {
+    rateEl.textContent = `100엔 = ₩${rate.toFixed(1)}`;
+  }
+  if (badgeEl && appState.fx.updatedAt) {
+    badgeEl.textContent = appState.fx.updatedAt;
+  }
+}
+
+async function fetchLiveFxRate(showFeedback = false) {
+  const badgeEl = document.getElementById('fxUpdatedBadge');
+  const btnEl = document.getElementById('fxRefreshBtn');
+  if (badgeEl) badgeEl.textContent = '조회 중…';
+  if (btnEl) btnEl.disabled = true;
+
+  let newRate = null;
+  let dateTag = '';
+
+  try {
+    const res = await fetch('https://open.er-api.com/v6/latest/JPY');
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.rates && typeof data.rates.KRW === 'number') {
+        newRate = Number((data.rates.KRW * 100).toFixed(2));
+        const d = data.time_last_update_utc ? new Date(data.time_last_update_utc) : new Date();
+        dateTag = `${d.getMonth() + 1}/${d.getDate()} 기준`;
+      }
+    }
+  } catch (e) {
+    // Fallback to frankfurter.dev below
+  }
+
+  if (!newRate) {
+    try {
+      const res2 = await fetch('https://api.frankfurter.dev/v1/latest?base=JPY&symbols=KRW');
+      if (res2.ok) {
+        const data2 = await res2.json();
+        if (data2 && data2.rates && typeof data2.rates.KRW === 'number') {
+          newRate = Number((data2.rates.KRW * 100).toFixed(2));
+          dateTag = data2.date ? `${data2.date.slice(5).replace('-', '/')} 기준` : '최신 기준';
+        }
+      }
+    } catch (e2) {
+      // Keep cached rate
+    }
+  }
+
+  if (btnEl) btnEl.disabled = false;
+
+  if (newRate) {
+    appState.fx.rate = newRate;
+    appState.fx.updatedAt = dateTag;
+    updateFxRateDisplay();
+    convertCurrency('jpy');
+    if (showFeedback) {
+      showToast(`최신 환율(100엔 = ₩${newRate.toFixed(1)})을 불러왔습니다.`);
+    }
+  } else {
+    if (badgeEl) badgeEl.textContent = appState.fx.updatedAt || '오프라인(저장값)';
+    updateFxRateDisplay();
+    if (showFeedback) {
+      showToast('오프라인 상태라 마지막 저장 환율을 표시합니다.');
+    }
+  }
+}
+
 function applyFxPreset(jpyAmount) {
   document.getElementById('jpyInput').value = jpyAmount;
   convertCurrency('jpy');
 }
 
 function convertCurrency(source) {
-  const rateInput = document.getElementById('fxRateInput');
   const jpyInput = document.getElementById('jpyInput');
   const krwInput = document.getElementById('krwInput');
+  if (!jpyInput || !krwInput) return;
 
-  const rate = Math.max(1, Number(rateInput.value) || 920);
+  const rate = Math.max(1, Number(appState.fx.rate) || 821.88);
   if (source === 'krw') {
     const krw = Number(krwInput.value) || 0;
     const jpy = Math.round((krw / rate) * 100);
     jpyInput.value = jpy;
-    appState.fx = { rate, jpy, krw };
+    appState.fx = { ...appState.fx, rate, jpy, krw };
   } else {
     const jpy = Number(jpyInput.value) || 0;
     const krw = Math.round((jpy / 100) * rate);
     krwInput.value = krw;
-    appState.fx = { rate, jpy, krw };
+    appState.fx = { ...appState.fx, rate, jpy, krw };
   }
 
   saveAppState();
-  document.getElementById('fxSummaryText').textContent = `¥${Number(
-    jpyInput.value || 0
-  ).toLocaleString()} → 약 ₩${Number(krwInput.value || 0).toLocaleString()}`;
+  const sumEl = document.getElementById('fxSummaryText');
+  if (sumEl) {
+    sumEl.textContent = `¥${Number(jpyInput.value || 0).toLocaleString()} → 약 ₩${Number(
+      krwInput.value || 0
+    ).toLocaleString()}`;
+  }
 }
 
 function updateNavHeightVar() {
@@ -1194,14 +1266,14 @@ document.addEventListener('DOMContentLoaded', () => {
   updateDDay();
   syncFlightUI();
 
-  const fxRateEl = document.getElementById('fxRateInput');
   const jpyEl = document.getElementById('jpyInput');
   const krwEl = document.getElementById('krwInput');
-  if (fxRateEl && jpyEl && krwEl) {
-    fxRateEl.value = appState.fx.rate ?? 920;
+  if (jpyEl && krwEl) {
     jpyEl.value = appState.fx.jpy ?? 5000;
-    krwEl.value = appState.fx.krw ?? 46000;
+    krwEl.value = appState.fx.krw ?? 41094;
+    updateFxRateDisplay();
     convertCurrency('jpy');
+    fetchLiveFxRate(false);
   }
 
   setTodoStage(appState.activeTodoStage || '전체');

@@ -2386,7 +2386,43 @@ main {
   top: 84px;
 }
 
-/* FX Quick Presets */
+/* FX Live Banner & Quick Presets */
+.fx-live-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--accent-pine-soft);
+  border: 1px solid rgba(25, 107, 99, 0.22);
+  margin-bottom: 12px;
+}
+
+.fx-live-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-pine);
+}
+
+.fx-live-val {
+  font-family: 'JetBrains Mono', 'Noto Sans KR', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.fx-updated-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid rgba(25, 107, 99, 0.22);
+  color: var(--accent-pine);
+}
+
 .fx-presets {
   display: flex;
   flex-wrap: wrap;
