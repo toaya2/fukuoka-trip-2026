@@ -1152,6 +1152,17 @@ function collapseAllMobileSections() {
   });
 }
 
+function forceReloadLatest() {
+  const btn = document.getElementById('appRefreshBtn');
+  if (btn) btn.disabled = true;
+  if (typeof showToast === 'function') {
+    showToast('최신 화면을 불러오는 중입니다…');
+  }
+  const url = new URL(window.location.href);
+  url.searchParams.set('v', Date.now().toString(36));
+  window.location.replace(url.toString());
+}
+
 function goMobileHome(e) {
   if (e) e.preventDefault();
   collapseAllMobileSections();
