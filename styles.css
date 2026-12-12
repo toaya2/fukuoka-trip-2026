@@ -2914,7 +2914,7 @@ main {
 
   /* Mobile Quick Actions Tile Grid */
   .quick-actions-wrap {
-    margin: 0 0 28px;
+    margin: 14px 0 20px;
   }
 
   .quick-actions-grid {
