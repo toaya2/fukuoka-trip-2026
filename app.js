@@ -426,7 +426,13 @@ function copyPnrCode() {
 function jumpToDay(day) {
   selectDay(day);
   const sec = document.getElementById('sec-schedule');
-  if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (!sec) return;
+  expandSectionFor(sec);
+  updateNavHeightVar();
+  sec.scrollIntoView({
+    behavior: window.innerWidth <= 768 ? 'auto' : 'smooth',
+    block: 'start'
+  });
 }
 
 function renderDecemberCalendar() {
@@ -1049,13 +1055,16 @@ function updateNavHeightVar() {
 }
 
 const MOBILE_COLLAPSE_IDS = [
+  'sec-booking',
   'sec-day1-guide',
   'sec-transit',
   'sec-clinic-route',
+  'sec-schedule',
   'sec-ohori',
   'sec-xmas',
   'sec-restaurants',
   'sec-weather',
+  'sec-todo',
   'sec-tools'
 ];
 
