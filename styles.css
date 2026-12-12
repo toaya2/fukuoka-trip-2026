@@ -2842,9 +2842,10 @@ main {
     padding: 0 14px;
   }
 
-  /* Slim Mobile Top Header + Single-Row Pill Strip */
+  /* Slim Mobile Top Header + Safe Area Top for iOS Standalone */
   .site-nav {
-    background: rgba(250, 248, 244, 0.94);
+    background: rgba(250, 248, 244, 0.96);
+    padding-top: env(safe-area-inset-top, 0px);
     overflow-x: clip;
   }
 
