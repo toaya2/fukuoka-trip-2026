@@ -1146,6 +1146,27 @@ function setSectionCollapsed(sec, collapsed) {
   if (header) header.setAttribute('aria-expanded', String(!collapsed));
 }
 
+function collapseAllMobileSections() {
+  document.querySelectorAll('.m-collapsible').forEach(sec => {
+    setSectionCollapsed(sec, true);
+  });
+}
+
+function goMobileHome(e) {
+  if (e) e.preventDefault();
+  collapseAllMobileSections();
+  document.querySelectorAll('.bottom-nav-item').forEach(item => {
+    item.classList.toggle('active', item.dataset.group === 'home');
+  });
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  if (history.replaceState) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+  if (window.matchMedia('(max-width: 768px)').matches && typeof showToast === 'function') {
+    showToast('초기 화면으로 돌아왔습니다.');
+  }
+}
+
 function expandSectionFor(target) {
   const sec = target && target.closest ? target.closest('.m-collapsible') : null;
   if (sec && sec.classList.contains('m-collapsed')) {
@@ -1185,10 +1206,11 @@ function initMobileCollapsibles() {
       const a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
       if (!a) return;
       const id = a.getAttribute('href').slice(1);
-      if (!id) return;
+      if (!id || id === 'top') return;
       const targetEl = document.getElementById(id);
       if (!targetEl) return;
       e.preventDefault();
+      collapseAllMobileSections();
       expandSectionFor(targetEl);
       updateNavHeightVar();
       targetEl.scrollIntoView({ behavior: 'auto', block: 'start' });
@@ -1207,7 +1229,7 @@ function initMobileCollapsibles() {
 function initScrollSpy() {
   const bottomItems = Array.from(document.querySelectorAll('.bottom-nav-item'));
   const sectionToBottomGroup = {
-    '#sec-booking': 'booking',
+    '#sec-booking': 'home',
     '#sec-day1-guide': 'move',
     '#sec-transit': 'move',
     '#sec-clinic-route': 'move',

@@ -57,7 +57,7 @@
   <!-- Top Sticky Navigation -->
   <nav class="site-nav" aria-label="주요 섹션 이동">
     <div class="container nav-inner">
-      <a href="#top" class="nav-brand">
+      <a href="#top" class="nav-brand" onclick="goMobileHome(event)">
         <img src="assets/icon-192.png?v=20261212f" alt="후쿠오카 여행" class="brand-mark-img" />
         <span>
           2박 3일 후쿠오카 여행 일정
@@ -1330,9 +1330,9 @@
 
   <!-- Mobile Sticky Bottom Tab Bar -->
   <nav class="mobile-bottom-nav" aria-label="모바일 하단 빠른 메뉴">
-    <a href="#sec-booking" class="bottom-nav-item active" data-group="booking">
-      <i class="fa-solid fa-ticket"></i>
-      <span>예약</span>
+    <a href="#top" class="bottom-nav-item active" data-group="home" onclick="goMobileHome(event)">
+      <i class="fa-solid fa-house"></i>
+      <span>홈</span>
     </a>
     <a href="#sec-day1-guide" class="bottom-nav-item" data-group="move">
       <i class="fa-solid fa-taxi"></i>
@@ -1352,7 +1352,7 @@
     </a>
   </nav>
 
-  <script src="app.js?v=20261212h"></script>
+  <script src="app.js?v=20261212i"></script>
   <script src="editor.js?v=20261211"></script>
 </body>
 </html>
