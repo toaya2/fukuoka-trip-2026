@@ -1041,6 +1041,79 @@ function convertCurrency(source) {
   ).toLocaleString()} → 약 ₩${Number(krwInput.value || 0).toLocaleString()}`;
 }
 
+function updateNavHeightVar() {
+  const nav = document.querySelector('.site-nav');
+  if (nav) {
+    document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px');
+  }
+}
+
+const MOBILE_COLLAPSE_IDS = [
+  'sec-day1-guide',
+  'sec-transit',
+  'sec-clinic-route',
+  'sec-ohori',
+  'sec-xmas',
+  'sec-restaurants',
+  'sec-weather',
+  'sec-tools'
+];
+
+function setSectionCollapsed(sec, collapsed) {
+  sec.classList.toggle('m-collapsed', collapsed);
+  const header = sec.querySelector(':scope > .section-header');
+  if (header) header.setAttribute('aria-expanded', String(!collapsed));
+}
+
+function expandSectionFor(target) {
+  const sec = target && target.closest ? target.closest('.m-collapsible') : null;
+  if (sec && sec.classList.contains('m-collapsed')) {
+    setSectionCollapsed(sec, false);
+  }
+}
+
+function initMobileCollapsibles() {
+  if (new URLSearchParams(window.location.search).get('edit') === '1') return;
+  if (!window.matchMedia('(max-width: 768px)').matches) return;
+
+  MOBILE_COLLAPSE_IDS.forEach(id => {
+    const sec = document.getElementById(id);
+    const header = sec ? sec.querySelector(':scope > .section-header') : null;
+    if (!sec || !header) return;
+
+    sec.classList.add('m-collapsible');
+    header.setAttribute('role', 'button');
+    header.setAttribute('tabindex', '0');
+    setSectionCollapsed(sec, true);
+
+    header.addEventListener('click', e => {
+      if (e.target.closest('a')) return;
+      setSectionCollapsed(sec, !sec.classList.contains('m-collapsed'));
+    });
+    header.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        header.click();
+      }
+    });
+  });
+
+  document.addEventListener(
+    'click',
+    e => {
+      const a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      const id = a.getAttribute('href').slice(1);
+      if (id) expandSectionFor(document.getElementById(id));
+    },
+    true
+  );
+
+  if (window.location.hash) {
+    expandSectionFor(document.getElementById(window.location.hash.slice(1)));
+  }
+}
+
 function initScrollSpy() {
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
   const bottomItems = Array.from(document.querySelectorAll('.bottom-nav-item'));
@@ -1113,6 +1186,10 @@ document.addEventListener('DOMContentLoaded', () => {
   setRestaurantRoute(appState.activeRoute || '전체');
   selectDay(appState.selectedDay || 1);
   initScrollSpy();
+  initMobileCollapsibles();
+  updateNavHeightVar();
+  window.addEventListener('resize', updateNavHeightVar);
+  window.addEventListener('load', updateNavHeightVar);
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closePhraseModal();

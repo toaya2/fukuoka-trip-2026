@@ -2770,6 +2770,7 @@ main {
   /* Slim Mobile Top Header + Single-Row Pill Strip */
   .site-nav {
     background: rgba(250, 248, 244, 0.94);
+    overflow-x: clip;
   }
 
   .nav-inner {
@@ -3239,6 +3240,215 @@ main {
   .bottom-nav-item.active {
     color: var(--accent-vermilion);
     background: var(--accent-vermilion-soft);
+  }
+}
+
+/* ==========================================================================
+   Phone optimization pass (iPhone / Galaxy)
+   ========================================================================== */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+a, button, label, .cal-cell {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+[id^="sec-"] {
+  scroll-margin-top: calc(var(--nav-h, 110px) + 12px) !important;
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  .nav-links {
+    scrollbar-width: none;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Tap targets >= 40px */
+  .nav-link,
+  .nav-brand,
+  .timeline-hop-chip,
+  .timeline-map-chip,
+  .timeline-done-btn,
+  .btn-fav,
+  .btn-kml-download,
+  .cal-toggle-btn,
+  .phrase-mini-btn,
+  .fx-preset-btn,
+  .btn-copy-pnr,
+  .filter-pill,
+  .day-tab {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .timeline-hop-chip,
+  .timeline-map-chip,
+  .timeline-done-btn,
+  .btn-fav,
+  .btn-kml-download,
+  .fx-preset-btn,
+  .phrase-mini-btn {
+    padding: 8px 13px;
+  }
+
+  .btn-icon-remove {
+    min-width: 40px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cal-cell {
+    height: 40px;
+  }
+
+  .check-label {
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .check-label input[type="checkbox"],
+  .todo-item input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+  }
+
+  .todo-item {
+    padding: 12px;
+  }
+
+  /* Minimum readable font sizes */
+  .brand-sub,
+  .taxi-stat-label,
+  .section-kicker,
+  .brand-chip,
+  .pnr-label,
+  .cal-month-en,
+  .todo-today-tag,
+  .check-cat-tag,
+  .swipe-hint,
+  .highlight-day-tag,
+  .dday-label,
+  .flight-leg-tag,
+  .cal-weekday,
+  .ohori-walk-badge,
+  .xmas-lo,
+  .driver-show-label,
+  .phrase-situation,
+  .rest-route-label,
+  .todo-stage-count,
+  .quick-action-btn,
+  .bottom-nav-item {
+    font-size: 0.75rem;
+  }
+
+  .timeline-hop-chip,
+  .timeline-map-chip,
+  .mobile-dday-chip,
+  .cal-toggle-btn,
+  .pill,
+  .airport-sub,
+  .btn-kml-download,
+  .timeline-done-btn,
+  .route-meta-chip,
+  .ohori-spot-foot,
+  .todo-stage-badge,
+  .fx-preset-btn,
+  .phrase-mini-btn {
+    font-size: 0.78rem;
+  }
+
+  .quick-action-btn {
+    white-space: normal;
+    line-height: 1.25;
+  }
+
+  .bottom-nav-item {
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+
+  /* Wrap-safe rows on narrow phones (360px) */
+  .rest-footer,
+  .rest-actions,
+  .weather-day-top,
+  .flight-leg-header,
+  .cal-header,
+  .ontrip-quick-box,
+  .card-tag-row,
+  .timeline-head {
+    flex-wrap: wrap;
+  }
+
+  .hero-date-pill,
+  .flight-leg-time {
+    white-space: nowrap;
+  }
+
+  /* Collapsible long sections (applied by JS on phones) */
+  .m-collapsible > .section-header {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 14px 46px 14px 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .m-collapsible > .section-header::after {
+    content: '\f078';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+    transition: transform 0.2s ease;
+  }
+
+  .m-collapsible:not(.m-collapsed) > .section-header::after {
+    transform: translateY(-50%) rotate(180deg);
+  }
+
+  .m-collapsible.m-collapsed {
+    margin-bottom: 14px;
+  }
+
+  .m-collapsible.m-collapsed > :not(.section-header) {
+    display: none;
+  }
+
+  .m-collapsible.m-collapsed > .section-header {
+    margin-bottom: 0;
+  }
+
+  .m-collapsible.m-collapsed > .section-header .section-subtitle {
+    display: none;
   }
 }
 
