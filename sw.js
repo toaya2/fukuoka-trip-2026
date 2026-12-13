@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fukuoka-trip-offline-v2';
+const CACHE_NAME = 'fukuoka-trip-offline-v3';
 
 const CORE_ASSETS = [
   './',

@@ -1,9 +1,9 @@
 {
-  "id": "/fukuoka-trip-2026/",
+  "id": "./",
   "name": "2박 3일 후쿠오카 여행",
   "short_name": "후쿠오카 여행",
-  "start_url": "/fukuoka-trip-2026/",
-  "scope": "/fukuoka-trip-2026/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#FAF8F4",
   "theme_color": "#132238",

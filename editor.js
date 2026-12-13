@@ -558,6 +558,26 @@
     finishActiveTextEdit();
     clearDeleteSelection();
 
+    // Dynamic areas (schedule, restaurants, checklists…) are re-rendered from
+    // app.js data on load, so edits there cannot survive in a saved index.html.
+    const dynamicChanges = changeLog.filter(item => item.dynKey);
+    if (dynamicChanges.length > 0 && typeof openConfirm === 'function') {
+      openConfirm(
+        '저장 파일에 빠지는 수정이 있습니다',
+        `일정·맛집·체크리스트 등 자동으로 그려지는 영역의 수정 ${dynamicChanges.length}건은 ` +
+          'index.html에 저장되지 않고, 파일을 열면 원래 내용으로 돌아갑니다. ' +
+          '「확인」을 누르면 파일을 저장하고 전체 변경 내역도 복사합니다. 복사된 내역을 채팅에 붙여넣어 반영을 요청해 주세요.',
+        () => {
+          saveEditedHtmlFile();
+          copyChangeLog();
+        }
+      );
+      return;
+    }
+    saveEditedHtmlFile();
+  }
+
+  function saveEditedHtmlFile() {
     const cloneDoc = document.documentElement.cloneNode(true);
     cloneDoc.querySelectorAll(`[${EDITOR_ATTR}]`).forEach(n => n.remove());
     cloneDoc.querySelectorAll('.ve-hover-text, .ve-hover-delete, .ve-selected-delete, .ve-editing-now').forEach(n => {

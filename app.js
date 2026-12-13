@@ -1162,8 +1162,12 @@ async function forceReloadLatest() {
   }
   try {
     if ('caches' in window) {
+      // Only clear this app's own caches (sw.js uses the 'fukuoka-trip-' prefix);
+      // other apps on the same origin (e.g. *.github.io) keep their offline data.
       const keys = await caches.keys();
-      await Promise.all(keys.map(k => caches.delete(k)));
+      await Promise.all(
+        keys.filter(k => k.startsWith('fukuoka-trip-')).map(k => caches.delete(k))
+      );
     }
     if ('serviceWorker' in navigator) {
       const reg = await navigator.serviceWorker.getRegistration();
