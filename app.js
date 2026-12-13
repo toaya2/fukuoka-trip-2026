@@ -1132,6 +1132,7 @@ const MOBILE_COLLAPSE_IDS = [
   'sec-ohori',
   'sec-xmas',
   'sec-restaurants',
+  'sec-taxfree',
   'sec-weather',
   'sec-todo',
   'sec-tools'
@@ -1276,6 +1277,7 @@ function initScrollSpy() {
     '#sec-ohori': 'explore',
     '#sec-xmas': 'explore',
     '#sec-restaurants': 'explore',
+    '#sec-taxfree': 'explore',
     '#sec-weather': 'explore',
     '#sec-todo': 'tools',
     '#sec-tools': 'tools'
