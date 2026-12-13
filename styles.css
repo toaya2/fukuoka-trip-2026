@@ -324,7 +324,7 @@ h1, h2, h3, .font-serif-editorial {
 .hero-bg {
   position: absolute;
   inset: 0;
-  background-image: url('assets/hero-fukuoka.jpg');
+  background-image: url('assets/hero-fukuoka.jpg?v=20261213');
   background-size: cover;
   background-position: center 42%;
   transform: scale(1.03);

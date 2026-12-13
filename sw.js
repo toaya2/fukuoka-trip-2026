@@ -1,17 +1,16 @@
-const CACHE_NAME = 'fukuoka-trip-offline-v1';
+const CACHE_NAME = 'fukuoka-trip-offline-v2';
 
 const CORE_ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './editor.js',
   './manifest.webmanifest',
   './assets/apple-touch-icon.png',
   './assets/icon-192.png',
   './assets/icon-512.png',
   './assets/hero-fukuoka.jpg',
-  './assets/ohori-park.jpg',
-  './assets/dazaifu-shrine.jpg',
   './assets/fukuoka-2026-map.kml'
 ];
 
