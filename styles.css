@@ -3423,7 +3423,7 @@ a, button, label, .cal-cell {
 
   body {
     word-break: keep-all;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
   }
 
   .nav-links {
