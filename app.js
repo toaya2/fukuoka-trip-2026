@@ -9,7 +9,7 @@ const DEFAULT_CHECKLIST = [
   },
   {
     id: 'item-p-vjw',
-    text: '비짓재팬웹 (Visit Japan Web) 사전 등록 및 입국·세관 QR코드 저장 (성인 3명 각각 등록 권장)',
+    text: '비짓재팬웹 등록 · 입국·세관 QR 저장 (3명 각각)',
     cat: '필수품',
     done: false
   },
@@ -21,13 +21,13 @@ const DEFAULT_CHECKLIST = [
   },
   {
     id: 'item-p3',
-    text: '후쿠오카 폰타나 클리닉 (FONTANA CLINIC 天神) 예약내역 및 신분증 (12/18 금 총 2명 · 14:15 / 14:45 예약 · 사전 문진 확인)',
+    text: '폰타나 클리닉 예약내역·신분증 (12/18 · 2명 · 14:15 / 14:45 · 사전 문진)',
     cat: '필수품',
     done: false
   },
   {
     id: 'item-p4',
-    text: '엔화 현금, 태그리스(컨택리스 터치결제) 지원 트래블·신용카드 (성인 3명 1인 1카드 필수!) 및 숙소 도시세 결제 수단',
+    text: '엔화 현금 · 터치결제 카드 (1인 1카드 필수) · 도시세 결제 수단',
     cat: '필수품',
     done: false
   },
@@ -87,7 +87,7 @@ const DEFAULT_CHECKLIST = [
   },
   {
     id: 'item-o3',
-    text: '젤 타입 아이스팩 (귀국 시 100ml 초과분 위탁수하물 분리 포장 — 100ml 초과 시 기내 반입 제한 가능하므로 위탁수하물로 분리)',
+    text: '젤 아이스팩 (100ml 초과분은 위탁수하물로)',
     cat: '기타',
     done: false
   },
@@ -110,7 +110,7 @@ const DEFAULT_RESTAURANTS = [
     name: '테우치 소바 야부킨 (手打ちそばやぶ金)',
     menu: '수타 소바 정식 (다이묘 2-1-16)',
     price: '점심 1,000~1,999엔 내외',
-    note: '수요일 휴무(12/18 금 영업) · 수타 소바 수량 한정(재료 소진 시 조기 마감)이므로 12:00 전후 방문 추천. 14:15 클리닉 전 가볍게 식사하기 좋습니다.',
+    note: '수 휴무(12/18 영업) · 수량 한정이라 12:00 전후 추천 · 클리닉 전 가벼운 식사',
     mapQuery: '手打ちそばやぶ金 大名 福岡'
   },
   {
@@ -120,7 +120,7 @@ const DEFAULT_RESTAURANTS = [
     name: '핫코 쇼쿠도 (HAKKO食堂)',
     menu: '고등어·돼지고기·닭날개 누카다키 정식 (오테몬 3-2-26)',
     price: '점심 1,000~1,999엔 내외',
-    note: '일·월 휴무(12/18 금 영업) · 점심 14:00 마감(저녁 17:00~22:00)이므로 12:30 이전 방문 권장. 오호리코엔역 4번 출구 도보 2분 거리입니다.',
+    note: '일·월 휴무(12/18 영업) · 점심 14:00 마감이라 12:30 전 추천 · 오호리코엔역 4번 출구 2분',
     mapQuery: 'HAKKO食堂 福岡 大濠公園'
   },
   {
@@ -130,7 +130,7 @@ const DEFAULT_RESTAURANTS = [
     name: '돈카츠 요시다 (とんかつ よしだ)',
     menu: '저온 조리 돈카츠 (게고 2-18-13)',
     price: '점심 2,000~2,999엔 내외',
-    note: '화·수 휴무(12/18 금 영업 · 저녁 18:00~20:00) · 아카사카역 도보 약 6분 거리로 클리닉·오호리 이동 전 든든한 점심을 원할 때 추천합니다.',
+    note: '화·수 휴무(12/18 영업) · 아카사카역 6분 · 든든한 점심용',
     mapQuery: 'とんかつ よしだ 今泉 警固 福岡'
   },
   {
@@ -140,7 +140,7 @@ const DEFAULT_RESTAURANTS = [
     name: '다자이후 참배길 간식·명란 요리 (후쿠야 다자이후점·카사노야·테라다야)',
     menu: '우메가에모치, 명란차즈케 등 참배길 간식·정식',
     price: '간식·식사 500~2,000엔 내외',
-    note: '12월 다자이후 텐만구 개문 06:30~18:30(보물전 16:00 입장 마감). 참배길 찻집·상점은 보통 09:30~17:00 영업하므로 낮 시간대 방문이 적당합니다.',
+    note: '텐만구 06:30~18:30(보물전 16:00 마감) · 참배길 상점 09:30~17:00이라 낮 방문 추천',
     mapQuery: '太宰府天満宮 参道 福岡'
   },
   {
@@ -150,7 +150,7 @@ const DEFAULT_RESTAURANTS = [
     name: '하카타 모츠나베 마에다야 하카타점 · 에치고야 · 오오야마',
     menu: '모츠나베(소곱창 전골), 참깨 고등어, 명란 요리',
     price: '저녁 2,000~3,999엔 내외',
-    note: '마에다야 17:00~24:00(L.O. 23:00) · 오오야마 데이토스 B1F 11:00~23:00(브레이크 없음·L.O. 22:30) · 에치고야 17:00~23:00(L.O. 22:30). 12/19(토) 저녁은 웨이팅이 길어 예약 권장!',
+    note: '마에다야 17:00~24:00 · 오오야마 데이토스 B1F 11:00~23:00 · 에치고야 17:00~23:00 · 토요일 저녁은 예약 권장',
     mapQuery: '博多もつ鍋 前田屋 博多店'
   },
   {
@@ -160,7 +160,7 @@ const DEFAULT_RESTAURANTS = [
     name: '더 로얄 파크 캔버스 후쿠오카 나카스 조식 → 공항 이동',
     menu: '호텔 조식 후 나카스 → 후쿠오카공항 이동',
     price: '숙소 조식 포함 · 이동 중심',
-    note: '3일차(12/20)에는 호텔 조식 후 체크아웃하고, 마운자로 펜 보냉백(기내) 및 100ml 초과 젤 아이스팩(위탁) 분리 상태를 확인한 뒤 여유롭게 공항 및 KE792 귀국편으로 이동하세요.',
+    note: '조식·체크아웃 후 마운자로 펜(기내)·아이스팩(위탁) 분리 확인하고 공항으로',
     mapQuery: 'The Royal Park Canvas Fukuoka Nakasu'
   }
 ];
@@ -209,7 +209,7 @@ const COUNTDOWN_TODOS = [
     maxDiff: 1,
     items: [
       { id: 'td-1-1', title: '대한항공 KE787 온라인 체크인 (출발 24시간 전)', detail: '3명 좌석 지정 및 모바일 탑승권 저장' },
-      { id: 'td-1-2', title: '기내 vs 위탁 수하물 최종 분리 패킹', detail: '기내: 여권·태그리스 카드·현금·보조배터리·우산·보냉백 / 위탁: 100ml 초과 액체·젤 아이스팩·110V 어댑터' },
+      { id: 'td-1-2', title: '기내 vs 위탁 수하물 최종 분리 패킹', detail: '기내: 여권·카드·현금·보조배터리·우산·보냉백 / 위탁: 100ml 초과 액체·아이스팩·어댑터' },
       { id: 'td-1-3', title: 'eSIM 설치 및 보조배터리·폰 100% 완충', detail: '출국 전 eSIM 프로파일만 사전 설치 (데이터 로밍 개통은 후쿠오카 도착 후)' },
       { id: 'td-1-4', title: '내일 새벽 공항 이동 알람 최종 확정', detail: 'KE787 07:45 출발이므로 최소 05:30~05:45 공항 도착 역산해 기상·이동 시간 확정' }
     ]
@@ -224,8 +224,8 @@ const COUNTDOWN_TODOS = [
       { id: 'td-0-2', title: '[12/18 도착 후] 공항 택시 탑승 & 숙소 캐리어 3개 보관', detail: '국제선 1층 택시 승강장 → 기사님 주소 제시 → 호텔 프런트 보관(スーツケースは3つです)' },
       { id: 'td-0-3', title: '[12/19 토 저녁] 귀국편 KE792 온라인 체크인', detail: '12/20(일) 13:45 귀국편 좌석 확인 및 숙소 냉장고 보관 상태 점검' },
       { id: 'td-0-4', title: '[12/20 귀국 체크아웃 직전] 마운자로 펜·아이스팩 분리', detail: '마운자로 펜은 호텔 냉장고→보냉백으로 기내 수하물 휴대 / 100ml 초과 젤 아이스팩은 위탁수하물 분리' },
-      { id: 'td-0-5', title: '[쇼핑할 때] 여권 지참 & 면세(환급) 처리 요청', detail: '세금 포함 전액 결제 후 받은 QR코드로 매장에서 바로 J-TaxRefund 가입(한국 주소) → 환급 수단은 신용카드로 등록. 같은 매장·같은 날 세전 ¥5,000 이상, 영수증 보관' },
-      { id: 'td-0-6', title: '[12/20 공항 체크인 전] 세관에서 면세 환급 확인', detail: '면세품은 캐리어에 넣지 말고 손에 들고 → 국제선 3층 J~M 카운터 앞 세관 키오스크(06:00~21:00)에 여권 → GREEN 확인 후 체크인. 현금 환급은 출국심사 후 HAKATA FOOD HALL 옆' }
+      { id: 'td-0-5', title: '[쇼핑할 때] 여권 지참 & 면세(환급) 처리 요청', detail: '결제 후 QR로 J-TaxRefund 가입(한국 주소) → 신용카드 등록 · 세전 ¥5,000 이상 · 영수증 보관' },
+      { id: 'td-0-6', title: '[12/20 공항 체크인 전] 세관에서 면세 환급 확인', detail: '면세품은 손에 들고 → 3층 J~M 카운터 앞 키오스크에 여권 → GREEN 후 체크인' }
     ]
   }
 ];
@@ -490,17 +490,17 @@ const DAY_META = {
   1: {
     sunCutoff: '12/18 일출 07:17 · 일몰 17:13 (일본정원 16:45 / 미술관 17:00 입장 마감)',
     planB:
-      '비·강풍 시 ① 숙소→클리닉 이동은 텐진 지하상가 실내 직통 또는 201·203번 버스(今泉一丁目 하차 도보 1분) 이용 ② 클리닉 후 오호리공원 야외 산책 대신 후쿠오카시 미술관(실내 · 17:00 입장 마감) + 스타벅스 오호리공원점 / 텐진 파르코·빅카메라 실내 코스로 전환하세요.'
+      '비·강풍 시: 클리닉 이동은 텐진 지하상가나 201·203번 버스 · 오호리 산책 대신 시 미술관(17:00 마감)·스타벅스 또는 텐진 파르코·빅카메라'
   },
   2: {
     sunCutoff: '12/19 일출 07:18 · 일몰 17:13 (다자이후 06:30~18:30 / 보물전 16:00 마감)',
     planB:
-      '폭우·추위 심할 때 다자이후 참배길은 1시간 내외(본전 참배 + 우메가에모치)로 단축하고, 하카타역 직결 실내 복합시설(아뮤플라자·하카타 한큐·KITTE·데이토스 B1F 오오야마 모츠나베) 중심으로 여유롭게 즐기세요.'
+      '폭우·추위 시: 다자이후는 1시간(본전 + 우메가에모치)으로 줄이고 하카타역 실내(아뮤플라자·한큐·KITTE·데이토스) 위주로'
   },
   3: {
     sunCutoff: '12/20 KE792 13:45 출발 (최소 11:30~11:45 공항 도착 권장)',
     planB:
-      '비가 오거나 짐이 무거울 경우 지하철·셔틀 환승 대신 호텔 프런트에서 택시를 불러 공항 국제선(약 15~20분)으로 바로 이동하시는 것이 훨씬 안전합니다.'
+      '비가 오거나 짐이 무거우면 호텔 프런트에서 택시 호출 → 국제선 15~20분'
   }
 };
 
@@ -516,7 +516,7 @@ function getScheduleItems() {
         id: 'd1-1',
         time: `오전 · 대한항공 ${depNo}${depT}`,
         title: `${depNo} 입국 & 공항→호텔 택시 이동`,
-        desc: `대한항공 ${depNo} 입국 후 국제선 1층 도착 로비 앞 택시 승강장에서 택시 탑승(자동문). 약 15~20분 소요, 예상 요금 약 ¥1,800~¥2,500(현금·카드 가능).`,
+        desc: `${depNo} 입국 → 국제선 1층 택시 승강장 · 15~20분 · 약 ¥1,800~2,500 (현금·카드)`,
         mapQuery: 'Fukuoka Airport International Terminal',
         hopUrl: 'https://www.google.com/maps/dir/?api=1&origin=Fukuoka+Airport+International+Terminal&destination=The+Royal+Park+Canvas+Fukuoka+Nakasu&travelmode=driving',
         hopLabel: '공항→숙소 경로',
@@ -526,7 +526,7 @@ function getScheduleItems() {
         id: 'd1-2',
         time: '숙소 경유 · 캐리어 보관',
         title: '더 로얄 파크 캔버스 후쿠오카 나카스 캐리어 보관',
-        desc: '프런트에서 「チェックイン前に荷物を預かっていただけますか？」(체크인 마에니 니모츠오 아즈캇테 이타다케마스카?) 회화를 활용해 캐리어 3개를 맡기고 가벼운 차림으로 이동합니다.',
+        desc: '프런트에 「チェックイン前に荷物を預かっていただけますか？」로 캐리어 3개 맡기기',
         mapQuery: 'The Royal Park Canvas Fukuoka Nakasu',
         highlight: false
       },
@@ -534,7 +534,7 @@ function getScheduleItems() {
         id: 'd1-3',
         time: '점심 (11:30~13:30 권장)',
         title: '점심 식사 (나카스 · 텐진 · 오호리 동선)',
-        desc: '12/18(금) 모두 정상 영업 — 야부킨(11:30~15:00 · 소진 마감), 핫코 쇼쿠도(11:30~14:00 마감 주의), 돈카츠 요시다(11:30~14:30) 중 선택.',
+        desc: '12/18 모두 영업 · 야부킨(~15:00, 소진 마감) · 핫코 쇼쿠도(~14:00) · 돈카츠 요시다(~14:30)',
         mapQuery: 'Tenjin Fukuoka',
         hopUrl: 'https://www.google.com/maps/dir/?api=1&origin=The+Royal+Park+Canvas+Fukuoka+Nakasu&destination=Tenjin+Fukuoka&travelmode=walking',
         hopLabel: '숙소→텐진 도보',
@@ -544,7 +544,7 @@ function getScheduleItems() {
         id: 'd1-4',
         time: '14:15 · 14:45 (총 2명 예약)',
         title: '병원 예약 · 후쿠오카 폰타나 클리닉 텐진 (FONTANA CLINIC 天神 · 총 2명)',
-        desc: '주소: 福岡県福岡市中央区今泉1-18-23 2층 (호텔에서 도보 15~20분 / 버스 10~15분 · 「今泉一丁目」 하차 도보 1분). 1차 14:15 / 2차 14:45 순차 예약 — 2명 모두 여권·예약내역 지참 및 사전 문진 확인.',
+        desc: '今泉1-18-23 2층 · 도보 15~20분 / 버스 10~15분(「今泉一丁目」) · 14:15 / 14:45 · 여권·예약내역 지참',
         mapQuery: '福岡県福岡市中央区今泉1-18-23 FONTANA CLINIC',
         hopUrl: 'https://www.google.com/maps/dir/?api=1&origin=The+Royal+Park+Canvas+Fukuoka+Nakasu&destination=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E4%BB%8A%E6%B3%891-18-23&travelmode=walking',
         hopLabel: '숙소→클리닉 길찾기',
@@ -554,7 +554,7 @@ function getScheduleItems() {
         id: 'd1-5',
         time: '오후 산책 (일몰 17:13 전)',
         title: '오호리공원 산책 · 일본정원(16:45 마감) · 미술관(17:00 마감)',
-        desc: '클리닉 종료(15:30~) 후 바로 이동해 일본정원(16:45 입장 마감) 또는 후쿠오카시 미술관(17:00 입장 마감·노란 호박)을 먼저 보고, 17:13 일몰 전후 호수 산책로를 걷는 순서가 알찹니다.',
+        desc: '15:30 이동 → 일본정원(16:45 마감) 또는 시 미술관(17:00 마감) → 17:13 일몰 무렵 호수 산책',
         mapQuery: 'Ohori Park Fukuoka',
         hopUrl: 'https://www.google.com/maps/dir/?api=1&origin=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E4%BB%8A%E6%B3%891-18-23&destination=Ohori+Park+Fukuoka&travelmode=transit',
         hopLabel: '클리닉→오호리 길찾기',
@@ -564,7 +564,7 @@ function getScheduleItems() {
         id: 'd1-6',
         time: '저녁 · 숙소 복귀',
         title: '숙소 체크인 및 나카스 저녁 시간',
-        desc: '오호리코엔역에서 시영 지하철 공항선(태그리스 지원)으로 나카스카와바타역 복귀 → 숙소 체크인 후 나카스 주변에서 저녁 식사 및 휴식. 저녁 후 나카스 일루미네이션 → 귀빈관 KBC 산타 광장(22:00 마감) → 텐진 시청 크리스마스 마켓(23:00 마감) 야간 산책 추천.',
+        desc: '지하철 공항선으로 나카스카와바타 복귀 → 체크인·저녁 → 나카스 일루미네이션 → 귀빈관 산타 광장(~22:00) → 텐진 마켓(~23:00)',
         mapQuery: 'Nakasu Fukuoka',
         hopUrl: 'https://www.google.com/maps/dir/?api=1&origin=Ohori+Park+Fukuoka&destination=The+Royal+Park+Canvas+Fukuoka+Nakasu&travelmode=transit',
         hopLabel: '오호리→숙소 길찾기',
@@ -584,7 +584,7 @@ function getScheduleItems() {
         id: 'd2-2',
         time: '오전~낮 · 다자이후 (06:30~18:30)',
         title: '다자이후 관광 (다자이후 텐만구 & 참배길)',
-        desc: '니시테츠 후쿠오카(텐진)역 → 후츠카이치 환승 → 다자이후역(태그리스 전 역 지원 · 중앙 개찰구 이용). 텐만구 참배(무료)와 참배길 우메가에모치·간식을 즐깁니다.',
+        desc: '니시테츠 텐진 → 후츠카이치 환승 → 다자이후(중앙 개찰구) · 텐만구 참배와 우메가에모치',
         mapQuery: 'Dazaifu Tenmangu Fukuoka',
         hopUrl: 'https://www.google.com/maps/dir/?api=1&origin=The+Royal+Park+Canvas+Fukuoka+Nakasu&destination=Dazaifu+Tenmangu+Fukuoka&travelmode=transit',
         hopLabel: '숙소→다자이후 길찾기',
@@ -594,7 +594,7 @@ function getScheduleItems() {
         id: 'd2-3',
         time: '오후~저녁 · 하카타역',
         title: '하카타역 이동 & 쇼핑·모츠나베 저녁',
-        desc: '다자이후 라이너 버스 「타비토」(태그리스 지원) 또는 전철로 하카타역 이동 → 해 질 녘(17:00~18:30) 하카타역 앞 크리스마스 마켓(12:00~23:00)을 먼저 보고 쇼핑 및 모츠나베 저녁(마에다야 17:00~ / 오오야마 데이토스 11:00~23:00 / 에치고야 17:00~) 후 숙소 복귀.',
+        desc: '버스 「타비토」나 전철로 하카타역 → 17:00~18:30 크리스마스 마켓 → 쇼핑 → 모츠나베 저녁 → 숙소',
         mapQuery: 'Hakata Station Fukuoka',
         hopUrl: 'https://www.google.com/maps/dir/?api=1&origin=Dazaifu+Tenmangu+Fukuoka&destination=Hakata+Station+Fukuoka&travelmode=transit',
         hopLabel: '다자이후→하카타 길찾기',
@@ -606,7 +606,7 @@ function getScheduleItems() {
         id: 'd3-1',
         time: '아침 · 호텔 조식 & 체크아웃',
         title: '호텔 조식 & 체크아웃 (마운자로 펜·아이스팩 분리)',
-        desc: '호텔 조식 후 체크아웃 직전 호텔 냉장고에서 꺼낸 마운자로 펜을 보냉백에 넣어 기내 수하물로 챙기고, 100ml 초과 젤 타입 아이스팩은 위탁수하물로 분리합니다.',
+        desc: '체크아웃 직전 마운자로 펜은 보냉백에 넣어 기내로, 100ml 초과 아이스팩은 위탁으로',
         mapQuery: 'The Royal Park Canvas Fukuoka Nakasu',
         highlight: true
       },
@@ -614,7 +614,7 @@ function getScheduleItems() {
         id: 'd3-2',
         time: `오전~오후 · 대한항공 ${retNo}${retT}`,
         title: `후쿠오카 공항 이동 & ${retNo} 귀국`,
-        desc: `최소 11:30~11:45 공항 국제선 도착 권장. 면세(환급) 구매품이 있으면 짐 부치기 전에 국제선 3층 J~M 카운터 앞 세관 키오스크에 여권을 대고 확인부터 받으세요(면세품은 손에 들고 · 현금 환급은 출국심사 후 HAKATA FOOD HALL 옆). 위탁수하물(아이스팩 분리) 접수 및 출국 수속 후 대한항공 ${retNo}편 기내 수하물로 마운자로 펜을 소지해 귀국합니다.`,
+        desc: `11:30~11:45 국제선 도착 · 면세품 있으면 짐 부치기 전 3층 J~M 앞 세관 키오스크 → 체크인 → ${retNo} 탑승 (마운자로 펜은 기내)`,
         mapQuery: 'Fukuoka Airport International Terminal',
         hopUrl: 'https://www.google.com/maps/dir/?api=1&origin=The+Royal+Park+Canvas+Fukuoka+Nakasu&destination=Fukuoka+Airport+International+Terminal&travelmode=driving',
         hopLabel: '숙소→공항 길찾기',
