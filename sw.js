@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fukuoka-trip-offline-v3';
+const CACHE_NAME = 'fukuoka-trip-offline-v4';
 
 const CORE_ASSETS = [
   './',
@@ -10,6 +10,7 @@ const CORE_ASSETS = [
   './assets/apple-touch-icon.png',
   './assets/icon-192.png',
   './assets/icon-512.png',
+  './assets/icon-maskable-512.png',
   './assets/hero-fukuoka.jpg',
   './assets/fukuoka-2026-map.kml'
 ];
