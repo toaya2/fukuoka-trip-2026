@@ -1084,6 +1084,131 @@ async function fetchLiveFxRate(showFeedback = false) {
   }
 }
 
+/* --------------------------------------------------------------------------
+   Live weather (Open-Meteo, no API key) — falls back to the last cached
+   forecast, then to the climate-average values written in index.html.
+   -------------------------------------------------------------------------- */
+const WEATHER_CACHE_KEY = 'fukuoka_2026_weather_cache_v1';
+const WEATHER_DATES = ['2026-12-18', '2026-12-19', '2026-12-20'];
+const WEATHER_URL =
+  'https://api.open-meteo.com/v1/forecast?latitude=33.5902&longitude=130.4017' +
+  '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max' +
+  `&timezone=Asia%2FTokyo&start_date=${WEATHER_DATES[0]}&end_date=${WEATHER_DATES[WEATHER_DATES.length - 1]}`;
+
+function describeWeatherCode(code) {
+  if (code === 0) return { label: '맑음', pill: 'pill-gold' };
+  if (code === 1) return { label: '대체로 맑음', pill: 'pill-gold' };
+  if (code === 2) return { label: '구름 조금', pill: 'pill-pine' };
+  if (code === 3) return { label: '흐림', pill: 'pill-indigo' };
+  if (code === 45 || code === 48) return { label: '안개', pill: 'pill-indigo' };
+  if (code >= 51 && code <= 57) return { label: '이슬비', pill: 'pill-indigo' };
+  if (code >= 61 && code <= 67) return { label: '비', pill: 'pill-vermilion' };
+  if (code >= 71 && code <= 77) return { label: '눈', pill: 'pill-indigo' };
+  if (code >= 80 && code <= 82) return { label: '소나기', pill: 'pill-vermilion' };
+  if (code === 85 || code === 86) return { label: '눈 소나기', pill: 'pill-indigo' };
+  if (code >= 95) return { label: '뇌우', pill: 'pill-vermilion' };
+  return { label: '예보 확인', pill: 'pill-indigo' };
+}
+
+function renderWeather(cache) {
+  if (!cache || !cache.daily) return false;
+  const d = cache.daily;
+  let rendered = 0;
+  WEATHER_DATES.forEach((date, i) => {
+    const idx = (d.time || []).indexOf(date);
+    if (idx < 0) return;
+    const hi = d.temperature_2m_max[idx];
+    const lo = d.temperature_2m_min[idx];
+    if (typeof hi !== 'number' || typeof lo !== 'number') return;
+    const n = i + 1;
+    const info = describeWeatherCode(d.weather_code[idx]);
+    const rain = d.precipitation_probability_max ? d.precipitation_probability_max[idx] : null;
+    const wind = d.wind_speed_10m_max ? d.wind_speed_10m_max[idx] : null;
+
+    const pill = document.getElementById(`wxPill${n}`);
+    if (pill) {
+      pill.className = `pill ${info.pill}`;
+      pill.textContent = info.label;
+    }
+    const loEl = document.getElementById(`wxLo${n}`);
+    const hiEl = document.getElementById(`wxHi${n}`);
+    if (loEl) loEl.textContent = `${Math.round(lo)}℃`;
+    if (hiEl) hiEl.textContent = `${Math.round(hi)}℃`;
+    const bar = document.getElementById(`wxBar${n}`);
+    if (bar) bar.style.width = `${Math.max(10, Math.min(100, Math.round((hi / 16.5) * 100)))}%`;
+
+    const note = document.getElementById(`wxNote${n}`);
+    if (note) {
+      const parts = [];
+      if (typeof rain === 'number') parts.push(`강수 확률 ${rain}%`);
+      if (typeof wind === 'number') parts.push(`최대 풍속 ${(wind / 3.6).toFixed(1)}m/s`);
+      let tip = '';
+      if (typeof rain === 'number' && rain >= 60) tip = '☔ 우산·방수 신발 필수';
+      else if (typeof rain === 'number' && rain >= 30) tip = '🌂 접이식 우산 챙기기';
+      else if (typeof wind === 'number' && wind >= 30) tip = '💨 바람 강함 · 방풍 외투';
+      else if (lo <= 3) tip = '🧣 매우 추움 · 방한 소품';
+      note.textContent = parts.join(' · ') + (tip ? ` — ${tip}` : '');
+      note.classList.toggle('is-rain', typeof rain === 'number' && rain >= 60);
+      note.hidden = false;
+    }
+    rendered += 1;
+  });
+  return rendered > 0;
+}
+
+function setWeatherStatus(text, live) {
+  const badge = document.getElementById('weatherStatusBadge');
+  if (!badge) return;
+  badge.textContent = text;
+  badge.classList.toggle('is-live', Boolean(live));
+}
+
+function formatWeatherStamp(ts) {
+  const d = new Date(ts);
+  const pad = v => String(v).padStart(2, '0');
+  return `${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function loadCachedWeather() {
+  try {
+    const cache = JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY) || 'null');
+    if (cache && renderWeather(cache)) {
+      setWeatherStatus(`예보 · ${formatWeatherStamp(cache.fetchedAt)} 저장본`, false);
+      return true;
+    }
+  } catch (e) {
+    // Ignore broken cache
+  }
+  return false;
+}
+
+async function fetchLiveWeather(showFeedback = false) {
+  const btn = document.getElementById('weatherRefreshBtn');
+  if (btn) btn.disabled = true;
+  try {
+    const res = await fetch(WEATHER_URL);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const cache = { fetchedAt: Date.now(), daily: data.daily };
+    if (!renderWeather(cache)) throw new Error('No forecast for trip dates');
+    try {
+      localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(cache));
+    } catch (e) {
+      // Storage full or disabled: still show the live values
+    }
+    setWeatherStatus(`실시간 예보 · ${formatWeatherStamp(cache.fetchedAt)} 갱신 (Open-Meteo)`, true);
+    if (showFeedback) showToast('최신 날씨 예보를 불러왔습니다.');
+  } catch (e) {
+    const hasCache = loadCachedWeather();
+    if (!hasCache) setWeatherStatus('평년 기준 예상값 (예보를 불러오지 못함)', false);
+    if (showFeedback) {
+      showToast(hasCache ? '예보를 불러오지 못해 마지막 저장본을 표시합니다.' : '예보를 불러오지 못했습니다.');
+    }
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
 function applyFxPreset(jpyAmount) {
   document.getElementById('jpyInput').value = jpyAmount;
   convertCurrency('jpy');
@@ -1330,6 +1455,9 @@ document.addEventListener('DOMContentLoaded', () => {
     convertCurrency('jpy');
     fetchLiveFxRate(false);
   }
+
+  loadCachedWeather();
+  fetchLiveWeather(false);
 
   setTodoStage(appState.activeTodoStage || '전체');
   setChecklistCategory(appState.activeCat || '전체');

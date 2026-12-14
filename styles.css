@@ -2124,6 +2124,46 @@ main {
   background: linear-gradient(90deg, #3B82F6, #E07A5F);
 }
 
+.weather-live-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.weather-status {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.weather-status.is-live {
+  color: var(--accent-pine);
+}
+
+.weather-refresh-btn {
+  padding: 6px 12px;
+  font-size: 0.76rem;
+}
+
+.weather-live-note {
+  margin-bottom: 10px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm, 8px);
+  background: rgba(19, 34, 56, 0.05);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.5;
+}
+
+.weather-live-note.is-rain {
+  background: rgba(224, 122, 95, 0.12);
+  color: #9A3412;
+}
+
 .weather-day-card p {
   margin: 0;
   font-size: 0.82rem;

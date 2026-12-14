@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261213a" />
+  <link rel="stylesheet" href="styles.css?v=20261214a" />
 </head>
 <body>
 
@@ -1350,34 +1350,43 @@
       </div>
 
       <div class="card">
+        <div class="weather-live-bar">
+          <span id="weatherStatusBadge" class="weather-status">평년 기준 예상값</span>
+          <button id="weatherRefreshBtn" type="button" class="btn-secondary weather-refresh-btn" onclick="fetchLiveWeather(true)">
+            <i class="fa-solid fa-rotate-right"></i> 예보 새로고침
+          </button>
+        </div>
         <div class="weather-grid">
-          <div class="weather-day-card">
+          <div class="weather-day-card" data-weather-date="2026-12-18">
             <div class="weather-day-top">
               <span>12월 18일 (금) · 1일차</span>
-              <span class="pill pill-indigo">구름 조금 · 바람 주의</span>
+              <span id="wxPill1" class="pill pill-indigo">구름 조금 · 바람 주의</span>
             </div>
-            <div class="weather-temp">5℃ <span style="color:var(--ink-muted); font-weight:400;">/</span> <span class="hi">12℃</span></div>
-            <div class="temp-bar"><div class="temp-bar-fill" style="width: 72%;"></div></div>
+            <div class="weather-temp"><span id="wxLo1">5℃</span> <span style="color:var(--ink-muted); font-weight:400;">/</span> <span id="wxHi1" class="hi">12℃</span></div>
+            <div class="temp-bar"><div id="wxBar1" class="temp-bar-fill" style="width: 72%;"></div></div>
+            <div id="wxNote1" class="weather-live-note" hidden></div>
             <p>14:15·14:45 폰타나 클리닉 텐진(2명) 방문 및 오호리공원 산책 시 호숫가 바람과 비·젖은 노면에 대비해 방풍 아우터와 방수·발수 신발을 챙기세요.</p>
           </div>
 
-          <div class="weather-day-card">
+          <div class="weather-day-card" data-weather-date="2026-12-19">
             <div class="weather-day-top">
               <span>12월 19일 (토) · 2일차</span>
-              <span class="pill pill-gold">맑고 건조함</span>
+              <span id="wxPill2" class="pill pill-gold">맑고 건조함</span>
             </div>
-            <div class="weather-temp">4℃ <span style="color:var(--ink-muted); font-weight:400;">/</span> <span class="hi">11℃</span></div>
-            <div class="temp-bar"><div class="temp-bar-fill" style="width: 65%;"></div></div>
-            <p>아침 기온이 4℃ 안팎으로 쌀쌀합니다. 다자이후 야외 이동과 하카타역 실내 쇼핑을 오가므로 벗기 쉬운 레이어드와 여분 양말이 유용합니다.</p>
+            <div class="weather-temp"><span id="wxLo2">4℃</span> <span style="color:var(--ink-muted); font-weight:400;">/</span> <span id="wxHi2" class="hi">11℃</span></div>
+            <div class="temp-bar"><div id="wxBar2" class="temp-bar-fill" style="width: 65%;"></div></div>
+            <div id="wxNote2" class="weather-live-note" hidden></div>
+            <p>아침 기온이 쌀쌀합니다. 다자이후 야외 이동과 하카타역 실내 쇼핑을 오가므로 벗기 쉬운 레이어드와 여분 양말이 유용합니다.</p>
           </div>
 
-          <div class="weather-day-card">
+          <div class="weather-day-card" data-weather-date="2026-12-20">
             <div class="weather-day-top">
               <span>12월 20일 (일) · 3일차</span>
-              <span class="pill pill-pine">대체로 맑음</span>
+              <span id="wxPill3" class="pill pill-pine">대체로 맑음</span>
             </div>
-            <div class="weather-temp">5℃ <span style="color:var(--ink-muted); font-weight:400;">/</span> <span class="hi">12℃</span></div>
-            <div class="temp-bar"><div class="temp-bar-fill" style="width: 72%;"></div></div>
+            <div class="weather-temp"><span id="wxLo3">5℃</span> <span style="color:var(--ink-muted); font-weight:400;">/</span> <span id="wxHi3" class="hi">12℃</span></div>
+            <div class="temp-bar"><div id="wxBar3" class="temp-bar-fill" style="width: 72%;"></div></div>
+            <div id="wxNote3" class="weather-live-note" hidden></div>
             <p>조식 후 공항 이동 및 KE792 귀국 일정에 맞춰 보온성이 좋은 외투와 발이 편한 신발을 착용하세요.</p>
           </div>
         </div>
@@ -1558,7 +1567,7 @@
     </a>
   </nav>
 
-  <script src="app.js?v=20261213d"></script>
+  <script src="app.js?v=20261214a"></script>
   <script src="editor.js?v=20261213a"></script>
 </body>
 </html>
