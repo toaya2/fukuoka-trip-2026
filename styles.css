@@ -34,7 +34,8 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 16px;
+  /* 16px x 1.1 — all rem-based text is 10% larger for easier reading */
+  font-size: 17.6px;
 }
 
 body {
@@ -3288,7 +3289,7 @@ main {
   .input-control,
   .select-control,
   .textarea-control {
-    font-size: 16px;
+    font-size: 17.6px;
     min-height: 44px;
   }
 
