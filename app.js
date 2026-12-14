@@ -225,7 +225,7 @@ const COUNTDOWN_TODOS = [
       { id: 'td-0-3', title: '[12/19 토 저녁] 귀국편 KE792 온라인 체크인', detail: '12/20(일) 13:45 귀국편 좌석 확인 및 숙소 냉장고 보관 상태 점검' },
       { id: 'td-0-4', title: '[12/20 귀국 체크아웃 직전] 마운자로 펜·아이스팩 분리', detail: '마운자로 펜은 호텔 냉장고→보냉백으로 기내 수하물 휴대 / 100ml 초과 젤 아이스팩은 위탁수하물 분리' },
       { id: 'td-0-5', title: '[쇼핑할 때] 여권 지참 & 면세(환급) 처리 요청', detail: '세금 포함 전액 결제 후 받은 QR코드로 매장에서 바로 J-TaxRefund 가입(한국 주소) → 환급 수단은 신용카드로 등록. 같은 매장·같은 날 세전 ¥5,000 이상, 영수증 보관' },
-      { id: 'td-0-6', title: '[12/20 공항 체크인 전] 세관에서 면세 환급 확인', detail: '출국 전 J-TaxRefund 구매 내역 확인 → 짐 부치기 전 세관 키오스크에 여권 대기. 구매품은 꺼낼 수 있게 소지, 시행 초기 혼잡 대비 여유 있게 도착' }
+      { id: 'td-0-6', title: '[12/20 공항 체크인 전] 세관에서 면세 환급 확인', detail: '면세품은 캐리어에 넣지 말고 손에 들고 → 국제선 3층 J~M 카운터 앞 세관 키오스크(06:00~21:00)에 여권 → GREEN 확인 후 체크인. 현금 환급은 출국심사 후 HAKATA FOOD HALL 옆' }
     ]
   }
 ];
@@ -614,7 +614,7 @@ function getScheduleItems() {
         id: 'd3-2',
         time: `오전~오후 · 대한항공 ${retNo}${retT}`,
         title: `후쿠오카 공항 이동 & ${retNo} 귀국`,
-        desc: `최소 11:30~11:45 공항 국제선 도착 권장. 면세(환급) 구매품이 있으면 체크인 전에 세관 키오스크에 여권을 대고 환급 확인부터 받으세요(시행 초기라 혼잡 가능 · 구매품은 꺼낼 수 있게 소지). 위탁수하물(아이스팩 분리) 접수 및 출국 수속 후 대한항공 ${retNo}편 기내 수하물로 마운자로 펜을 소지해 귀국합니다.`,
+        desc: `최소 11:30~11:45 공항 국제선 도착 권장. 면세(환급) 구매품이 있으면 짐 부치기 전에 국제선 3층 J~M 카운터 앞 세관 키오스크에 여권을 대고 확인부터 받으세요(면세품은 손에 들고 · 현금 환급은 출국심사 후 HAKATA FOOD HALL 옆). 위탁수하물(아이스팩 분리) 접수 및 출국 수속 후 대한항공 ${retNo}편 기내 수하물로 마운자로 펜을 소지해 귀국합니다.`,
         mapQuery: 'Fukuoka Airport International Terminal',
         hopUrl: 'https://www.google.com/maps/dir/?api=1&origin=The+Royal+Park+Canvas+Fukuoka+Nakasu&destination=Fukuoka+Airport+International+Terminal&travelmode=driving',
         hopLabel: '숙소→공항 길찾기',
