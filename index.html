@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261214g" />
+  <link rel="stylesheet" href="styles.css?v=20261214h" />
 </head>
 <body>
 
@@ -142,6 +142,20 @@
 
   <main class="container">
 
+    <!-- 0. NEXT UP: time-critical info gathered on the first screen -->
+    <section id="nowPanel" class="now-panel" aria-label="다음 일정과 주의할 점" hidden>
+      <div class="card now-card">
+        <div class="now-head">
+          <span class="section-kicker">NEXT UP</span>
+          <span id="nowPhase" class="pill pill-vermilion"></span>
+        </div>
+        <h2 class="now-title">다음 일정</h2>
+        <ol id="nowEvents" class="now-events"></ol>
+        <div class="now-tips-title"><i class="fa-solid fa-triangle-exclamation"></i> 주의할 점</div>
+        <ul id="nowTips" class="now-tips"></ul>
+      </div>
+    </section>
+
     <!-- 1. BOOKING SUMMARY (FLIGHT & HOTEL) -->
     <section id="sec-booking" class="section-block">
       <div class="section-header">
@@ -235,15 +249,15 @@
             <ul class="hotel-info-list">
               <li>
                 <span class="hotel-info-icon icon-subway"><i class="fa-solid fa-taxi"></i></span>
-                <span><strong>첫날 공항 → 호텔:</strong> 국제선 1층 택시 · 15~20분 · 약 ¥1,800~2,500</span>
+                <span><strong>첫날 공항 → 호텔:</strong> 국제선 1층에서 택시<br /><span class="info-meta">15~20분 · 약 ¥1,800~2,500</span></span>
               </li>
               <li>
                 <span class="hotel-info-icon icon-luggage"><i class="fa-solid fa-suitcase-rolling"></i></span>
-                <span><strong>첫날 캐리어 보관:</strong> 도착 직후 프런트에 맡기고 점심 → 클리닉(14:15·14:45) → 오호리공원</span>
+                <span><strong>첫날 캐리어 보관:</strong> 도착 직후 프런트에 맡기기<br /><span class="info-meta">이후 점심 → 클리닉(14:15·14:45) → 오호리공원</span></span>
               </li>
               <li>
                 <span class="hotel-info-icon icon-breakfast"><i class="fa-solid fa-mug-saucer"></i></span>
-                <span><strong>2·3일차 조식 &amp; 도시세:</strong> 12/19 조식 후 다자이후·하카타 · 12/20 조식·체크아웃 후 공항 (도시세 결제 수단 지참)</span>
+                <span><strong>2·3일차 조식 &amp; 도시세:</strong> 도시세 결제 수단 지참<br /><span class="info-meta">12/19 조식 후 다자이후·하카타 · 12/20 체크아웃 후 공항</span></span>
               </li>
             </ul>
           </div>
@@ -315,10 +329,10 @@
             <div class="driver-show-top">
               <span class="driver-show-label"><i class="fa-solid fa-mobile-screen"></i> 택시 기사님께 바로 보여주기</span>
               <div style="display:flex; gap:6px;">
-                <button type="button" class="btn-copy-pnr" style="padding:5px 10px; font-size:0.72rem;" onclick="copyTextSafe('ザ ロイヤルパーク キャンバス 福岡中洲 までお願いします。（福岡県福岡市博多区中洲5-6-20）', '호텔 일본어 주소를 복사했습니다.')">
+                <button type="button" class="btn-copy-pnr" style="padding:5px 10px; font-size:0.74rem;" onclick="copyTextSafe('ザ ロイヤルパーク キャンバス 福岡中洲 までお願いします。（福岡県福岡市博多区中洲5-6-20）', '호텔 일본어 주소를 복사했습니다.')">
                   <i class="fa-regular fa-copy"></i> 복사
                 </button>
-                <button type="button" class="btn-copy-pnr" style="padding:5px 10px; font-size:0.72rem;" onclick="openPhraseModal('택시 기사님께 제시', 'ザ ロイヤルパーク キャンバス 福岡中洲 までお願いします。', '주소: 福岡県福岡市博多区中洲5-6-20 · 발음: 자 로이야루 파-쿠 캰바스 후쿠오카 나카스 마데 오네가이시마스.')">
+                <button type="button" class="btn-copy-pnr" style="padding:5px 10px; font-size:0.74rem;" onclick="openPhraseModal('택시 기사님께 제시', 'ザ ロイヤルパーク キャンバス 福岡中洲 までお願いします。', '주소: 福岡県福岡市博多区中洲5-6-20 · 발음: 자 로이야루 파-쿠 캰바스 후쿠오카 나카스 마데 오네가이시마스.')">
                   <i class="fa-solid fa-expand"></i> 크게 보기
                 </button>
               </div>
@@ -471,7 +485,7 @@
           <article class="transit-card">
             <div class="transit-card-head">
               <span class="pill pill-pine"><i class="fa-solid fa-train-subway"></i> 전 역 태그리스 지원</span>
-              <span style="font-size:0.72rem; font-weight:700; color:var(--accent-pine);">1일 최대 ¥640</span>
+              <span style="font-size:0.74rem; font-weight:700; color:var(--accent-pine);">1일 최대 ¥640</span>
             </div>
             <h3>후쿠오카 시영 지하철 (공항선 · 나나쿠마선)</h3>
             <ul class="transit-steps">
@@ -484,7 +498,7 @@
           <article class="transit-card">
             <div class="transit-card-head">
               <span class="pill pill-indigo"><i class="fa-solid fa-train"></i> 전 73역 태그리스 지원</span>
-              <span style="font-size:0.72rem; font-weight:700; color:var(--ink-muted);">2일차 다자이후행</span>
+              <span style="font-size:0.74rem; font-weight:700; color:var(--ink-muted);">2일차 다자이후행</span>
             </div>
             <h3>니시테츠 전철 (텐진 ↔ 다자이후역)</h3>
             <ul class="transit-steps">
@@ -497,7 +511,7 @@
           <article class="transit-card">
             <div class="transit-card-head">
               <span class="pill pill-vermilion"><i class="fa-solid fa-bus"></i> 일부 노선 태그리스</span>
-              <span style="font-size:0.72rem; font-weight:700; color:var(--accent-vermilion);">뒤로 타서 앞으로 하차</span>
+              <span style="font-size:0.74rem; font-weight:700; color:var(--accent-vermilion);">뒤로 타서 앞으로 하차</span>
             </div>
             <h3>니시테츠 버스 (시내버스 · 다자이후 타비토)</h3>
             <ul class="transit-steps">
@@ -547,7 +561,7 @@
             <div>
               <div class="route-option-head">
                 <span class="pill pill-pine"><i class="fa-solid fa-person-walking"></i> 추천 · 도보 이동</span>
-                <span style="font-size:0.74rem; font-weight:700; color:var(--accent-pine);">구경·점심 겸용 최적</span>
+                <span style="font-size:0.8rem; font-weight:700; color:var(--accent-pine);">구경·점심 겸용 최적</span>
               </div>
               <h3 class="route-option-title">나카스 → 텐진 중심가 → 이마이즈미 도보 산책</h3>
               <div class="route-option-meta">
@@ -571,7 +585,7 @@
             <div>
               <div class="route-option-head">
                 <span class="pill pill-indigo"><i class="fa-solid fa-bus"></i> 대안 · 니시테츠 버스</span>
-                <span style="font-size:0.74rem; font-weight:700; color:var(--ink-muted);">우천·시간 촉박 시</span>
+                <span style="font-size:0.8rem; font-weight:700; color:var(--ink-muted);">우천·시간 촉박 시</span>
               </div>
               <h3 class="route-option-title">「中洲・南新地」 → 「今泉一丁目」 (하차 도보 1분)</h3>
               <div class="route-option-meta">
@@ -595,7 +609,7 @@
         <!-- En-route Stopovers when time permits -->
         <div class="stopover-heading">
           <h3><i class="fa-solid fa-compass" style="color:var(--accent-vermilion); margin-right:6px;"></i>이동 중 남는 시간에 들러볼 만한 곳 (동선 순서)</h3>
-          <span style="font-size:0.78rem; color:var(--ink-muted);">캐리어 보관 후(약 10:30~11:00) → 14:15 클리닉 전까지 약 2~3시간 활용</span>
+          <span style="font-size:0.8rem; color:var(--ink-muted);">캐리어 보관 후(약 10:30~11:00) → 14:15 클리닉 전까지 약 2~3시간 활용</span>
         </div>
 
         <div class="ohori-grid">
@@ -612,7 +626,7 @@
             </div>
             <div class="ohori-spot-foot">
               <span>사진 · 수변 산책</span>
-              <a href="https://www.google.com/maps/search/?api=1&query=ACROS+Fukuoka+Tenjin+Central+Park" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+              <a href="https://www.google.com/maps/search/?api=1&query=ACROS+Fukuoka+Tenjin+Central+Park" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;">
                 <i class="fa-solid fa-map-pin"></i> 지도
               </a>
             </div>
@@ -631,7 +645,7 @@
             </div>
             <div class="ohori-spot-foot">
               <span>무료 · 10~15분 코스</span>
-              <a href="https://www.google.com/maps/search/?api=1&query=Suikyo+Tenmangu+Shrine+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+              <a href="https://www.google.com/maps/search/?api=1&query=Suikyo+Tenmangu+Shrine+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;">
                 <i class="fa-solid fa-map-pin"></i> 지도
               </a>
             </div>
@@ -650,7 +664,7 @@
             </div>
             <div class="ohori-spot-foot">
               <span>우천·한파 대피 최적</span>
-              <a href="https://www.google.com/maps/search/?api=1&query=Tenjin+Underground+Shopping+Center+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+              <a href="https://www.google.com/maps/search/?api=1&query=Tenjin+Underground+Shopping+Center+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;">
                 <i class="fa-solid fa-map-pin"></i> 지도
               </a>
             </div>
@@ -669,7 +683,7 @@
             </div>
             <div class="ohori-spot-foot">
               <span>위스키·가전 · 신사</span>
-              <a href="https://www.google.com/maps/search/?api=1&query=Bic+Camera+Tenjin+2+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+              <a href="https://www.google.com/maps/search/?api=1&query=Bic+Camera+Tenjin+2+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;">
                 <i class="fa-solid fa-map-pin"></i> 지도
               </a>
             </div>
@@ -688,7 +702,7 @@
             </div>
             <div class="ohori-spot-foot">
               <span>면세 구경 · 시간 조절</span>
-              <a href="https://www.google.com/maps/search/?api=1&query=Don+Quijote+Fukuoka+Tenjin+Honten" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+              <a href="https://www.google.com/maps/search/?api=1&query=Don+Quijote+Fukuoka+Tenjin+Honten" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;">
                 <i class="fa-solid fa-map-pin"></i> 지도
               </a>
             </div>
@@ -707,7 +721,7 @@
             </div>
             <div class="ohori-spot-foot">
               <span>일행 대기 · 카페 휴식</span>
-              <a href="https://www.google.com/maps/search/?api=1&query=REC+COFFEE+Tenjin+Minami+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+              <a href="https://www.google.com/maps/search/?api=1&query=REC+COFFEE+Tenjin+Minami+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;">
                 <i class="fa-solid fa-map-pin"></i> 지도
               </a>
             </div>
@@ -953,7 +967,7 @@
               <i class="fa-solid fa-snowflake"></i>
               <span>귀국 비행기 타실 때 참고 · 마운자로 펜 &amp; 아이스팩 보관 안내</span>
             </div>
-            <p style="margin:0; font-size:0.84rem; color:var(--ink-secondary); line-height:1.65;">
+            <p style="margin:0; font-size:0.86rem; color:var(--ink-secondary); line-height:1.65;">
               마운자로 펜은 화물칸에서 얼 수 있어 <span class="text-carryon">기내 수하물</span>로 챙기셔야 하고,
               젤 타입 아이스팩은 100ml 초과 시 기내 반입이 제한될 수 있어요.
               귀국일(<strong>12/20</strong>)에는 호텔 냉장고에서 꺼낸 직후 <strong>보냉백</strong>에 넣어 이동하시고,
@@ -1013,7 +1027,7 @@
             </div>
             <div class="ohori-spot-foot">
               <span>09:30~17:30 (17:00 입장 마감)</span>
-              <a href="https://www.google.com/maps/search/?api=1&query=Fukuoka+Art+Museum" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+              <a href="https://www.google.com/maps/search/?api=1&query=Fukuoka+Art+Museum" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;">
                 <i class="fa-solid fa-map-pin"></i> 지도
               </a>
             </div>
@@ -1032,7 +1046,7 @@
             </div>
             <div class="ohori-spot-foot">
               <span>09:00~17:00 (16:45 입장 마감 · ¥250)</span>
-              <a href="https://www.google.com/maps/search/?api=1&query=Ohori+Park+Japanese+Garden+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+              <a href="https://www.google.com/maps/search/?api=1&query=Ohori+Park+Japanese+Garden+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;">
                 <i class="fa-solid fa-map-pin"></i> 지도
               </a>
             </div>
@@ -1051,7 +1065,7 @@
             </div>
             <div class="ohori-spot-foot">
               <span>무료 입장 · 일몰 추천</span>
-              <a href="https://www.google.com/maps/search/?api=1&query=Fukuoka+Castle+Ruins+Maizuru+Park" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+              <a href="https://www.google.com/maps/search/?api=1&query=Fukuoka+Castle+Ruins+Maizuru+Park" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;">
                 <i class="fa-solid fa-map-pin"></i> 지도
               </a>
             </div>
@@ -1070,7 +1084,7 @@
             </div>
             <div class="ohori-spot-foot">
               <span>겨울 휴식 · 수변 뷰</span>
-              <a href="https://www.google.com/maps/search/?api=1&query=Starbucks+Coffee+Fukuoka+Ohori+Park" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+              <a href="https://www.google.com/maps/search/?api=1&query=Starbucks+Coffee+Fukuoka+Ohori+Park" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;">
                 <i class="fa-solid fa-map-pin"></i> 지도
               </a>
             </div>
@@ -1089,7 +1103,7 @@
             </div>
             <div class="ohori-spot-foot">
               <span>평지 산책 · 일몰 명소</span>
-              <a href="https://www.google.com/maps/search/?api=1&query=Ukimido+Ohori+Park+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+              <a href="https://www.google.com/maps/search/?api=1&query=Ukimido+Ohori+Park+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;">
                 <i class="fa-solid fa-map-pin"></i> 지도
               </a>
             </div>
@@ -1108,7 +1122,7 @@
             </div>
             <div class="ohori-spot-foot">
               <span>무료 입장 · 원목 도리이</span>
-              <a href="https://www.google.com/maps/search/?api=1&query=Fukuoka+Gokoku+Shrine" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+              <a href="https://www.google.com/maps/search/?api=1&query=Fukuoka+Gokoku+Shrine" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;">
                 <i class="fa-solid fa-map-pin"></i> 지도
               </a>
             </div>
@@ -1147,7 +1161,7 @@
             </div>
             <div class="ohori-spot-foot">
               <span>입장 무료</span>
-              <a href="https://www.google.com/maps/search/?api=1&query=Hakata+Station+Square+Christmas+Market" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;"><i class="fa-solid fa-map-pin"></i> 지도</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Hakata+Station+Square+Christmas+Market" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;"><i class="fa-solid fa-map-pin"></i> 지도</a>
             </div>
           </article>
 
@@ -1169,7 +1183,7 @@
             </div>
             <div class="ohori-spot-foot">
               <span>입장 무료</span>
-              <a href="https://www.google.com/maps/search/?api=1&query=Fukuoka+City+Hall+Fureai+Hiroba+Tenjin" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;"><i class="fa-solid fa-map-pin"></i> 지도</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Fukuoka+City+Hall+Fureai+Hiroba+Tenjin" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;"><i class="fa-solid fa-map-pin"></i> 지도</a>
             </div>
           </article>
 
@@ -1191,7 +1205,7 @@
             </div>
             <div class="ohori-spot-foot">
               <span>입장 무료</span>
-              <a href="https://www.google.com/maps/search/?api=1&query=Former+Fukuoka+Prefectural+Public+Hall+Kihinkan" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;"><i class="fa-solid fa-map-pin"></i> 지도</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Former+Fukuoka+Prefectural+Public+Hall+Kihinkan" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;"><i class="fa-solid fa-map-pin"></i> 지도</a>
             </div>
           </article>
 
@@ -1212,7 +1226,7 @@
             </div>
             <div class="ohori-spot-foot">
               <span>일루미네이션 · 무료</span>
-              <a href="https://www.google.com/maps/search/?api=1&query=Fukuhaku+Deai+Bridge+Nakasu+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;"><i class="fa-solid fa-map-pin"></i> 지도</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Fukuhaku+Deai+Bridge+Nakasu+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;"><i class="fa-solid fa-map-pin"></i> 지도</a>
             </div>
           </article>
         </div>
@@ -1222,7 +1236,7 @@
           <strong>추천 동선:</strong> 1일차 저녁 나카스 일루미네이션 → 귀빈관 산타 광장(22:00 마감) → 텐진 시청 마켓(23:00 마감).
           2일차는 다자이후에서 돌아와 17:00~18:30에 하카타역 마켓 → 모츠나베 저녁으로 19:00~21:00 혼잡을 피하세요.
           핫와인·핫초코 주문 시 행사장별로 디자인이 다른 한정 머그컵을 받는 메뉴가 인기 기념품입니다.
-          <br /><span style="color:var(--ink-muted); font-size:0.76rem;">※ 2026-12-12 기준 정보 · 공식 사이트에서 최종 확인</span>
+          <br /><span style="color:var(--ink-muted); font-size:0.8rem;">※ 2026-12-12 기준 정보 · 공식 사이트에서 최종 확인</span>
         </div>
       </div>
     </section>
@@ -1405,6 +1419,7 @@
             <i class="fa-solid fa-rotate-right"></i> 예보 새로고침
           </button>
         </div>
+        <p class="swipe-hint" aria-hidden="true"><i class="fa-solid fa-hand-point-right"></i> 좌우로 밀어서 3일 날씨 보기</p>
         <div class="weather-grid">
           <div class="weather-day-card" data-weather-date="2026-12-18">
             <div class="weather-day-top">
@@ -1588,7 +1603,7 @@
 
   <footer class="site-footer" style="padding: 18px 0;">
     <div class="container">
-      <a href="?edit=1" style="font-size:0.74rem; color:rgba(244,223,184,0.78); text-decoration:underline;">화면 직접 편집 모드 열기</a>
+      <a href="?edit=1" style="font-size:0.8rem; color:rgba(244,223,184,0.78); text-decoration:underline;">화면 직접 편집 모드 열기</a>
     </div>
   </footer>
 
@@ -1608,7 +1623,7 @@
     </a>
     <a href="#sec-ohori" class="bottom-nav-item" data-group="explore">
       <i class="fa-solid fa-utensils"></i>
-      <span>볼거리·맛집</span>
+      <span>명소·맛집</span>
     </a>
     <a href="#sec-todo" class="bottom-nav-item" data-group="tools">
       <i class="fa-solid fa-list-check"></i>
@@ -1616,7 +1631,7 @@
     </a>
   </nav>
 
-  <script src="app.js?v=20261214c"></script>
+  <script src="app.js?v=20261214d"></script>
   <script src="editor.js?v=20261213a"></script>
 </body>
 </html>

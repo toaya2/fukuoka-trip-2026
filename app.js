@@ -657,6 +657,20 @@ function toggleStepDone(stepId) {
   renderTimeline();
 }
 
+// Lead with the main action, then show time / cost / caution bits as
+// separate lines so a long " · "-joined sentence is easy to scan.
+function renderTimelineDesc(desc) {
+  const parts = String(desc || '')
+    .split(' · ')
+    .map(p => p.trim())
+    .filter(Boolean);
+  if (parts.length <= 1) return `<p class="timeline-desc">${escapeHtml(desc || '')}</p>`;
+  const [lead, ...rest] = parts;
+  return `
+          <p class="timeline-desc timeline-lead">${escapeHtml(lead)}</p>
+          <ul class="timeline-meta">${rest.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>`;
+}
+
 function renderTimeline() {
   const list = document.getElementById('timelineList');
   const items = getScheduleItems()[appState.selectedDay] || [];
@@ -691,7 +705,7 @@ function renderTimeline() {
             </div>
           </div>
           <h3 class="timeline-title">${escapeHtml(item.title)}</h3>
-          <p class="timeline-desc">${escapeHtml(item.desc)}</p>
+          ${renderTimelineDesc(item.desc)}
         </article>
       `;
     })
@@ -813,7 +827,7 @@ function renderRestaurants() {
               <button type="button" class="btn-fav${isFav ? ' active' : ''}" onclick="toggleFavoriteSpot('${item.id}')">
                 <i class="fa-${isFav ? 'solid' : 'regular'} fa-heart"></i> ${isFav ? '찜됨' : '찜'}
               </button>
-              <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.74rem;">
+              <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;">
                 <i class="fa-solid fa-map-pin"></i> 지도
               </a>
               ${
@@ -946,7 +960,7 @@ function renderChecklist() {
   const ul = document.getElementById('checklistItems');
   if (!filtered.length) {
     ul.innerHTML =
-      '<li style="font-size:0.82rem; color:var(--ink-muted); font-style:italic; text-align:center; padding:18px 0;">해당 카테고리에 준비물이 없습니다.</li>';
+      '<li style="font-size:0.86rem; color:var(--ink-muted); font-style:italic; text-align:center; padding:18px 0;">해당 카테고리에 준비물이 없습니다.</li>';
     return;
   }
 
@@ -960,7 +974,7 @@ function renderChecklist() {
         </label>
         <span class="check-cat-tag">${escapeHtml(item.cat)}</span>
         <button type="button" class="btn-icon-remove" onclick="deleteChecklistItem('${item.id}')" title="삭제" aria-label="항목 삭제">
-          <i class="fa-solid fa-trash-can" style="font-size:0.78rem;"></i>
+          <i class="fa-solid fa-trash-can" style="font-size:0.8rem;"></i>
         </button>
       </li>
     `
@@ -1197,6 +1211,7 @@ async function fetchLiveWeather(showFeedback = false) {
       // Storage full or disabled: still show the live values
     }
     setWeatherStatus(`실시간 예보 · ${formatWeatherStamp(cache.fetchedAt)} 갱신 (Open-Meteo)`, true);
+    renderNowPanel();
     if (showFeedback) showToast('최신 날씨 예보를 불러왔습니다.');
   } catch (e) {
     const hasCache = loadCachedWeather();
@@ -1207,6 +1222,90 @@ async function fetchLiveWeather(showFeedback = false) {
   } finally {
     if (btn) btn.disabled = false;
   }
+}
+
+/* --------------------------------------------------------------------------
+   "다음 일정 · 주의할 점" panel — picks the next time-critical events and
+   day-specific cautions so the first screen answers "what now?".
+   Times are Japan/Korea time (both UTC+9).
+   -------------------------------------------------------------------------- */
+const KEY_EVENTS = [
+  { at: '2026-12-18T05:30:00+09:00', when: '12/18 05:30', title: '인천공항 도착', note: 'KE787 07:45 출발 · 여권·비짓재팬웹 QR', link: '#sec-booking' },
+  { at: '2026-12-18T07:45:00+09:00', when: '12/18 07:45', title: 'KE787 인천 → 후쿠오카', note: '09:15 도착', link: '#sec-booking' },
+  { at: '2026-12-18T09:15:00+09:00', when: '12/18 09:15', title: '도착 → 택시로 호텔', note: '국제선 1층 택시 승강장 · 캐리어 프런트 보관', link: '#sec-day1-guide' },
+  { at: '2026-12-18T14:15:00+09:00', when: '12/18 14:15', title: '폰타나 클리닉 1차 예약', note: '2차 14:45 · 여권·예약내역 지참', link: '#sec-clinic-phrases' },
+  { at: '2026-12-18T14:45:00+09:00', when: '12/18 14:45', title: '폰타나 클리닉 2차 예약', note: '今泉1-18-23 2층', link: '#sec-clinic-phrases' },
+  { at: '2026-12-19T09:00:00+09:00', when: '12/19 오전', title: '다자이후 이동', note: '니시테츠 텐진 → 후츠카이치 환승 → 다자이후', link: '#sec-schedule' },
+  { at: '2026-12-19T17:00:00+09:00', when: '12/19 17:00', title: '하카타역 마켓 · 모츠나베 저녁', note: '토요일 저녁은 예약 권장', link: '#sec-xmas' },
+  { at: '2026-12-19T19:00:00+09:00', when: '12/19 저녁', title: 'KE792 온라인 체크인', note: '12/20 13:45 귀국편 좌석 확인', link: '#sec-todo' },
+  { at: '2026-12-20T11:30:00+09:00', when: '12/20 11:30', title: '후쿠오카공항 도착', note: '면세품은 체크인 전 3층 J~M 키오스크', link: '#sec-taxfree' },
+  { at: '2026-12-20T13:45:00+09:00', when: '12/20 13:45', title: 'KE792 후쿠오카 → 인천', note: '15:10 도착 · 마운자로 펜은 기내', link: '#sec-booking' }
+];
+
+function getNowTips(now) {
+  const ymd = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const tips = [];
+  if (ymd < '2026-12-17') {
+    tips.push('비짓재팬웹 3명 각각 등록 · QR 저장');
+    tips.push('교통은 1인 1카드 (해외 터치결제 켜기)');
+  } else if (ymd === '2026-12-17') {
+    tips.push('KE787 온라인 체크인 · 기내/위탁 짐 분리');
+    tips.push('내일 05:30 공항 도착 기준으로 알람');
+  } else if (ymd === '2026-12-18') {
+    tips.push('여권·클리닉 예약내역 챙기기');
+    tips.push('택시는 국제선 1층 승강장');
+  } else if (ymd === '2026-12-19') {
+    tips.push('저녁에 KE792 온라인 체크인');
+    tips.push('면세 영수증 보관 · 물건은 따로 계산');
+  } else if (ymd === '2026-12-20') {
+    tips.push('마운자로 펜은 보냉백에 넣어 기내로');
+    tips.push('면세품은 손에 들고 → 체크인 전 3층 키오스크');
+  }
+  // Rain warning from the cached live forecast (today, or day 1 before the trip)
+  try {
+    const cache = JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY) || 'null');
+    const day = ymd < '2026-12-18' ? '2026-12-18' : ymd;
+    const idx = cache && cache.daily ? cache.daily.time.indexOf(day) : -1;
+    const rain = idx >= 0 ? cache.daily.precipitation_probability_max[idx] : null;
+    if (typeof rain === 'number' && rain >= 60) {
+      tips.unshift(`☔ ${day.slice(5).replace('-', '/')} 비 ${rain}% · 우산·방수 신발`);
+    }
+  } catch (e) {
+    // No forecast cached yet
+  }
+  return tips;
+}
+
+function renderNowPanel() {
+  const panel = document.getElementById('nowPanel');
+  if (!panel) return;
+  const now = new Date();
+  const upcoming = KEY_EVENTS.filter(e => new Date(e.at).getTime() > now.getTime()).slice(0, 2);
+  if (!upcoming.length) {
+    panel.hidden = true;
+    return;
+  }
+  const phase = document.getElementById('nowPhase');
+  const ddayEl = document.getElementById('ddayValue');
+  if (phase) phase.textContent = ddayEl ? ddayEl.textContent : '';
+
+  document.getElementById('nowEvents').innerHTML = upcoming
+    .map(
+      e => `
+        <li>
+          <a href="${e.link}" class="now-event">
+            <span class="now-when">${escapeHtml(e.when)}</span>
+            <span class="now-what">${escapeHtml(e.title)}</span>
+            <span class="now-note">${escapeHtml(e.note)}</span>
+          </a>
+        </li>`
+    )
+    .join('');
+
+  const tips = getNowTips(now);
+  document.getElementById('nowTips').innerHTML = tips.map(t => `<li>${escapeHtml(t)}</li>`).join('');
+  document.querySelector('.now-tips-title').hidden = tips.length === 0;
+  panel.hidden = false;
 }
 
 function applyFxPreset(jpyAmount) {
@@ -1458,6 +1557,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   loadCachedWeather();
   fetchLiveWeather(false);
+  renderNowPanel();
 
   setTodoStage(appState.activeTodoStage || '전체');
   setChecklistCategory(appState.activeCat || '전체');
