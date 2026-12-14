@@ -240,7 +240,7 @@ h1, h2, h3, .font-serif-editorial {
 
 .quick-actions-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 10px;
 }
 
@@ -275,6 +275,7 @@ h1, h2, h3, .font-serif-editorial {
 
 .quick-action-btn.qa-taxi i { color: var(--accent-vermilion); }
 .quick-action-btn.qa-jp i { color: var(--accent-pine); }
+.quick-action-btn.qa-clinic i { color: #0E7490; }
 .quick-action-btn.qa-tagless i { color: var(--accent-indigo); }
 .quick-action-btn.qa-fx i { color: var(--accent-gold); }
 
