@@ -1888,7 +1888,16 @@ main {
   margin-bottom: 8px;
 }
 
+/* Spot-card category label: flush-left with the title below it */
+.ohori-spot-top .pill {
+  background: transparent;
+  padding-left: 0;
+  padding-right: 0;
+  white-space: nowrap;
+}
+
 .ohori-walk-badge {
+  text-align: right;
   font-family: 'JetBrains Mono', 'Noto Sans KR', sans-serif;
   font-size: 0.74rem;
   font-weight: 700;
