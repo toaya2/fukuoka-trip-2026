@@ -988,9 +988,16 @@ main {
   gap: 7px;
 }
 
+/* Fixed-width title icon so the title text and the list text below start
+   on the same line (bullets sit in the icon column) */
+.advisory-title > i:first-child {
+  flex: 0 0 18px;
+  text-align: center;
+}
+
 .advisory-list {
   margin: 0;
-  padding-left: 18px;
+  padding-left: 25px;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -1938,10 +1945,8 @@ main {
 
 .xmas-hours {
   margin-top: 10px;
-  padding: 10px 12px;
-  border-radius: 11px;
-  background: #FFFFFF;
-  border: 1px solid var(--border-subtle);
+  padding: 10px 0 0;
+  border-top: 1px dashed var(--border-subtle);
   font-size: 0.8rem;
   color: var(--ink-secondary);
   line-height: 1.6;
@@ -3720,7 +3725,7 @@ a, button, label, .cal-cell {
 
 .taxfree-card .taxfree-checks {
   list-style: none;
-  padding-left: 0;
+  padding-left: 25px;
 }
 
 .taxfree-lead {
