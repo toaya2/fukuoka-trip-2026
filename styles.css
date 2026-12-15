@@ -1888,8 +1888,13 @@ main {
   margin-bottom: 8px;
 }
 
-/* Spot-card category label: flush-left with the title below it */
-.ohori-spot-top .pill {
+/* Card-opening category labels: flush-left with the title below them.
+   Right-side status pills (예약완료 etc.) keep their background. */
+.ohori-spot-top .pill,
+.card-tag-row > .pill:first-child,
+.transit-card-head > .pill:first-child,
+.rest-top > .pill:first-child,
+.route-option-head > .pill:first-child {
   background: transparent;
   padding-left: 0;
   padding-right: 0;
