@@ -81,13 +81,13 @@ const DEFAULT_CHECKLIST = [
   },
   {
     id: 'item-o2',
-    text: '보냉백: 일본에서 구매 (12/18 클리닉 근처 · 12/20 마운자로 펜 기내 휴대용)',
+    text: '보냉백 (현지 구매 · 12/18 클리닉 주변)',
     cat: '기타',
     done: false
   },
   {
     id: 'item-o3',
-    text: '아이스젤: 집에서 가져가기 (100ml 미만 · 기내 액체류 지퍼백에)',
+    text: '아이스젤 (100ml 미만 · 기내 액체류 지퍼백에)',
     cat: '기타',
     done: false
   },
@@ -152,16 +152,6 @@ const DEFAULT_RESTAURANTS = [
     price: '저녁 2,000~3,999엔 내외',
     note: '마에다야 17:00~24:00 · 오오야마 데이토스 B1F 11:00~23:00 · 에치고야 17:00~23:00 · 토요일 저녁은 예약 권장',
     mapQuery: '博多もつ鍋 前田屋 博多店'
-  },
-  {
-    id: 'rest-day3-return',
-    route: '3일차 · 공항·귀국 동선',
-    tag: '3일차 조식 & KE792 귀국 동선',
-    name: '더 로얄 파크 캔버스 후쿠오카 나카스 조식 → 공항 이동',
-    menu: '호텔 조식 후 나카스 → 후쿠오카공항 이동',
-    price: '숙소 조식 포함 · 이동 중심',
-    note: '조식·체크아웃 때 마운자로 펜·아이스젤을 보냉백에 넣어 기내로 챙기고 공항으로',
-    mapQuery: 'The Royal Park Canvas Fukuoka Nakasu'
   }
 ];
 
@@ -549,7 +539,7 @@ function getScheduleItems() {
       {
         id: 'd1-4',
         time: '14:15 · 14:45 (총 2명 예약)',
-        title: '병원 예약 · 후쿠오카 폰타나 클리닉 텐진 (FONTANA CLINIC 天神 · 총 2명)',
+        title: '폰타나 클리닉 텐진 (FONTANA CLINIC 天神)',
         desc: '今泉1-18-23 2층 · 도보 15~20분 / 버스 10~15분(「今泉一丁目」) · 14:15 / 14:45 · 여권·예약내역 지참',
         mapQuery: '福岡県福岡市中央区今泉1-18-23 FONTANA CLINIC',
         hopUrl: 'https://www.google.com/maps/dir/?api=1&origin=The+Royal+Park+Canvas+Fukuoka+Nakasu&destination=%E7%A6%8F%E5%B2%A1%E7%9C%8C%E7%A6%8F%E5%B2%A1%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E4%BB%8A%E6%B3%891-18-23&travelmode=walking',
@@ -1575,7 +1565,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   setTodoStage(appState.activeTodoStage || '전체');
   setChecklistCategory(appState.activeCat || '전체');
-  setRestaurantRoute(appState.activeRoute || '전체');
+  // Fall back to 전체 if a saved filter no longer has a tab (e.g. the removed 3일차 filter)
+  const knownRoutes = [...document.querySelectorAll('.filter-pill[data-route]')].map(b => b.dataset.route);
+  if (!knownRoutes.includes(appState.activeRoute)) appState.activeRoute = '전체';
+  setRestaurantRoute(appState.activeRoute);
   selectDay(appState.selectedDay || 1);
   initScrollSpy();
   initMobileCollapsibles();

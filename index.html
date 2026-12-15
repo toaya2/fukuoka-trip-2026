@@ -537,7 +537,7 @@
             <ul class="transit-steps">
               <li><strong>주요 구간:</strong> 2일차 <strong>니시테츠 텐진 → 후츠카이치 환승 → 다자이후</strong> (약 30분)</li>
               <li><strong>탑승법:</strong> 입장·퇴장 시 태그리스 단말기가 설치된 개찰구에 카드를 태그해 통과합니다.</li>
-              <li><strong>출구 주의:</strong> 다자이후역은 단말기가 있는 <strong>중앙 개찰구(中央口)</strong>로</li>
+              <li><strong>출구 주의:</strong> 다자이후역은 단말기가 있는 <strong>중앙 개찰구(中央口)</strong>로 하차</li>
             </ul>
           </article>
 
@@ -559,7 +559,7 @@
         <div class="tagless-rules-grid">
           <div class="tagless-rule-box">
             <strong><i class="fa-solid fa-users"></i> 1. 성인 3명 필수 수칙 — 반드시 「1인 1카드」!</strong>
-            카드 1장으로 여러 명이 이용은 <strong>불가</strong>. 각자 본인 카드나 스마트폰 페이를 1개씩 쓰세요.
+            카드 1장으로 여러 명 동시 이용 <strong>불가</strong>. 각자 본인 카드나 스마트폰 페이를 1개씩 쓰세요.
           </div>
           <div class="tagless-rule-box">
             <strong><i class="fa-solid fa-arrows-rotate"></i> 2. 승·하차는 반드시 「같은 매체」로 태그</strong>
@@ -780,7 +780,7 @@
             <li><strong>돈키호테 텐진 본점</strong> (클리닉 도보 2분)
               <br /><span class="info-meta">위 두 곳에 없을 때 대안</span></li>
           </ul>
-          <p class="taxfree-lead" style="margin-top:8px;">세 곳 모두 재고는 확인되지 않았어요 · 매장에서 「保冷バッグはありますか？」(호레- 박구와 아리마스카?)</p>
+          <p class="taxfree-lead" style="margin-top:8px;">재고는 매장별 상이 · 직원에게 「保冷バッグはありますか？」(호레-박구와 아리마스카?) 문의</p>
           <div class="ohori-spot-foot" style="margin-top:10px; justify-content:flex-start; flex-wrap:wrap; gap:8px;">
             <a href="https://www.google.com/maps/search/?api=1&query=DAISO+Fukuoka+Mitsukoshi" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;"><i class="fa-solid fa-map-pin"></i> 다이소 미츠코시</a>
             <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%89%E3%83%A9%E3%83%83%E3%82%B0%E3%82%A4%E3%83%AC%E3%83%96%E3%83%B3+%E5%A4%A9%E7%A5%9E%E4%BB%8A%E6%B3%89%E5%BA%97" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;"><i class="fa-solid fa-map-pin"></i> 드러그 일레븐</a>
@@ -859,14 +859,14 @@
                   <button type="button" class="phrase-mini-btn" onclick="copyTextSafe('事前の問診票は記入済みです。', '일본어 문장을 복사했습니다.')">
                     <i class="fa-regular fa-copy"></i> 복사
                   </button>
-                  <button type="button" class="phrase-mini-btn" onclick="openPhraseModal('사전 문진표 작성 여부', '事前の問診票は記入済みです。', '발음: 지젠노 몬신효오와 키뉴우즈미 데스. / 뜻: 사전 문진표는 작성해 두었습니다. (아직이면 「問診票は英語のものがありますか？」 몬신효오와 에이고노 모노가 아리마스카? = 영어 문진표가 있나요?)')">
+                  <button type="button" class="phrase-mini-btn" onclick="openPhraseModal('사전 문진표 작성 여부', '事前の問診票は記入済みです。', '발음: 지젠노 몬신효오와 키뉴우즈미 데스. / 뜻: 사전 문진표는 작성해 두었습니다. (미작성 시 영어 문진표 요청)')">
                     <i class="fa-solid fa-expand"></i> 크게 보기
                   </button>
                 </div>
               </div>
               <div class="phrase-jp">事前の問診票は記入済みです。</div>
               <div class="phrase-pron">지젠노 몬신효오와 키뉴우즈미 데스.</div>
-              <div class="phrase-ko">사전 문진표는 작성해 두었습니다. (안 썼다면 「問診票は英語のものがありますか？」 = 영어 문진표 있나요?)</div>
+              <div class="phrase-ko">사전 문진표는 작성해 두었습니다.</div>
             </div>
 
             <div class="phrase-card">
@@ -994,7 +994,7 @@
               <button type="button" class="day-tab" data-day="2" onclick="selectDay(2)">2일차 · 12/19(토)</button>
               <button type="button" class="day-tab" data-day="3" onclick="selectDay(3)">3일차 · 12/20(일)</button>
             </div>
-            <span id="dayProgressPill" class="day-progress-pill">진행 0 / 6</span>
+            <span id="dayProgressPill" class="day-progress-pill">완료 0 / 6</span>
           </div>
 
           <div class="schedule-utility-row">
@@ -1326,7 +1326,6 @@
             <button type="button" class="filter-pill active" data-route="전체" onclick="setRestaurantRoute('전체')">전체</button>
             <button type="button" class="filter-pill" data-route="1일차 · 나카스/텐진/오호리" onclick="setRestaurantRoute('1일차 · 나카스/텐진/오호리')">1일차 · 나카스/텐진/오호리</button>
             <button type="button" class="filter-pill" data-route="2일차 · 다자이후/하카타역" onclick="setRestaurantRoute('2일차 · 다자이후/하카타역')">2일차 · 다자이후/하카타역</button>
-            <button type="button" class="filter-pill" data-route="3일차 · 공항·귀국 동선" onclick="setRestaurantRoute('3일차 · 공항·귀국 동선')">3일차 · 공항·귀국 동선</button>
             <button type="button" class="filter-pill" data-route="찜한 곳" onclick="setRestaurantRoute('찜한 곳')">
               <i class="fa-solid fa-heart" style="color:#E11D48; margin-right:4px;"></i>찜한 곳 (<span id="favCountBadge">0</span>)
             </button>
@@ -1352,7 +1351,6 @@
               <select id="spotRouteSelect" class="select-control">
                 <option value="1일차 · 나카스/텐진/오호리">1일차 · 나카스/텐진/오호리</option>
                 <option value="2일차 · 다자이후/하카타역">2일차 · 다자이후/하카타역</option>
-                <option value="3일차 · 공항·귀국 동선">3일차 · 공항·귀국 동선</option>
               </select>
             </div>
             <div>
@@ -1419,7 +1417,6 @@
           </ol>
           <ul class="advisory-list taxfree-sub">
             <li>한 번 가입하면 빅카메라·유니클로·무인양품 등에서도 사용</li>
-            <li>구매일부터 180일 이내 신청</li>
           </ul>
         </div>
 
@@ -1454,7 +1451,7 @@
           <ol class="advisory-list">
             <li><strong>짐 먼저 부치면 0원</strong> → 면세품은 손에 들고</li>
             <li><strong>영수증 1장 = 1묶음</strong> → 하나라도 없으면 전액 0원, 쓸 물건은 따로 계산</li>
-            <li><strong>현금 환급 안 되는 매장도</strong> → 계산할 때 확인</li>
+            <li><strong>현금 환급 불가 매장도 있음</strong> → 계산할 때 확인</li>
           </ol>
           <ul class="advisory-list taxfree-sub taxfree-checks">
             <li>☐ 세전 ¥5,000 이상 · 환급 카드 등록</li>
@@ -1640,7 +1637,7 @@
             <div class="fx-live-banner">
               <div>
                 <div class="fx-live-label">자동 조회 기준 (100엔당)</div>
-                <div id="fxLiveRateText" class="fx-live-val">100엔 = ₩822</div>
+                <div id="fxLiveRateText" class="fx-live-val">100엔 = ₩821.9</div>
               </div>
               <span id="fxUpdatedBadge" class="fx-updated-badge">불러오는 중…</span>
             </div>
@@ -1701,7 +1698,7 @@
     </a>
   </nav>
 
-  <script src="app.js?v=20261216f"></script>
+  <script src="app.js?v=20261217a"></script>
   <script src="editor.js?v=20261213a"></script>
 </body>
 </html>
