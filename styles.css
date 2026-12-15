@@ -3874,3 +3874,18 @@ a, button, label, .cal-cell {
     flex-basis: 74vw;
   }
 }
+
+/* Rain plan card (Canal City) */
+.rain-plan-card {
+  border-left: 4px solid var(--accent-indigo);
+}
+
+.rain-plan-list {
+  margin-top: 12px;
+}
+
+.rain-plan-card .ohori-spot-foot {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+}

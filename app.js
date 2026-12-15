@@ -81,13 +81,13 @@ const DEFAULT_CHECKLIST = [
   },
   {
     id: 'item-o2',
-    text: '보냉백 (귀국일 12/20 마운자로 펜 기내 휴대용 — 화물칸 동결 방지를 위해 기내 수하물로 휴대)',
+    text: '보냉백은 12/18 클리닉 근처에서 구매 (다이소 미츠코시 9층·드러그 일레븐 이마이즈미 · 12/20 마운자로 펜 기내 휴대용)',
     cat: '기타',
     done: false
   },
   {
     id: 'item-o3',
-    text: '젤 아이스팩 (100ml 초과분은 위탁수하물로)',
+    text: '아이스젤 집에서 가져가기 (100ml 미만 · 기내 액체류 지퍼백에 · 호텔 냉동 보관은 호텔 일본어 6번)',
     cat: '기타',
     done: false
   },
@@ -100,7 +100,7 @@ const DEFAULT_CHECKLIST = [
 ];
 
 const DAY3_ADVISORY_NOTE =
-  '귀국일(12/20) 호텔 냉장고에서 꺼낸 직후 보냉백에 넣어 마운자로 펜 기내 휴대 · 100ml 초과 젤 타입 아이스팩은 위탁수하물 분리';
+  '귀국일(12/20) 호텔 냉장고의 마운자로 펜 + 냉동 보관한 아이스젤(100ml 미만)을 현지에서 산 보냉백에 함께 넣어 기내로';
 
 const DEFAULT_RESTAURANTS = [
   {
@@ -160,7 +160,7 @@ const DEFAULT_RESTAURANTS = [
     name: '더 로얄 파크 캔버스 후쿠오카 나카스 조식 → 공항 이동',
     menu: '호텔 조식 후 나카스 → 후쿠오카공항 이동',
     price: '숙소 조식 포함 · 이동 중심',
-    note: '조식·체크아웃 후 마운자로 펜(기내)·아이스팩(위탁) 분리 확인하고 공항으로',
+    note: '조식·체크아웃 때 마운자로 펜·아이스젤을 보냉백에 넣어 기내로 챙기고 공항으로',
     mapQuery: 'The Royal Park Canvas Fukuoka Nakasu'
   }
 ];
@@ -186,7 +186,7 @@ const COUNTDOWN_TODOS = [
     maxDiff: 5,
     items: [
       { id: 'td-5-1', title: '비짓재팬웹(Visit Japan Web) 3명 각각 등록', detail: '항공편(KE787)·숙소(福岡県福岡市博多区中洲5-6-20) 입력 후 입국·세관 QR코드 생성' },
-      { id: 'td-5-2', title: '귀국용 보냉백 & 젤 아이스팩 준비', detail: '귀국일(12/20) 마운자로 펜 기내 휴대용 보냉백과 위탁 분리용 젤 아이스팩 구비 확인' },
+      { id: 'td-5-2', title: '아이스젤 챙기기 (보냉백은 현지 구매)', detail: '집에 있는 아이스젤(100ml 미만)을 기내 액체류 지퍼백에 · 보냉백은 일본에서 구매' },
       { id: 'td-5-3', title: '환전 및 트래블카드 엔화 충전', detail: '3명 카드 앱 해외 컨택리스 결제 ON + 엔화 충전, 일반 버스·일본정원·간식·도시세용 소액 현금 준비' },
       { id: 'td-5-4', title: '겨울 의류·방수 신발 & 전자기기 점검', detail: '방풍·발수 외투, 방수 신발, 히트텍·목도리·장갑, 일본 110V 어댑터, 보조배터리, 기내용 우산 확인' }
     ]
@@ -209,7 +209,7 @@ const COUNTDOWN_TODOS = [
     maxDiff: 1,
     items: [
       { id: 'td-1-1', title: '대한항공 KE787 온라인 체크인 (출발 24시간 전)', detail: '3명 좌석 지정 및 모바일 탑승권 저장' },
-      { id: 'td-1-2', title: '기내 vs 위탁 수하물 최종 분리 패킹', detail: '기내: 여권·카드·현금·보조배터리·우산·보냉백 / 위탁: 100ml 초과 액체·아이스팩·어댑터' },
+      { id: 'td-1-2', title: '기내 vs 위탁 수하물 최종 분리 패킹', detail: '기내: 여권·카드·현금·보조배터리·우산·아이스젤(액체류 지퍼백) / 위탁: 100ml 초과 액체·어댑터' },
       { id: 'td-1-3', title: 'eSIM 설치 및 보조배터리·폰 100% 완충', detail: '출국 전 eSIM 프로파일만 사전 설치 (데이터 로밍 개통은 후쿠오카 도착 후)' },
       { id: 'td-1-4', title: '내일 새벽 공항 이동 알람 최종 확정', detail: 'KE787 07:45 출발이므로 최소 05:30~05:45 공항 도착 역산해 기상·이동 시간 확정' }
     ]
@@ -223,7 +223,8 @@ const COUNTDOWN_TODOS = [
       { id: 'td-0-1', title: '[12/18 출발 직전] 필수 소지품 3명 최종 확인', detail: '여권 · 태그리스 카드(1인 1장) · 엔화 현금 · 보조배터리 · 클리닉(2명) 예약내역' },
       { id: 'td-0-2', title: '[12/18 도착 후] 공항 택시 탑승 & 숙소 캐리어 3개 보관', detail: '국제선 1층 택시 승강장 → 기사님 주소 제시 → 호텔 프런트 보관(スーツケースは3つです)' },
       { id: 'td-0-3', title: '[12/19 토 저녁] 귀국편 KE792 온라인 체크인', detail: '12/20(일) 13:45 귀국편 좌석 확인 및 숙소 냉장고 보관 상태 점검' },
-      { id: 'td-0-4', title: '[12/20 귀국 체크아웃 직전] 마운자로 펜·아이스팩 분리', detail: '마운자로 펜은 호텔 냉장고→보냉백으로 기내 수하물 휴대 / 100ml 초과 젤 아이스팩은 위탁수하물 분리' },
+      { id: 'td-0-4', title: '[12/20 귀국 체크아웃 직전] 마운자로 펜·아이스젤 보냉백에', detail: '호텔 냉장고의 마운자로 펜 + 맡긴 아이스젤(호텔 일본어 7번)을 보냉백에 넣어 기내 수하물로' },
+      { id: 'td-0-7', title: '[12/18 클리닉 전후] 보냉백 구매', detail: '다이소 미츠코시 9층 → 없으면 드러그 일레븐 이마이즈미·돈키호테 · 펜과 아이스젤이 들어가는 크기로' },
       { id: 'td-0-5', title: '[쇼핑할 때] 여권 지참 & 면세(환급) 처리 요청', detail: '결제 후 QR로 J-TaxRefund 가입(한국 주소) → 신용카드 등록 · 세전 ¥5,000 이상 · 영수증 보관' },
       { id: 'td-0-6', title: '[12/20 공항 체크인 전] 세관에서 면세 환급 확인', detail: '면세품은 손에 들고 → 3층 J~M 카운터 앞 키오스크에 여권 → GREEN 후 체크인' }
     ]
@@ -359,9 +360,13 @@ function loadAppState() {
   if (!appState.flight.retFlightNo) appState.flight.retFlightNo = 'KE792';
   if (appState.flight.pnr) delete appState.flight.pnr;
 
+  // Default items take the latest wording; done/undone state is kept
+  const defaultText = new Map(DEFAULT_CHECKLIST.map(i => [i.id, i.text]));
   appState.checklist = appState.checklist.map(item => ({
     ...item,
-    text: String(item.text || '').replace(/\s*·\s*F5PXRN/gi, '')
+    text: defaultText.has(item.id)
+      ? defaultText.get(item.id)
+      : String(item.text || '').replace(/\s*·\s*F5PXRN/gi, '')
   }));
 
   const existingIds = new Set(appState.checklist.map(i => i.id));
@@ -495,12 +500,12 @@ const DAY_META = {
   2: {
     sunCutoff: '12/19 일출 07:18 · 일몰 17:13 (다자이후 06:30~18:30 / 보물전 16:00 마감)',
     planB:
-      '폭우·추위 시: 다자이후는 1시간(본전 + 우메가에모치)으로 줄이고 하카타역 실내(아뮤플라자·한큐·KITTE·데이토스) 위주로'
+      '비 올 때: 다자이후는 1시간(본전 + 우메가에모치)으로 줄이기 · 하카타역 실내(아뮤플라자·한큐·KITTE·데이토스) → 저녁은 캐널시티(분수 쇼·라멘 스타디움, 숙소까지 도보 10~15분)'
   },
   3: {
     sunCutoff: '12/20 KE792 13:45 출발 (최소 11:30~11:45 공항 도착 권장)',
     planB:
-      '비가 오거나 짐이 무거우면 호텔 프런트에서 택시 호출 → 국제선 15~20분'
+      '비 올 때: 캐리어는 프런트에 맡기고 10:00 오픈 캐널시티 짧게 구경 → 10:50까지 호텔 복귀 · 프런트에서 택시 호출 → 국제선 15~20분'
   }
 };
 
@@ -605,8 +610,8 @@ function getScheduleItems() {
       {
         id: 'd3-1',
         time: '아침 · 호텔 조식 & 체크아웃',
-        title: '호텔 조식 & 체크아웃 (마운자로 펜·아이스팩 분리)',
-        desc: '체크아웃 직전 마운자로 펜은 보냉백에 넣어 기내로, 100ml 초과 아이스팩은 위탁으로',
+        title: '호텔 조식 & 체크아웃 (마운자로 펜·아이스젤 챙기기)',
+        desc: '프런트에서 아이스젤 찾기 · 마운자로 펜과 함께 보냉백에 넣어 기내로',
         mapQuery: 'The Royal Park Canvas Fukuoka Nakasu',
         highlight: true
       },
@@ -1253,12 +1258,15 @@ function getNowTips(now) {
     tips.push('내일 05:30 공항 도착 기준으로 알람');
   } else if (ymd === '2026-12-18') {
     tips.push('여권·클리닉 예약내역 챙기기');
+    tips.push('클리닉 오가는 길에 보냉백 구매 (다이소 미츠코시 9층)');
     tips.push('택시는 국제선 1층 승강장');
   } else if (ymd === '2026-12-19') {
     tips.push('저녁에 KE792 온라인 체크인');
+    tips.push('보냉백 아직이면 오늘 구매 (다이소·드러그스토어)');
+    tips.push('비 오면 저녁은 실내 캐널시티 (분수 쇼·라멘)');
     tips.push('면세 영수증 보관 · 물건은 따로 계산');
   } else if (ymd === '2026-12-20') {
-    tips.push('마운자로 펜은 보냉백에 넣어 기내로');
+    tips.push('마운자로 펜·아이스젤은 보냉백에 넣어 기내로');
     tips.push('면세품은 손에 들고 → 체크인 전 3층 키오스크');
   }
   // Rain warning from the cached live forecast (today, or day 1 before the trip)
