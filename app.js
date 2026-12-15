@@ -501,12 +501,12 @@ const DAY_META = {
   2: {
     sunCutoff: '12/19 일출 07:18 · 일몰 17:13 (다자이후 06:30~18:30 / 보물전 16:00 마감)',
     planB:
-      '비 올 때: 다자이후는 1시간(본전 + 우메가에모치)으로 줄이기 · 하카타역 실내(아뮤플라자·한큐·KITTE·데이토스) → 저녁은 캐널시티(분수 쇼·라멘 스타디움, 숙소까지 도보 10~15분)'
+      '비 올 때: 다자이후는 1시간(본전 + 우메가에모치)만 둘러보고, 하카타역 실내(아뮤플라자·한큐·KITTE·데이토스)에서 쇼핑한 뒤 저녁은 캐널시티에서 분수 쇼와 식사를 즐기고 걸어서 숙소로'
   },
   3: {
     sunCutoff: '12/20 KE792 13:45 출발 (최소 11:30~11:45 공항 도착 권장)',
     planB:
-      '비 올 때: 캐리어는 프런트에 맡기고 10:00 오픈 캐널시티 짧게 구경 → 10:50까지 호텔 복귀 · 프런트에서 택시 호출 → 국제선 15~20분'
+      '비 올 때: 체크아웃 후 캐리어를 프런트에 맡기고 10:00 오픈에 맞춰 캐널시티를 짧게 구경 → 10:50까지 호텔로 돌아와 프런트에서 택시 호출 (국제선 15~20분)'
   }
 };
 
@@ -646,6 +646,11 @@ function selectDay(day) {
   }
   if (meta && planBEl) {
     planBEl.textContent = meta.planB;
+  }
+
+  const canalBox = document.getElementById('sec-rain-canal');
+  if (canalBox) {
+    canalBox.hidden = day === 1;
   }
 
   const advisoryBox = document.getElementById('day3AdvisoryBox');

@@ -3889,17 +3889,49 @@ a, button, label, .cal-cell {
   }
 }
 
-/* Rain plan card (Canal City) */
-.rain-plan-card {
-  border-left: 4px solid var(--accent-indigo);
-}
-
-.rain-plan-list {
+/* Canal City rain plan inside the schedule Plan B box */
+.plan-b-canal {
   margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(37, 99, 235, 0.3);
 }
 
-.rain-plan-card .ohori-spot-foot {
-  justify-content: flex-start;
+.plan-b-canal-title {
+  font-weight: 800;
+  color: #1E40AF;
+  margin-bottom: 4px;
+}
+
+.plan-b-canal-title i {
+  margin-right: 6px;
+}
+
+.plan-b-canal-lead,
+.plan-b-canal-note {
+  margin: 0 0 6px;
+}
+
+.plan-b-canal-note {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.plan-b-canal-info {
+  margin: 0 0 6px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.plan-b-canal-btns {
+  display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-top: 8px;
+}
+
+.plan-b-canal-btns .btn-secondary {
+  padding: 5px 10px;
+  font-size: 0.8rem;
 }

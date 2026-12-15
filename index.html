@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261216c" />
+  <link rel="stylesheet" href="styles.css?v=20261216d" />
 </head>
 <body>
 
@@ -1013,6 +1013,22 @@
           <div id="dayPlanBBox" class="plan-b-box">
             <div class="plan-b-title"><i class="fa-solid fa-cloud-rain"></i> <span>우천 · 돌발 상황 플랜 B</span></div>
             <p id="dayPlanBText" style="margin:0;"></p>
+
+            <!-- Rain plan: Canal City Hakata (shown on days 2-3) -->
+            <div id="sec-rain-canal" class="plan-b-canal" hidden style="scroll-margin-top: 108px;">
+              <div class="plan-b-canal-title"><i class="fa-solid fa-umbrella"></i> 비 올 때 실내 대안 · 캐널시티 하카타</div>
+              <p class="plan-b-canal-lead">쇼핑·식당·분수 쇼가 모인 실내 복합몰 · 숙소에서 도보 10~15분 · 하카타역에서 버스 약 5분(캐널시티하카타마에 하차)</p>
+              <ul class="plan-b-canal-info">
+                <li><strong>분수 쇼 (무료)</strong> 1층 선플라자 · 10:00~22:00 매시 정각·30분</li>
+                <li><strong>일루미네이션</strong> 10:00~24:00 · 12/25까지 크리스마스 연출</li>
+                <li><strong>라멘 스타디움</strong> 5층 · 일본 각지 라멘 가게 모음</li>
+              </ul>
+              <p class="plan-b-canal-note">매장 보통 10:00~21:00 · 분수 쇼 시간은 시즌별로 바뀌니 현장 안내판 확인</p>
+              <div class="plan-b-canal-btns">
+                <a href="https://canalcity.co.jp/english/fountainshow" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-solid fa-arrow-up-right-from-square"></i> 분수 쇼 공식 안내</a>
+                <a href="https://www.google.com/maps/dir/?api=1&origin=The+Royal+Park+Canvas+Fukuoka+Nakasu&destination=Canal+City+Hakata&travelmode=walking" target="_blank" rel="noopener noreferrer" class="btn-secondary"><i class="fa-solid fa-person-walking"></i> 숙소→캐널시티</a>
+              </div>
+            </div>
           </div>
 
           <!-- Day 3 Special Advisory Banner -->
@@ -1520,34 +1536,6 @@
         </div>
       </div>
 
-      <!-- Rain plan: Canal City Hakata (indoor, walkable from the hotel) -->
-      <article id="sec-rain-canal" class="card rain-plan-card" style="margin-top:18px; scroll-margin-top: 108px;">
-        <div class="ohori-spot-top">
-          <span class="pill pill-indigo"><i class="fa-solid fa-umbrella"></i> 비 올 때 실내 대안</span>
-          <span class="ohori-walk-badge">12/19·20 비 예보</span>
-        </div>
-        <h3 class="card-title" style="margin-top:8px;">캐널시티 하카타</h3>
-        <p class="taxfree-lead">쇼핑·식당·분수 쇼가 모인 실내 복합몰 · 숙소에서 도보 10~15분</p>
-
-        <ul class="advisory-list rain-plan-list">
-          <li><strong>12/19(토) 저녁:</strong> 다자이후를 짧게 둘러본 뒤 하카타역에서 쇼핑하고, 캐널시티에서 분수 쇼와 저녁을 즐긴 다음 걸어서 숙소로
-            <br /><span class="info-meta">하카타역에서 버스 약 5분(캐널시티하카타마에 하차) 또는 도보 약 15분</span></li>
-          <li><strong>12/20(일) 오전:</strong> 체크아웃 후 캐리어를 프런트에 맡기고, 10:00 오픈에 맞춰 짧게 구경
-            <br /><span class="info-meta">10:50까지 호텔 복귀 → 택시로 공항 (11:30~11:45 도착)</span></li>
-        </ul>
-
-        <div class="xmas-hours" style="margin-top:12px;">
-          <div><strong>분수 쇼 (무료)</strong> 1층 선플라자 · 10:00~22:00 매시 정각·30분</div>
-          <div><strong>일루미네이션</strong> 10:00~24:00 · 12/25까지 크리스마스 연출</div>
-          <div><strong>라멘 스타디움</strong> 5층 · 일본 각지 라멘 가게 모음</div>
-          <div class="xmas-lo">매장 보통 10:00~21:00 · 분수 쇼 시간은 시즌별로 바뀌니 현장 안내판 확인</div>
-        </div>
-
-        <div class="ohori-spot-foot" style="margin-top:12px;">
-          <a href="https://canalcity.co.jp/english/fountainshow" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;"><i class="fa-solid fa-arrow-up-right-from-square"></i> 분수 쇼 공식 안내</a>
-          <a href="https://www.google.com/maps/dir/?api=1&origin=The+Royal+Park+Canvas+Fukuoka+Nakasu&destination=Canal+City+Hakata&travelmode=walking" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding:5px 10px; font-size:0.8rem;"><i class="fa-solid fa-person-walking"></i> 숙소→캐널시티</a>
-        </div>
-      </article>
     </section>
 
     <!-- 4.5 D-7 COUNTDOWN REVERSE TO-DO CHECKLIST -->
@@ -1713,7 +1701,7 @@
     </a>
   </nav>
 
-  <script src="app.js?v=20261216e"></script>
+  <script src="app.js?v=20261216f"></script>
   <script src="editor.js?v=20261213a"></script>
 </body>
 </html>
