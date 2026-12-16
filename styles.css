@@ -4284,6 +4284,129 @@ a, button, label, .cal-cell {
     white-space: nowrap;
     font-size: 0.84rem;
   }
+
+  /* ========================================================================
+     Wanderlog-Inspired Mobile Polish (1: Flat Lists, 2: Slim Headers, 3: Calm Badges)
+     ======================================================================== */
+
+  /* 2. Slim Accordion Headers — hide English kickers & tighten rhythm */
+  .m-collapsible > .section-header .section-kicker {
+    display: none;
+  }
+
+  .m-collapsible > .section-header {
+    padding: 13px 44px 13px 16px;
+    border-radius: 14px;
+    box-shadow: 0 1px 3px rgba(19, 34, 56, 0.05);
+  }
+
+  .m-collapsible > .section-header .section-title {
+    font-size: 1.06rem;
+    margin: 0;
+  }
+
+  .m-collapsible.m-collapsed {
+    margin-bottom: 10px;
+  }
+
+  /* 1. Flatten Nested Inner Cards into Clean Thin-Divider Lists */
+  .ohori-grid,
+  .restaurant-grid {
+    gap: 0;
+  }
+
+  .ohori-spot-card,
+  .restaurant-card {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    padding: 14px 2px;
+    border-bottom: 1px solid rgba(19, 34, 56, 0.1);
+  }
+
+  .ohori-spot-card:first-child,
+  .restaurant-card:first-child {
+    padding-top: 4px;
+  }
+
+  .ohori-spot-card:last-child,
+  .restaurant-card:last-child {
+    border-bottom: none;
+    padding-bottom: 4px;
+  }
+
+  .timeline-item:not(.highlight):not(.is-now):not(.is-next) {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    padding: 10px 2px 14px;
+    border-bottom: 1px solid rgba(19, 34, 56, 0.09);
+  }
+
+  .timeline-item:last-child:not(.highlight):not(.is-now):not(.is-next) {
+    border-bottom: none;
+  }
+
+  .budget-list,
+  .etiquette-list {
+    gap: 0;
+  }
+
+  .budget-row,
+  .etiquette-list li {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    padding: 10px 2px;
+    border-bottom: 1px solid rgba(19, 34, 56, 0.09);
+  }
+
+  .budget-row:last-child,
+  .etiquette-list li:last-child {
+    border-bottom: none;
+  }
+
+  .todo-stage-group:not(.is-today) {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    padding: 12px 2px;
+    border-bottom: 1px solid rgba(19, 34, 56, 0.1);
+  }
+
+  .todo-stage-group:last-child:not(.is-today) {
+    border-bottom: none;
+  }
+}
+
+/* 3. Restrained Wanderlog-Style Badge Palette (Neutral info, accent only for warnings) */
+.mini-badge-free,
+.mini-badge-paid,
+.mini-badge-indoor,
+.mini-badge-cash {
+  background: #F1F5F9;
+  color: #475569;
+  font-weight: 600;
+}
+
+.mini-badge-warn {
+  background: rgba(200, 90, 50, 0.12);
+  color: #B4411E;
+  font-weight: 700;
+}
+
+.ohori-spot-top .pill,
+.rest-top > .pill {
+  background: #F1F5F9;
+  color: #334155;
+  border-color: transparent;
+}
+
+.etiquette-tag {
+  background: #F1F5F9;
+  color: #334155;
 }
 
 /* Plan B box flash when the rain button jumps to it */
