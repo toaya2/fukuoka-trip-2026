@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261217c" />
+  <link rel="stylesheet" href="styles.css?v=20261217d" />
 </head>
 <body>
 
@@ -1003,7 +1003,7 @@
               <span>12/18 일출 07:17 · 일몰 17:13 (일본정원 16:45 / 미술관 17:00 입장 마감)</span>
             </div>
             <div class="schedule-utility-actions">
-              <button type="button" id="rainPlanToggleBtn" class="btn-rain-toggle" onclick="toggleRainPlanMode()" aria-pressed="false">
+              <button type="button" id="rainPlanToggleBtn" class="btn-rain-toggle" onclick="toggleRainPlanMode()">
                 <i class="fa-solid fa-umbrella"></i> <span id="rainPlanBtnLabel">비 올 때 동선 보기</span>
               </button>
               <a href="assets/fukuoka-2026-map.kml" download="fukuoka-2026-map.kml" class="btn-kml-download" title="Google 내 지도·Organic Maps에서 바로 불러오기">
@@ -1012,15 +1012,13 @@
             </div>
           </div>
 
-          <!-- Toggleable Rain Plan B Quick Steps -->
-          <div id="rainQuickSteps" class="rain-quick-steps" hidden></div>
 
           <div id="timelineList" class="timeline"></div>
 
           <!-- Day-specific Rain / Backup Plan B -->
           <div id="dayPlanBBox" class="plan-b-box">
             <div class="plan-b-title"><i class="fa-solid fa-cloud-rain"></i> <span>우천 · 돌발 상황 플랜 B</span></div>
-            <p id="dayPlanBText" style="margin:0;"></p>
+            <div id="dayPlanBText"></div>
 
             <!-- Rain plan: Canal City Hakata (shown on days 2-3) -->
             <div id="sec-rain-canal" class="plan-b-canal" hidden style="scroll-margin-top: 108px;">
@@ -1621,7 +1619,7 @@
         <div class="card">
           <div class="progress-header">
             <span>준비물 체크리스트 진행률</span>
-            <span id="checklistProgressText" class="font-mono-code" style="color:var(--accent-pine);">0 / 17 (0%)</span>
+            <span id="checklistProgressText" class="font-mono-code" style="color:var(--accent-pine);">0 / 16 (0%)</span>
           </div>
           <div class="progress-track">
             <div id="checklistProgressBar" class="progress-fill" style="width: 0%;"></div>
@@ -1776,7 +1774,7 @@
 
   <footer class="site-footer" style="padding: 18px 0;">
     <div class="container">
-      <p style="margin:0 0 8px; font-size:0.78rem; color:rgba(241,245,249,0.85); line-height:1.6;">
+      <p style="margin:0 0 8px; font-size:0.8rem; color:rgba(241,245,249,0.85); line-height:1.6;">
         숙소 <a href="tel:+81922911188" style="color:#F4DFB8; text-decoration:none; font-weight:700; display:inline; min-height:auto; padding:0;">092-291-1188</a>
         · 경찰 <a href="tel:110" style="color:#F4DFB8; text-decoration:none; font-weight:700; display:inline; min-height:auto; padding:0;">110</a>
         · 구급 <a href="tel:119" style="color:#F4DFB8; text-decoration:none; font-weight:700; display:inline; min-height:auto; padding:0;">119</a>
@@ -1810,7 +1808,7 @@
     </a>
   </nav>
 
-  <script src="app.js?v=20261217c"></script>
+  <script src="app.js?v=20261217d"></script>
   <script src="editor.js?v=20261213a"></script>
 </body>
 </html>

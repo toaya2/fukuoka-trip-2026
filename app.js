@@ -506,8 +506,6 @@ const DAY_META = {
   1: {
     sunCutoff: '12/18 일출 07:17 · 일몰 17:13 (일본정원 16:45 / 미술관 17:00 입장 마감)',
     rainProb: 2,
-    planB:
-      '비·강풍 시: 클리닉 이동은 텐진 지하상가나 201·203번 버스 · 오호리 산책 대신 시 미술관(17:00 마감)·스타벅스 또는 텐진 파르코·빅카메라',
     rainSteps: [
       { time: '클리닉 이동', text: '텐진 지하상가(실내 연결) 또는 201·203번 버스로 비 피하며 이동' },
       { time: '오후 실내', text: '오호리공원 산책 대신 후쿠오카시 미술관(17:00 마감) · 호수 뷰 스타벅스' },
@@ -517,8 +515,6 @@ const DAY_META = {
   2: {
     sunCutoff: '12/19 일출 07:18 · 일몰 17:13 (다자이후 06:30~18:30 / 보물전 16:00 마감)',
     rainProb: 95,
-    planB:
-      '비 올 때: 다자이후는 1시간(본전 + 우메가에모치)만 둘러보고, 하카타역 실내(아뮤플라자·한큐·KITTE·데이토스)에서 쇼핑한 뒤 저녁은 캐널시티에서 분수 쇼와 식사를 즐기고 걸어서 숙소로',
     rainSteps: [
       { time: '오전 다자이후', text: '참배길 지붕 상점 위주로 1시간 단축 (본전 참배 + 우메가에모치·스타벅스)' },
       { time: '오후 하카타역', text: '직통 버스 「타비토」로 하카타역 이동 → 아뮤플라자·한큐·KITTE·데이토스 실내 쇼핑' },
@@ -528,58 +524,55 @@ const DAY_META = {
   3: {
     sunCutoff: '12/20 KE792 13:45 출발 (최소 11:30~11:45 공항 도착 권장)',
     rainProb: 100,
-    planB:
-      '비 올 때: 체크아웃 후 캐리어를 프런트에 맡기고 10:00 오픈에 맞춰 캐널시티를 짧게 구경 → 10:50까지 호텔로 돌아와 프런트에서 택시 호출 (국제선 15~20분)',
     rainSteps: [
       { time: '09:30 체크아웃', text: '캐리어 3개 프런트 보관 + 마운자로 펜·아이스젤 보냉백 최종 점검' },
-      { time: '10:00 실내 산책', text: '캐널시티 하카타(도보 10분) 또는 나카스카와바타 아케이드 짧은 구경' },
+      { time: '10:00 실내 산책', text: '캐널시티 하카타(도보 10~15분) 또는 나카스카와바타 아케이드 짧은 구경' },
       { time: '10:50 공항 택시', text: '비 오는 날 도로 정체 대비 10:50 호텔 복귀 → 프런트 택시 호출로 국제선 직행' }
     ]
   }
 };
 
-let rainPlanOpen = false;
-
-function toggleRainPlanMode() {
-  rainPlanOpen = !rainPlanOpen;
-  renderRainQuickSteps();
+// Rain chance for a trip day: live forecast cache first, DAY_META as fallback
+function getRainProb(day) {
+  const date = ['2026-12-18', '2026-12-19', '2026-12-20'][day - 1];
+  try {
+    const cache = JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY) || 'null');
+    const idx = cache && cache.daily ? cache.daily.time.indexOf(date) : -1;
+    const p = idx >= 0 ? cache.daily.precipitation_probability_max[idx] : null;
+    if (typeof p === 'number') return p;
+  } catch (e) {
+    // No forecast cached yet
+  }
+  return DAY_META[day] ? DAY_META[day].rainProb : 0;
 }
 
-function renderRainQuickSteps() {
+function updateRainButton() {
   const day = appState.selectedDay || 1;
-  const meta = DAY_META[day];
   const btn = document.getElementById('rainPlanToggleBtn');
   const label = document.getElementById('rainPlanBtnLabel');
-  const box = document.getElementById('rainQuickSteps');
-  if (!meta || !btn || !box) return;
+  if (!btn) return;
+  const prob = getRainProb(day);
+  const probTag = prob >= 60 ? ` (비 ${prob}%)` : '';
+  if (label) label.textContent = `비 올 때 동선 보기${probTag}`;
+  btn.classList.toggle('is-rain-alert', prob >= 60);
+}
 
-  btn.classList.toggle('active', rainPlanOpen);
-  btn.setAttribute('aria-pressed', String(rainPlanOpen));
-  const probTag = meta.rainProb >= 60 ? ` (비 ${meta.rainProb}%)` : '';
-  if (label) {
-    label.textContent = rainPlanOpen ? `우천 동선 닫기${probTag}` : `비 올 때 동선 보기${probTag}`;
-  }
-  btn.classList.toggle('is-rain-alert', meta.rainProb >= 60 && !rainPlanOpen);
+// The button jumps to the single Plan B box below the timeline
+function toggleRainPlanMode() {
+  const box = document.getElementById('dayPlanBBox');
+  if (!box) return;
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  box.classList.remove('is-flash');
+  void box.offsetWidth;
+  box.classList.add('is-flash');
+}
 
-  if (!rainPlanOpen) {
-    box.hidden = true;
-    return;
-  }
-
-  box.innerHTML = `
-    <div class="rain-quick-head">
-      <span><i class="fa-solid fa-cloud-showers-heavy"></i> ${day}일차 우천 실내 추천 동선${probTag}</span>
-      <button type="button" class="rain-quick-close" onclick="toggleRainPlanMode()" aria-label="우천 동선 닫기">닫기</button>
-    </div>
-    <ol class="rain-quick-list">
-      ${meta.rainSteps
-        .map(
-          s => `<li><span class="rain-step-time">${escapeHtml(s.time)}</span><span>${escapeHtml(s.text)}</span></li>`
-        )
-        .join('')}
-    </ol>
-  `;
-  box.hidden = false;
+function renderPlanBSteps(meta) {
+  const el = document.getElementById('dayPlanBText');
+  if (!el || !meta) return;
+  el.innerHTML = `<ol class="rain-quick-list">${(meta.rainSteps || [])
+    .map(s => `<li><span class="rain-step-time">${escapeHtml(s.time)}</span><span>${escapeHtml(s.text)}</span></li>`)
+    .join('')}</ol>`;
 }
 
 function getScheduleItems() {
@@ -734,13 +727,10 @@ function selectDay(day) {
 
   const meta = DAY_META[day];
   const sunEl = document.getElementById('daySunCutoff');
-  const planBEl = document.getElementById('dayPlanBText');
   if (meta && sunEl) {
     sunEl.innerHTML = `<i class="fa-solid fa-sun"></i><span>${escapeHtml(meta.sunCutoff)}</span>`;
   }
-  if (meta && planBEl) {
-    planBEl.textContent = meta.planB;
-  }
+  renderPlanBSteps(meta);
 
   const canalBox = document.getElementById('sec-rain-canal');
   if (canalBox) {
@@ -752,7 +742,7 @@ function selectDay(day) {
     advisoryBox.style.display = day === 3 ? 'block' : 'none';
   }
 
-  renderRainQuickSteps();
+  updateRainButton();
   renderDecemberCalendar();
   renderTimeline();
 }
@@ -777,11 +767,15 @@ function renderTimelineDesc(desc) {
           <ul class="timeline-meta">${rest.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>`;
 }
 
-function getLiveStepStates(items) {
+// "지금 진행 중" / "다음 일정" are decided across the whole trip, so only
+// one step in all three days can be "다음 일정".
+function getLiveStepStates() {
   const nowMs = Date.now();
   const states = {};
   let foundNow = false;
   let nextId = null;
+  const all = getScheduleItems();
+  const items = [1, 2, 3].flatMap(d => all[d] || []);
 
   for (const item of items) {
     if (!item.startAt || !item.endAt) continue;
@@ -810,7 +804,7 @@ function renderTimeline() {
     pill.textContent = `완료 ${doneCount} / ${items.length}`;
   }
 
-  const liveStates = getLiveStepStates(items);
+  const liveStates = getLiveStepStates();
 
   list.innerHTML = items
     .map(item => {
@@ -1380,6 +1374,7 @@ async function fetchLiveWeather(showFeedback = false) {
     }
     setWeatherStatus(`실시간 예보 · ${formatWeatherStamp(cache.fetchedAt)} 갱신 (Open-Meteo)`, true);
     renderNowPanel();
+    updateRainButton();
     if (showFeedback) showToast('최신 날씨 예보를 불러왔습니다.');
   } catch (e) {
     const hasCache = loadCachedWeather();

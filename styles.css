@@ -3972,42 +3972,6 @@ a, button, label, .cal-cell {
   border-color: rgba(37, 99, 235, 0.55);
 }
 
-.btn-rain-toggle.active {
-  background: #1E40AF;
-  color: #FFFFFF;
-  border-color: #1E40AF;
-}
-
-.rain-quick-steps {
-  margin: 0 0 16px;
-  padding: 14px 16px;
-  border-radius: var(--radius-md);
-  background: rgba(37, 99, 235, 0.07);
-  border: 1px solid rgba(37, 99, 235, 0.28);
-}
-
-.rain-quick-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 0.84rem;
-  font-weight: 800;
-  color: #1E40AF;
-  margin-bottom: 10px;
-}
-
-.rain-quick-close {
-  border: 1px solid rgba(37, 99, 235, 0.3);
-  background: #FFFFFF;
-  color: #1E40AF;
-  border-radius: 999px;
-  padding: 3px 10px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
 .rain-quick-list {
   margin: 0;
   padding: 0;
@@ -4021,7 +3985,7 @@ a, button, label, .cal-cell {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   color: var(--ink-secondary);
   line-height: 1.5;
   padding-left: 10px;
@@ -4029,7 +3993,7 @@ a, button, label, .cal-cell {
 }
 
 .rain-step-time {
-  font-size: 0.76rem;
+  font-size: 0.8rem;
   font-weight: 800;
   color: #1E40AF;
 }
@@ -4096,7 +4060,7 @@ a, button, label, .cal-cell {
   margin-left: 6px;
   padding: 2px 7px;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 800;
   vertical-align: middle;
 }
@@ -4226,4 +4190,22 @@ a, button, label, .cal-cell {
   font-size: 0.74rem;
   font-weight: 800;
   margin-top: 1px;
+}
+
+/* Plan B box flash when the rain button jumps to it */
+.plan-b-box {
+  scroll-margin-top: 108px;
+}
+
+.plan-b-box.is-flash {
+  animation: planBFlash 1.4s ease;
+}
+
+@keyframes planBFlash {
+  0%, 60% { box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.45); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+
+.plan-b-box .rain-quick-list {
+  margin-top: 6px;
 }
