@@ -357,7 +357,7 @@ function loadAppState() {
     ...item,
     text: defaultText.has(item.id)
       ? defaultText.get(item.id)
-      : String(item.text || '').replace(/\s*·\s*F5PXRN/gi, '')
+      : String(item.text || '').replace(/\s*·\s*[A-Z0-9]{6}\b/g, '')
   }));
 
   const existingIds = new Set(appState.checklist.map(i => i.id));
