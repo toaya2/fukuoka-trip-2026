@@ -4208,9 +4208,21 @@ a, button, label, .cal-cell {
   margin-bottom: 10px;
 }
 
+.budget-card-head .card-title {
+  min-width: 0;
+}
+
 .budget-card-head .pill {
   flex-shrink: 0;
   white-space: nowrap;
+}
+
+.tools-layout > *,
+.right-tools-stack,
+.right-tools-stack > .card,
+.schedule-layout > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .rest-top {
