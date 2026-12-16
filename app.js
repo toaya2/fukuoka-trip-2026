@@ -110,6 +110,10 @@ const DEFAULT_RESTAURANTS = [
     name: '테우치 소바 야부킨 (手打ちそばやぶ金)',
     menu: '수타 소바 정식 (다이묘 2-1-16)',
     price: '점심 1,000~1,999엔 내외',
+    badges: [
+      { text: '현장 대기', tone: 'indoor' },
+      { text: '소진 마감', tone: 'warn' }
+    ],
     note: '수 휴무(12/18 영업) · 수량 한정이라 12:00 전후 추천 · 클리닉 전 가벼운 식사',
     mapQuery: '手打ちそばやぶ金 大名 福岡'
   },
@@ -120,6 +124,10 @@ const DEFAULT_RESTAURANTS = [
     name: '핫코 쇼쿠도 (HAKKO食堂)',
     menu: '고등어·돼지고기·닭날개 누카다키 정식 (오테몬 3-2-26)',
     price: '점심 1,000~1,999엔 내외',
+    badges: [
+      { text: '현장 대기', tone: 'indoor' },
+      { text: '14시 마감', tone: 'warn' }
+    ],
     note: '일·월 휴무(12/18 영업) · 점심 14:00 마감이라 12:30 전 추천 · 오호리코엔역 4번 출구 2분',
     mapQuery: 'HAKKO食堂 福岡 大濠公園'
   },
@@ -130,6 +138,10 @@ const DEFAULT_RESTAURANTS = [
     name: '돈카츠 요시다 (とんかつ よしだ)',
     menu: '저온 조리 돈카츠 (게고 2-18-13)',
     price: '점심 2,000~2,999엔 내외',
+    badges: [
+      { text: '현장 대기', tone: 'indoor' },
+      { text: '든든한 식사', tone: 'free' }
+    ],
     note: '화·수 휴무(12/18 영업) · 아카사카역 6분 · 든든한 점심용',
     mapQuery: 'とんかつ よしだ 今泉 警固 福岡'
   },
@@ -140,6 +152,10 @@ const DEFAULT_RESTAURANTS = [
     name: '다자이후 참배길 간식·명란 요리 (후쿠야 다자이후점·카사노야·테라다야)',
     menu: '우메가에모치, 명란차즈케 등 참배길 간식·정식',
     price: '간식·식사 500~2,000엔 내외',
+    badges: [
+      { text: '현금 권장', tone: 'cash' },
+      { text: '예약 불필요', tone: 'free' }
+    ],
     note: '텐만구 06:30~18:30(보물전 16:00 마감) · 참배길 상점 09:30~17:00이라 낮 방문 추천',
     mapQuery: '太宰府天満宮 参道 福岡'
   },
@@ -150,6 +166,10 @@ const DEFAULT_RESTAURANTS = [
     name: '하카타 모츠나베 마에다야 하카타점 · 에치고야 · 오오야마',
     menu: '모츠나베(소곱창 전골), 참깨 고등어, 명란 요리',
     price: '저녁 2,000~3,999엔 내외',
+    badges: [
+      { text: '예약 권장', tone: 'warn' },
+      { text: '카드 가능', tone: 'free' }
+    ],
     note: '마에다야 17:00~24:00 · 오오야마 데이토스 B1F 11:00~23:00 · 에치고야 17:00~23:00 · 토요일 저녁은 예약 권장',
     mapQuery: '博多もつ鍋 前田屋 博多店'
   }
@@ -485,20 +505,82 @@ function renderDecemberCalendar() {
 const DAY_META = {
   1: {
     sunCutoff: '12/18 일출 07:17 · 일몰 17:13 (일본정원 16:45 / 미술관 17:00 입장 마감)',
+    rainProb: 2,
     planB:
-      '비·강풍 시: 클리닉 이동은 텐진 지하상가나 201·203번 버스 · 오호리 산책 대신 시 미술관(17:00 마감)·스타벅스 또는 텐진 파르코·빅카메라'
+      '비·강풍 시: 클리닉 이동은 텐진 지하상가나 201·203번 버스 · 오호리 산책 대신 시 미술관(17:00 마감)·스타벅스 또는 텐진 파르코·빅카메라',
+    rainSteps: [
+      { time: '클리닉 이동', text: '텐진 지하상가(실내 연결) 또는 201·203번 버스로 비 피하며 이동' },
+      { time: '오후 실내', text: '오호리공원 산책 대신 후쿠오카시 미술관(17:00 마감) · 호수 뷰 스타벅스' },
+      { time: '저녁 대안', text: '텐진 파르코·솔라리아·빅카메라 실내 쇼핑 후 지하철로 나카스 복귀' }
+    ]
   },
   2: {
     sunCutoff: '12/19 일출 07:18 · 일몰 17:13 (다자이후 06:30~18:30 / 보물전 16:00 마감)',
+    rainProb: 95,
     planB:
-      '비 올 때: 다자이후는 1시간(본전 + 우메가에모치)만 둘러보고, 하카타역 실내(아뮤플라자·한큐·KITTE·데이토스)에서 쇼핑한 뒤 저녁은 캐널시티에서 분수 쇼와 식사를 즐기고 걸어서 숙소로'
+      '비 올 때: 다자이후는 1시간(본전 + 우메가에모치)만 둘러보고, 하카타역 실내(아뮤플라자·한큐·KITTE·데이토스)에서 쇼핑한 뒤 저녁은 캐널시티에서 분수 쇼와 식사를 즐기고 걸어서 숙소로',
+    rainSteps: [
+      { time: '오전 다자이후', text: '참배길 지붕 상점 위주로 1시간 단축 (본전 참배 + 우메가에모치·스타벅스)' },
+      { time: '오후 하카타역', text: '직통 버스 「타비토」로 하카타역 이동 → 아뮤플라자·한큐·KITTE·데이토스 실내 쇼핑' },
+      { time: '저녁 캐널시티', text: '실내 캐널시티 하카타(분수 쇼·라멘 스타디움) 또는 데이토스 모츠나베 후 숙소 복귀' }
+    ]
   },
   3: {
     sunCutoff: '12/20 KE792 13:45 출발 (최소 11:30~11:45 공항 도착 권장)',
+    rainProb: 100,
     planB:
-      '비 올 때: 체크아웃 후 캐리어를 프런트에 맡기고 10:00 오픈에 맞춰 캐널시티를 짧게 구경 → 10:50까지 호텔로 돌아와 프런트에서 택시 호출 (국제선 15~20분)'
+      '비 올 때: 체크아웃 후 캐리어를 프런트에 맡기고 10:00 오픈에 맞춰 캐널시티를 짧게 구경 → 10:50까지 호텔로 돌아와 프런트에서 택시 호출 (국제선 15~20분)',
+    rainSteps: [
+      { time: '09:30 체크아웃', text: '캐리어 3개 프런트 보관 + 마운자로 펜·아이스젤 보냉백 최종 점검' },
+      { time: '10:00 실내 산책', text: '캐널시티 하카타(도보 10분) 또는 나카스카와바타 아케이드 짧은 구경' },
+      { time: '10:50 공항 택시', text: '비 오는 날 도로 정체 대비 10:50 호텔 복귀 → 프런트 택시 호출로 국제선 직행' }
+    ]
   }
 };
+
+let rainPlanOpen = false;
+
+function toggleRainPlanMode() {
+  rainPlanOpen = !rainPlanOpen;
+  renderRainQuickSteps();
+}
+
+function renderRainQuickSteps() {
+  const day = appState.selectedDay || 1;
+  const meta = DAY_META[day];
+  const btn = document.getElementById('rainPlanToggleBtn');
+  const label = document.getElementById('rainPlanBtnLabel');
+  const box = document.getElementById('rainQuickSteps');
+  if (!meta || !btn || !box) return;
+
+  btn.classList.toggle('active', rainPlanOpen);
+  btn.setAttribute('aria-pressed', String(rainPlanOpen));
+  const probTag = meta.rainProb >= 60 ? ` (비 ${meta.rainProb}%)` : '';
+  if (label) {
+    label.textContent = rainPlanOpen ? `우천 동선 닫기${probTag}` : `비 올 때 동선 보기${probTag}`;
+  }
+  btn.classList.toggle('is-rain-alert', meta.rainProb >= 60 && !rainPlanOpen);
+
+  if (!rainPlanOpen) {
+    box.hidden = true;
+    return;
+  }
+
+  box.innerHTML = `
+    <div class="rain-quick-head">
+      <span><i class="fa-solid fa-cloud-showers-heavy"></i> ${day}일차 우천 실내 추천 동선${probTag}</span>
+      <button type="button" class="rain-quick-close" onclick="toggleRainPlanMode()" aria-label="우천 동선 닫기">닫기</button>
+    </div>
+    <ol class="rain-quick-list">
+      ${meta.rainSteps
+        .map(
+          s => `<li><span class="rain-step-time">${escapeHtml(s.time)}</span><span>${escapeHtml(s.text)}</span></li>`
+        )
+        .join('')}
+    </ol>
+  `;
+  box.hidden = false;
+}
 
 function getScheduleItems() {
   const depNo = appState.flight.depFlightNo || 'KE787';
@@ -510,6 +592,8 @@ function getScheduleItems() {
     1: [
       {
         id: 'd1-1',
+        startAt: '2026-12-18T07:45:00+09:00',
+        endAt: '2026-12-18T10:20:00+09:00',
         time: `오전 · 대한항공 ${depNo}${depT}`,
         title: `${depNo} 입국 & 공항→호텔 택시 이동`,
         desc: `${depNo} 입국 → 국제선 1층 택시 승강장 · 15~20분 · 약 ¥1,800~2,500 (현금·카드)`,
@@ -520,6 +604,8 @@ function getScheduleItems() {
       },
       {
         id: 'd1-2',
+        startAt: '2026-12-18T10:20:00+09:00',
+        endAt: '2026-12-18T11:20:00+09:00',
         time: '숙소 경유 · 캐리어 보관',
         title: '더 로얄 파크 캔버스 후쿠오카 나카스 캐리어 보관',
         desc: '프런트에 「チェックイン前に荷物を預かっていただけますか？」로 캐리어 3개 맡기기',
@@ -528,6 +614,8 @@ function getScheduleItems() {
       },
       {
         id: 'd1-3',
+        startAt: '2026-12-18T11:20:00+09:00',
+        endAt: '2026-12-18T13:45:00+09:00',
         time: '점심 (11:30~13:30 권장)',
         title: '점심 식사 (나카스 · 텐진 · 오호리 동선)',
         desc: '12/18 모두 영업 · 야부킨(~15:00, 소진 마감) · 핫코 쇼쿠도(~14:00) · 돈카츠 요시다(~14:30)',
@@ -538,6 +626,8 @@ function getScheduleItems() {
       },
       {
         id: 'd1-4',
+        startAt: '2026-12-18T13:45:00+09:00',
+        endAt: '2026-12-18T15:30:00+09:00',
         time: '14:15 · 14:45 (총 2명 예약)',
         title: '폰타나 클리닉 텐진 (FONTANA CLINIC 天神)',
         desc: '今泉1-18-23 2층 · 도보 15~20분 / 버스 10~15분(「今泉一丁目」) · 14:15 / 14:45 · 여권·예약내역 지참',
@@ -548,6 +638,8 @@ function getScheduleItems() {
       },
       {
         id: 'd1-5',
+        startAt: '2026-12-18T15:30:00+09:00',
+        endAt: '2026-12-18T18:00:00+09:00',
         time: '오후 산책 (일몰 17:13 전)',
         title: '오호리공원 산책 · 일본정원(16:45 마감) · 미술관(17:00 마감)',
         desc: '15:30 이동 → 일본정원(16:45 마감) 또는 시 미술관(17:00 마감) → 17:13 일몰 무렵 호수 산책',
@@ -558,6 +650,8 @@ function getScheduleItems() {
       },
       {
         id: 'd1-6',
+        startAt: '2026-12-18T18:00:00+09:00',
+        endAt: '2026-12-18T23:00:00+09:00',
         time: '저녁 · 숙소 복귀',
         title: '숙소 체크인 및 나카스 저녁 시간',
         desc: '지하철 공항선으로 나카스카와바타 복귀 → 체크인·저녁 → 나카스 일루미네이션 → 귀빈관 산타 광장(~22:00) → 텐진 마켓(~23:00)',
@@ -570,6 +664,8 @@ function getScheduleItems() {
     2: [
       {
         id: 'd2-1',
+        startAt: '2026-12-19T07:30:00+09:00',
+        endAt: '2026-12-19T09:00:00+09:00',
         time: '아침 · 호텔 조식',
         title: '호텔 조식',
         desc: '더 로얄 파크 캔버스 후쿠오카 나카스에서 호텔 조식으로 하루를 시작합니다.',
@@ -578,6 +674,8 @@ function getScheduleItems() {
       },
       {
         id: 'd2-2',
+        startAt: '2026-12-19T09:00:00+09:00',
+        endAt: '2026-12-19T14:30:00+09:00',
         time: '오전~낮 · 다자이후 (06:30~18:30)',
         title: '다자이후 관광 (다자이후 텐만구 & 참배길)',
         desc: '니시테츠 텐진 → 후츠카이치 환승 → 다자이후(중앙 개찰구) · 텐만구 참배와 우메가에모치',
@@ -588,6 +686,8 @@ function getScheduleItems() {
       },
       {
         id: 'd2-3',
+        startAt: '2026-12-19T14:30:00+09:00',
+        endAt: '2026-12-19T22:00:00+09:00',
         time: '오후~저녁 · 하카타역',
         title: '하카타역 이동 & 쇼핑·모츠나베 저녁',
         desc: '버스 「타비토」나 전철로 하카타역 → 17:00~18:30 크리스마스 마켓 → 쇼핑 → 모츠나베 저녁 → 숙소',
@@ -600,6 +700,8 @@ function getScheduleItems() {
     3: [
       {
         id: 'd3-1',
+        startAt: '2026-12-20T07:30:00+09:00',
+        endAt: '2026-12-20T10:50:00+09:00',
         time: '아침 · 호텔 조식 & 체크아웃',
         title: '호텔 조식 & 체크아웃 (마운자로 펜·아이스젤 챙기기)',
         desc: '프런트에서 아이스젤 찾기 · 마운자로 펜과 함께 보냉백에 넣어 기내로',
@@ -608,6 +710,8 @@ function getScheduleItems() {
       },
       {
         id: 'd3-2',
+        startAt: '2026-12-20T10:50:00+09:00',
+        endAt: '2026-12-20T15:10:00+09:00',
         time: `오전~오후 · 대한항공 ${retNo}${retT}`,
         title: `후쿠오카 공항 이동 & ${retNo} 귀국`,
         desc: `11:30~11:45 국제선 도착 · 면세품 있으면 짐 부치기 전 3층 J~M 앞 세관 키오스크 → 체크인 → ${retNo} 탑승 (마운자로 펜은 기내)`,
@@ -648,6 +752,7 @@ function selectDay(day) {
     advisoryBox.style.display = day === 3 ? 'block' : 'none';
   }
 
+  renderRainQuickSteps();
   renderDecemberCalendar();
   renderTimeline();
 }
@@ -672,6 +777,29 @@ function renderTimelineDesc(desc) {
           <ul class="timeline-meta">${rest.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>`;
 }
 
+function getLiveStepStates(items) {
+  const nowMs = Date.now();
+  const states = {};
+  let foundNow = false;
+  let nextId = null;
+
+  for (const item of items) {
+    if (!item.startAt || !item.endAt) continue;
+    const s = new Date(item.startAt).getTime();
+    const e = new Date(item.endAt).getTime();
+    if (nowMs >= s && nowMs <= e) {
+      states[item.id] = 'now';
+      foundNow = true;
+    } else if (!nextId && nowMs < s && !appState.completedSteps[item.id]) {
+      nextId = item.id;
+    }
+  }
+  if (!foundNow && nextId) {
+    states[nextId] = 'next';
+  }
+  return states;
+}
+
 function renderTimeline() {
   const list = document.getElementById('timelineList');
   const items = getScheduleItems()[appState.selectedDay] || [];
@@ -682,15 +810,24 @@ function renderTimeline() {
     pill.textContent = `완료 ${doneCount} / ${items.length}`;
   }
 
+  const liveStates = getLiveStepStates(items);
+
   list.innerHTML = items
     .map(item => {
       const isDone = Boolean(appState.completedSteps[item.id]);
-      const cls = `timeline-item${item.highlight ? ' highlight' : ''}${isDone ? ' completed' : ''}`;
+      const liveState = isDone ? '' : liveStates[item.id] || '';
+      const cls = `timeline-item${item.highlight ? ' highlight' : ''}${isDone ? ' completed' : ''}${liveState ? ' is-' + liveState : ''}`;
+      const liveBadge =
+        liveState === 'now'
+          ? '<span class="timeline-live-badge live-now"><i class="fa-solid fa-circle"></i> 지금 진행 중</span>'
+          : liveState === 'next'
+            ? '<span class="timeline-live-badge live-next">다음 일정</span>'
+            : '';
       return `
         <article class="${cls}">
           <span class="timeline-marker" aria-hidden="true"></span>
           <div class="timeline-head">
-            <div class="timeline-time">${escapeHtml(item.time)}</div>
+            <div class="timeline-time">${escapeHtml(item.time)}${liveBadge}</div>
             <div class="timeline-actions">
               ${
                 item.hopUrl
@@ -817,6 +954,13 @@ function renderRestaurants() {
               <span class="rest-price">${escapeHtml(item.price)}</span>
             </div>
             <h3 class="rest-name">${escapeHtml(item.name)}</h3>
+            ${
+              item.badges && item.badges.length
+                ? `<div class="spot-meta-badges">${item.badges
+                    .map(b => `<span class="mini-badge mini-badge-${escapeHtml(b.tone || 'indoor')}">${escapeHtml(b.text)}</span>`)
+                    .join('')}</div>`
+                : ''
+            }
             <div class="rest-menu">
               <i class="fa-solid fa-bowl-food"></i>${escapeHtml(item.menu)}
             </div>
@@ -1030,6 +1174,28 @@ function confirmResetChecklist() {
   );
 }
 
+function renderBudgetSummary() {
+  const rate = Math.max(1, Number(appState.fx.rate) || 821.88);
+  const rows = document.querySelectorAll('#budgetList [data-jpy-per]');
+  if (!rows.length) return;
+  let perPersonJpy = 0;
+  rows.forEach(el => {
+    perPersonJpy += Number(el.dataset.jpyPer) || 0;
+  });
+  const groupJpy = perPersonJpy * 3;
+  const perPersonKrw = Math.round(((perPersonJpy / 100) * rate) / 100) * 100;
+  const groupKrw = Math.round(((groupJpy / 100) * rate) / 100) * 100;
+
+  const ppJpyEl = document.getElementById('budgetPerPersonJpy');
+  const ppKrwEl = document.getElementById('budgetPerPersonKrw');
+  const gpJpyEl = document.getElementById('budgetGroupJpy');
+  const gpKrwEl = document.getElementById('budgetGroupKrw');
+  if (ppJpyEl) ppJpyEl.textContent = `¥${perPersonJpy.toLocaleString()}`;
+  if (ppKrwEl) ppKrwEl.textContent = `약 ₩${perPersonKrw.toLocaleString()}`;
+  if (gpJpyEl) gpJpyEl.textContent = `¥${groupJpy.toLocaleString()}`;
+  if (gpKrwEl) gpKrwEl.textContent = `약 ₩${groupKrw.toLocaleString()}`;
+}
+
 function updateFxRateDisplay() {
   const rate = Number(appState.fx.rate) || 821.88;
   const rateEl = document.getElementById('fxLiveRateText');
@@ -1040,6 +1206,7 @@ function updateFxRateDisplay() {
   if (badgeEl && appState.fx.updatedAt) {
     badgeEl.textContent = appState.fx.updatedAt;
   }
+  renderBudgetSummary();
 }
 
 async function fetchLiveFxRate(showFeedback = false) {
@@ -1342,6 +1509,7 @@ function convertCurrency(source) {
       krwInput.value || 0
     ).toLocaleString()}`;
   }
+  renderBudgetSummary();
 }
 
 function updateNavHeightVar() {
@@ -1569,7 +1737,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const knownRoutes = [...document.querySelectorAll('.filter-pill[data-route]')].map(b => b.dataset.route);
   if (!knownRoutes.includes(appState.activeRoute)) appState.activeRoute = '전체';
   setRestaurantRoute(appState.activeRoute);
-  selectDay(appState.selectedDay || 1);
+  // Auto-select today's trip day while traveling (12/18 -> 1, 12/19 -> 2, 12/20 -> 3)
+  const nowDate = new Date();
+  const todayYmd = `${nowDate.getFullYear()}-${String(nowDate.getMonth() + 1).padStart(2, '0')}-${String(nowDate.getDate()).padStart(2, '0')}`;
+  const liveDayMap = { '2026-12-18': 1, '2026-12-19': 2, '2026-12-20': 3 };
+  selectDay(liveDayMap[todayYmd] || appState.selectedDay || 1);
   initScrollSpy();
   initMobileCollapsibles();
   updateNavHeightVar();

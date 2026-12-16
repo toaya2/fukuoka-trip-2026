@@ -3940,3 +3940,290 @@ a, button, label, .cal-cell {
   padding: 5px 10px;
   font-size: 0.8rem;
 }
+
+/* ==========================================================================
+   Travel-Planner Enhancements: Rain Toggle, Badges, Live Step, Budget, Etiquette
+   ========================================================================== */
+.schedule-utility-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-rain-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  background: rgba(37, 99, 235, 0.08);
+  color: #1E40AF;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 36px;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.btn-rain-toggle.is-rain-alert {
+  background: rgba(37, 99, 235, 0.14);
+  border-color: rgba(37, 99, 235, 0.55);
+}
+
+.btn-rain-toggle.active {
+  background: #1E40AF;
+  color: #FFFFFF;
+  border-color: #1E40AF;
+}
+
+.rain-quick-steps {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(37, 99, 235, 0.07);
+  border: 1px solid rgba(37, 99, 235, 0.28);
+}
+
+.rain-quick-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #1E40AF;
+  margin-bottom: 10px;
+}
+
+.rain-quick-close {
+  border: 1px solid rgba(37, 99, 235, 0.3);
+  background: #FFFFFF;
+  color: #1E40AF;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rain-quick-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rain-quick-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+  padding-left: 10px;
+  border-left: 3px solid rgba(37, 99, 235, 0.45);
+}
+
+.rain-step-time {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #1E40AF;
+}
+
+/* Spot & Restaurant Meta Badges */
+.spot-meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 6px 0 8px;
+}
+
+.mini-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.mini-badge-free {
+  background: rgba(25, 107, 99, 0.12);
+  color: #14534D;
+}
+
+.mini-badge-paid {
+  background: rgba(29, 53, 87, 0.1);
+  color: #1D3557;
+}
+
+.mini-badge-cash {
+  background: rgba(180, 83, 9, 0.12);
+  color: #92400E;
+}
+
+.mini-badge-warn {
+  background: rgba(200, 90, 50, 0.14);
+  color: #9A3412;
+}
+
+.mini-badge-indoor {
+  background: rgba(37, 99, 235, 0.1);
+  color: #1E40AF;
+}
+
+/* Live Current / Next Timeline Step Highlight */
+.timeline-item.is-now {
+  border-color: rgba(200, 90, 50, 0.55);
+  background: linear-gradient(180deg, rgba(200, 90, 50, 0.08), rgba(255, 255, 255, 0.96));
+  box-shadow: 0 4px 14px rgba(200, 90, 50, 0.12);
+}
+
+.timeline-item.is-next {
+  border-color: rgba(25, 107, 99, 0.45);
+  background: linear-gradient(180deg, rgba(25, 107, 99, 0.06), rgba(255, 255, 255, 0.96));
+}
+
+.timeline-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+.timeline-live-badge.live-now {
+  background: #C85A32;
+  color: #FFFFFF;
+}
+
+.timeline-live-badge.live-now i {
+  font-size: 0.5rem;
+}
+
+.timeline-live-badge.live-next {
+  background: rgba(25, 107, 99, 0.14);
+  color: #14534D;
+}
+
+/* 3-Person Budget Summary Card */
+.budget-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.budget-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm, 8px);
+  background: var(--bg-paper);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.84rem;
+}
+
+.budget-row strong {
+  display: block;
+  color: var(--ink-primary);
+  font-size: 0.84rem;
+}
+
+.budget-row span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.budget-amt {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.budget-total-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: #132238;
+  color: #F8FAFC;
+}
+
+.budget-total-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.budget-total-col strong {
+  font-size: 1.05rem;
+  color: #F4DFB8;
+}
+
+.budget-total-label {
+  font-size: 0.74rem;
+  color: rgba(241, 245, 249, 0.78);
+}
+
+.budget-krw-sub {
+  font-size: 0.78rem;
+  color: rgba(241, 245, 249, 0.9);
+  font-weight: 600;
+}
+
+.budget-total-divider {
+  width: 1px;
+  align-self: stretch;
+  background: rgba(244, 223, 184, 0.22);
+}
+
+/* Local Etiquette & Practical Cautions Card */
+.etiquette-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.etiquette-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm, 8px);
+  background: var(--bg-paper);
+  border: 1px solid var(--border-subtle);
+}
+
+.etiquette-tag {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(29, 53, 87, 0.1);
+  color: #1D3557;
+  font-size: 0.74rem;
+  font-weight: 800;
+  margin-top: 1px;
+}

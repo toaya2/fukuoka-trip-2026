@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261217a" />
+  <link rel="stylesheet" href="styles.css?v=20261217c" />
 </head>
 <body>
 
@@ -1002,10 +1002,18 @@
               <i class="fa-solid fa-sun"></i>
               <span>12/18 일출 07:17 · 일몰 17:13 (일본정원 16:45 / 미술관 17:00 입장 마감)</span>
             </div>
-            <a href="assets/fukuoka-2026-map.kml" download="fukuoka-2026-map.kml" class="btn-kml-download" title="Google 내 지도·Organic Maps에서 바로 불러오기">
-              <i class="fa-solid fa-map"></i> 오프라인 KML 지도
-            </a>
+            <div class="schedule-utility-actions">
+              <button type="button" id="rainPlanToggleBtn" class="btn-rain-toggle" onclick="toggleRainPlanMode()" aria-pressed="false">
+                <i class="fa-solid fa-umbrella"></i> <span id="rainPlanBtnLabel">비 올 때 동선 보기</span>
+              </button>
+              <a href="assets/fukuoka-2026-map.kml" download="fukuoka-2026-map.kml" class="btn-kml-download" title="Google 내 지도·Organic Maps에서 바로 불러오기">
+                <i class="fa-solid fa-map"></i> 오프라인 KML 지도
+              </a>
+            </div>
           </div>
+
+          <!-- Toggleable Rain Plan B Quick Steps -->
+          <div id="rainQuickSteps" class="rain-quick-steps" hidden></div>
 
           <div id="timelineList" class="timeline"></div>
 
@@ -1090,6 +1098,11 @@
                 <span class="ohori-walk-badge">공원 남쪽 도보 3분</span>
               </div>
               <h3 class="ohori-spot-title">후쿠오카시 미술관 (쿠사마 야요이 노란 호박)</h3>
+              <div class="spot-meta-badges">
+                <span class="mini-badge mini-badge-free">외부 무료</span>
+                <span class="mini-badge mini-badge-paid">상설전 ¥200</span>
+                <span class="mini-badge mini-badge-indoor">실내 대안</span>
+              </div>
               <p class="ohori-spot-desc">
                 입구의 <strong>쿠사마 야요이 〈노란 호박〉</strong>은 무료 포토존. 추운 오후엔 실내 전시(상설전 ¥200)와 카페에서 쉬어가세요. (월 휴관 · 12/18 개관)
               </p>
@@ -1109,6 +1122,11 @@
                 <span class="ohori-walk-badge">공원 남쪽 도보 3분</span>
               </div>
               <h3 class="ohori-spot-title">오호리공원 일본정원 (大濠公園 日本庭園)</h3>
+              <div class="spot-meta-badges">
+                <span class="mini-badge mini-badge-paid">유료 ¥250</span>
+                <span class="mini-badge mini-badge-cash">현금 권장</span>
+                <span class="mini-badge mini-badge-warn">16:45 마감</span>
+              </div>
               <p class="ohori-spot-desc">
                 소나무·연못·다실이 있는 아담한 일본 정원. 입장 ¥250, 한적해서 사진 찍기 좋습니다. (월 휴원 · 12/18 개관)
               </p>
@@ -1128,6 +1146,10 @@
                 <span class="ohori-walk-badge">공원 동쪽 도보 5분</span>
               </div>
               <h3 class="ohori-spot-title">마이즈루 공원 &amp; 후쿠오카성터 (天守台)</h3>
+              <div class="spot-meta-badges">
+                <span class="mini-badge mini-badge-free">무료 입장</span>
+                <span class="mini-badge mini-badge-indoor">노을 추천</span>
+              </div>
               <p class="ohori-spot-desc">
                 오호리공원과 이어진 성터. <strong>천수대 전망대</strong>에서 호수와 도심이 한눈에 보이고, 해 질 녘 노을이 아름답습니다.
               </p>
@@ -1147,6 +1169,10 @@
                 <span class="ohori-walk-badge">호수 산책로 바로 옆</span>
               </div>
               <h3 class="ohori-spot-title">스타벅스 오호리공원점 &amp; 오호리 테라스 (&amp;LOCALS)</h3>
+              <div class="spot-meta-badges">
+                <span class="mini-badge mini-badge-paid">카페 이용</span>
+                <span class="mini-badge mini-badge-indoor">실내 휴식</span>
+              </div>
               <p class="ohori-spot-desc">
                 호수 뷰 스타벅스와 규슈 차·말차 디저트의 오호리 테라스(&amp;LOCALS)에서 찬 바람을 피해 쉬어가세요.
               </p>
@@ -1166,6 +1192,10 @@
                 <span class="ohori-walk-badge">둘레 약 2km · 30분</span>
               </div>
               <h3 class="ohori-spot-title">호수 순환길 · 나카노시마 섬 &amp; 우키미도(浮見堂)</h3>
+              <div class="spot-meta-badges">
+                <span class="mini-badge mini-badge-free">무료 산책</span>
+                <span class="mini-badge mini-badge-indoor">평지 30분</span>
+              </div>
               <p class="ohori-spot-desc">
                 호수 섬을 잇는 돌다리(칸게츠교 등)와 물 위 정자 <strong>우키미도</strong>를 건너는 핵심 코스. 오후 4시 무렵 햇살이 가장 예쁩니다.
               </p>
@@ -1185,6 +1215,9 @@
                 <span class="ohori-walk-badge">공원 남동쪽 도보 8분</span>
               </div>
               <h3 class="ohori-spot-title">후쿠오카현 고코쿠 신사 (福岡県護国神社)</h3>
+              <div class="spot-meta-badges">
+                <span class="mini-badge mini-badge-free">무료 입장</span>
+              </div>
               <p class="ohori-spot-desc">
                 공원 남쪽 롯폰마츠 방면의 신사. 높은 원목 도리이와 조용한 숲길이 인상적입니다.
               </p>
@@ -1662,6 +1695,79 @@
 
             <div id="fxSummaryText" class="fx-result-banner">¥5,000 → 약 ₩41,100</div>
           </div>
+
+          <!-- 3-Person Budget Estimate & Per-Person Split -->
+          <div id="sec-budget-card" class="card" style="scroll-margin-top: 108px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+              <h3 class="card-title" style="font-size:1.05rem; margin:0;">
+                <i class="fa-solid fa-wallet" style="color:var(--accent-pine); margin-right:6px;"></i>3인 예상 경비 &amp; N빵 요약
+              </h3>
+              <span class="pill pill-pine">항공·숙소 제외</span>
+            </div>
+            <p style="margin:0 0 12px; font-size:0.8rem; color:var(--ink-muted); line-height:1.5;">
+              위 실시간 환율을 자동 반영한 현지 예상 지출입니다. (클리닉·면세 쇼핑 별도)
+            </p>
+            <div class="budget-list" id="budgetList">
+              <div class="budget-row">
+                <div><strong>공항 왕복 택시</strong><span>2회 · 3인 N빵</span></div>
+                <div class="budget-amt font-mono-code" data-jpy-per="1500">1인 ¥1,500</div>
+              </div>
+              <div class="budget-row">
+                <div><strong>시내 교통·다자이후</strong><span>지하철·니시테츠 3일</span></div>
+                <div class="budget-amt font-mono-code" data-jpy-per="2600">1인 ¥2,600</div>
+              </div>
+              <div class="budget-row">
+                <div><strong>식비·간식·모츠나베</strong><span>점심·저녁·야타이</span></div>
+                <div class="budget-amt font-mono-code" data-jpy-per="15000">1인 ¥15,000</div>
+              </div>
+              <div class="budget-row">
+                <div><strong>입장료·숙박세</strong><span>정원·미술관·숙박세 2박</span></div>
+                <div class="budget-amt font-mono-code" data-jpy-per="850">1인 ¥850</div>
+              </div>
+              <div class="budget-row">
+                <div><strong>비상금·우천 예비비</strong><span>카페·보냉백·우천 택시</span></div>
+                <div class="budget-amt font-mono-code" data-jpy-per="3000">1인 ¥3,000</div>
+              </div>
+            </div>
+            <div class="budget-total-box">
+              <div class="budget-total-col">
+                <span class="budget-total-label">1인당 예상 (N빵)</span>
+                <strong id="budgetPerPersonJpy" class="font-mono-code">¥22,950</strong>
+                <span id="budgetPerPersonKrw" class="budget-krw-sub">약 ₩188,600</span>
+              </div>
+              <div class="budget-total-divider" aria-hidden="true"></div>
+              <div class="budget-total-col">
+                <span class="budget-total-label">3인 합계 예상</span>
+                <strong id="budgetGroupJpy" class="font-mono-code">¥68,850</strong>
+                <span id="budgetGroupKrw" class="budget-krw-sub">약 ₩565,900</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fukuoka Local Etiquette & Practical Cautions -->
+          <div id="sec-etiquette-card" class="card" style="scroll-margin-top: 108px;">
+            <h3 class="card-title" style="font-size:1.05rem; margin:0 0 10px;">
+              <i class="fa-solid fa-circle-info" style="color:var(--accent-indigo); margin-right:6px;"></i>후쿠오카 현지 실전 주의·에티켓
+            </h3>
+            <ul class="etiquette-list">
+              <li>
+                <span class="etiquette-tag">숙박세</span>
+                <span>체크인 시 <strong>1인 1박 ¥200</strong> 별도 결제 (3명 2박 총 ¥1,200 · 카드/현금)</span>
+              </li>
+              <li>
+                <span class="etiquette-tag">팁 · 오토시</span>
+                <span><strong>팁 문화 없음.</strong> 이자카야는 기본 안주·자릿세(오토시, 1인 ¥300~500)가 자동 추가될 수 있음</span>
+              </li>
+              <li>
+                <span class="etiquette-tag">야타이</span>
+                <span>나카스 포장마차는 <strong>현금 결제</strong> 위주 · 주문 전 메뉴판 가격표 확인 권장</span>
+              </li>
+              <li>
+                <span class="etiquette-tag">교통 매너</span>
+                <span>택시 뒷문은 <strong>자동</strong>(직접 여닫지 않기) · 전철 내 통화 자제 · 백팩은 앞으로 메기</span>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -1704,7 +1810,7 @@
     </a>
   </nav>
 
-  <script src="app.js?v=20261217b"></script>
+  <script src="app.js?v=20261217c"></script>
   <script src="editor.js?v=20261213a"></script>
 </body>
 </html>
