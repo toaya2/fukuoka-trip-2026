@@ -4192,6 +4192,87 @@ a, button, label, .cal-cell {
   margin-top: 1px;
 }
 
+/* ==========================================================================
+   Mobile Readability & Anti-Squeeze Polish (360-430px phones)
+   ========================================================================== */
+.nowrap {
+  white-space: nowrap;
+}
+
+.budget-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.budget-card-head .pill {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.rest-top {
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.rest-top > .pill {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.rest-price {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ohori-spot-foot {
+  gap: 8px;
+}
+
+.ohori-spot-foot > span {
+  min-width: 0;
+  flex: 1;
+}
+
+.ohori-spot-foot .btn-secondary {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .day-tabs,
+  .filter-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .day-tab,
+  .filter-pill {
+    flex: 0 0 auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .hero-meta-row {
+    gap: 8px;
+  }
+
+  .hero-meta-row > span {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .hero-meta-row > strong {
+    white-space: nowrap;
+    font-size: 0.84rem;
+  }
+}
+
 /* Plan B box flash when the rain button jumps to it */
 .plan-b-box {
   scroll-margin-top: 108px;
