@@ -9,7 +9,8 @@
   --ink-primary: #132238;
   --ink-secondary: #435368;
   --ink-muted: #5B6878;
-  --accent-vermilion: #C85A32;
+  /* Darkened from #C85A32 so vermilion text reaches 4.5:1 contrast */
+  --accent-vermilion: #B04A25;
   --accent-vermilion-soft: #FDF1EC;
   --accent-pine: #196B63;
   --accent-pine-soft: #ECF7F5;
@@ -1102,7 +1103,7 @@ main {
   color: var(--ink-muted);
 }
 
-.cal-weekday.sun { color: #C85A32; }
+.cal-weekday.sun { color: #B04A25; }
 .cal-weekday.sat { color: #2B5B84; }
 
 .cal-cell {
@@ -1119,7 +1120,7 @@ main {
   justify-content: center;
 }
 
-.cal-cell.sun { color: #C85A32; }
+.cal-cell.sun { color: #B04A25; }
 .cal-cell.sat { color: #2B5B84; }
 
 .cal-cell.trip-day {
@@ -3963,7 +3964,7 @@ a, button, label, .cal-cell {
   font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
-  min-height: 36px;
+  min-height: 44px;
   transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
@@ -4066,7 +4067,7 @@ a, button, label, .cal-cell {
 }
 
 .timeline-live-badge.live-now {
-  background: #C85A32;
+  background: #B04A25;
   color: #FFFFFF;
 }
 
@@ -4301,4 +4302,32 @@ a, button, label, .cal-cell {
 
 .plan-b-box .rain-quick-list {
   margin-top: 6px;
+}
+
+/* Keep short labels and price ranges from breaking mid-word on phones */
+.quick-action-label-nowrap,
+.taxi-stat-val {
+  white-space: nowrap;
+}
+
+/* Emergency phone numbers in the footer: finger-sized tap area */
+.footer-tel {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 4px;
+  color: #F4DFB8;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-tels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 14px;
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  color: rgba(241, 245, 249, 0.85);
+  line-height: 1.7;
 }

@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261217f" />
+  <link rel="stylesheet" href="styles.css?v=20261217g" />
 </head>
 <body>
 
@@ -130,7 +130,7 @@
         </a>
         <a href="#sec-transit" class="quick-action-btn qa-tagless">
           <i class="fa-solid fa-credit-card"></i>
-          <span>대중교통</span>
+          <span class="quick-action-label-nowrap">대중교통</span>
         </a>
         <a href="#sec-fx-card" class="quick-action-btn qa-fx">
           <i class="fa-solid fa-yen-sign"></i>
@@ -250,7 +250,7 @@
             <ul class="hotel-info-list">
               <li>
                 <span class="hotel-info-icon icon-subway"><i class="fa-solid fa-taxi"></i></span>
-                <span><strong>첫날 공항 → 호텔:</strong> 국제선 1층에서 택시<br /><span class="info-meta">15~20분 · 약 ¥1,800~2,500</span></span>
+                <span><strong>첫날 공항 → 호텔:</strong> 국제선 1층에서 택시<br /><span class="info-meta">15~20분 · 약 <span class="nowrap">¥1,800~2,500</span></span></span>
               </li>
               <li>
                 <span class="hotel-info-icon icon-luggage"><i class="fa-solid fa-suitcase-rolling"></i></span>
@@ -321,7 +321,7 @@
             </li>
             <li class="taxi-step">
               <span class="taxi-step-num">4</span>
-              <span><strong>결제:</strong> 약 ¥1,800~2,500 · 현금·카드(터치 결제) 대부분 가능</span>
+              <span><strong>결제:</strong> 약 <span class="nowrap">¥1,800~2,500</span> · 현금·카드(터치 결제) 대부분 가능</span>
             </li>
           </ol>
 
@@ -1774,11 +1774,11 @@
 
   <footer class="site-footer" style="padding: 18px 0;">
     <div class="container">
-      <p style="margin:0 0 8px; font-size:0.8rem; color:rgba(241,245,249,0.85); line-height:1.7;">
-        <span class="nowrap">숙소 <a href="tel:+81922911188" style="color:#F4DFB8; text-decoration:none; font-weight:700; display:inline; min-height:auto; padding:0;">092-291-1188</a></span>
-        · <span class="nowrap">경찰 <a href="tel:110" style="color:#F4DFB8; text-decoration:none; font-weight:700; display:inline; min-height:auto; padding:0;">110</a></span>
-        · <span class="nowrap">구급 <a href="tel:119" style="color:#F4DFB8; text-decoration:none; font-weight:700; display:inline; min-height:auto; padding:0;">119</a></span>
-        · <span class="nowrap">영사콜 <a href="tel:+82232100404" style="color:#F4DFB8; text-decoration:none; font-weight:700; display:inline; min-height:auto; padding:0;">+82-2-3210-0404</a></span>
+      <p class="footer-tels">
+        <span class="nowrap">숙소 <a href="tel:+81922911188" class="footer-tel">092-291-1188</a></span>
+        <span class="nowrap">경찰 <a href="tel:110" class="footer-tel">110</a></span>
+        <span class="nowrap">구급 <a href="tel:119" class="footer-tel">119</a></span>
+        <span class="nowrap">영사콜 <a href="tel:+82232100404" class="footer-tel">+82-2-3210-0404</a></span>
       </p>
       <a href="?edit=1" style="font-size:0.8rem; color:rgba(244,223,184,0.78); text-decoration:underline;">화면 직접 편집 모드 열기</a>
     </div>
