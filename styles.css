@@ -4301,7 +4301,6 @@ a, button, label, .cal-cell {
   }
 
   .m-collapsible > .section-header .section-title {
-    font-size: 1.06rem;
     margin: 0;
   }
 
@@ -4388,7 +4387,6 @@ a, button, label, .cal-cell {
 .mini-badge-cash {
   background: #F1F5F9;
   color: #475569;
-  font-weight: 600;
 }
 
 .mini-badge-warn {
