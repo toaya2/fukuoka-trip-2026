@@ -1412,20 +1412,20 @@
           <span class="section-kicker">TAX-FREE &amp; SHOPPING</span>
           <h2 class="section-title">면세 · 쇼핑 리스트</h2>
         </div>
-        <p class="section-subtitle">구매할 9개 물품·동선별 추천 매장 및 2026.11.1~ 면세 환급 안내</p>
+        <p class="section-subtitle">구매할 10개 물품·동선별 추천 매장 및 2026.11.1~ 면세 환급 안내</p>
       </div>
 
       <div class="card taxfree-card">
-        <!-- 0. Fukuoka Shopping List (9 items) & Recommended Stores -->
+        <!-- 0. Fukuoka Shopping List (10 items) & Recommended Stores -->
         <div id="sec-shopping-list" class="shopping-list-block">
           <div class="shopping-head">
             <div>
               <h3 class="card-title" style="font-size:1.06rem; margin:0;">
-                <i class="fa-solid fa-bag-shopping" style="color:var(--accent-vermilion); margin-right:6px;"></i>후쿠오카 쇼핑 리스트 (9종)
+                <i class="fa-solid fa-bag-shopping" style="color:var(--accent-vermilion); margin-right:6px;"></i>후쿠오카 쇼핑 리스트 (10종)
               </h3>
-              <p class="shopping-sub">드럭스토어 8종 합계 약 ¥8,500~9,200 (면세 ¥5,000↑ 충족) + 무인양품 1종</p>
+              <p class="shopping-sub">드럭스토어 9종 합계 약 ¥8,800~9,500 (면세 ¥5,000↑ 충족) + 무인양품 1종</p>
             </div>
-            <span id="shoppingProgressPill" class="pill pill-pine nowrap">0 / 9 완료</span>
+            <span id="shoppingProgressPill" class="pill pill-pine nowrap">0 / 10 완료</span>
           </div>
 
           <!-- Recommended Stores on Our Route -->
@@ -1666,6 +1666,28 @@
               <div class="shopping-note-wrap">
                 <input type="text" class="shopping-note-input" data-shop-note="shop-muji-cable" placeholder="특기사항 (색상·수량 예: 화이트 1m 2개)" aria-label="무인양품 케이블 특기사항" oninput="updateShoppingNote('shop-muji-cable', this.value)" />
                 <button type="button" class="shopping-save-btn" onclick="saveShoppingNoteBtn('shop-muji-cable', this)">저장</button>
+              </div>
+            </li>
+            <li class="shopping-item-row" data-shop-id="shop-ebisu-61">
+              <div class="shopping-item-top">
+                <label class="shopping-item">
+                  <input type="checkbox" onchange="toggleShoppingItem('shop-ebisu-61')" />
+                  <span class="shopping-item-body">
+                    <span class="shopping-item-name">10. 에비스 프리미엄 케어 칫솔 61번 (6열 · 부드러운 모)</span>
+                    <span class="shopping-item-jp">エビス プレミアムケア ハブラシ 61 (6列レギュラー · やわらかめ)</span>
+                    <span class="spot-meta-badges">
+                      <span class="mini-badge mini-badge-paid">개당 약 ¥250~330</span>
+                      <span class="mini-badge mini-badge-indoor">드럭스토어 · 기내/위탁</span>
+                    </span>
+                  </span>
+                </label>
+                <button type="button" class="shopping-thumb-btn" onclick="openShopImageModal('assets/shop/ebisu-61.webp', '에비스 프리미엄 케어 칫솔 61번 (부드러운 모)', 'エビス プレミアムケア ハブラシ 61 (6列レギュラー · やわらかめ)')" aria-label="에비스 칫솔 61번 제품 사진 크게 보기">
+                  <img src="assets/shop/ebisu-61.webp" alt="에비스 프리미엄 케어 칫솔 61번" loading="lazy" />
+                </button>
+              </div>
+              <div class="shopping-note-wrap">
+                <input type="text" class="shopping-note-input" data-shop-note="shop-ebisu-61" placeholder="특기사항 (수량·모 강도 예: 61번 부드러운 모 4개)" aria-label="에비스 칫솔 특기사항" oninput="updateShoppingNote('shop-ebisu-61', this.value)" />
+                <button type="button" class="shopping-save-btn" onclick="saveShoppingNoteBtn('shop-ebisu-61', this)">저장</button>
               </div>
             </li>
           </ul>
