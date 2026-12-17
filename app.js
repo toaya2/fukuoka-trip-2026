@@ -1708,7 +1708,7 @@ function initScrollSpy() {
     '#sec-ohori': 'explore',
     '#sec-xmas': 'explore',
     '#sec-restaurants': 'explore',
-    '#sec-taxfree': 'explore',
+    '#sec-taxfree': 'shop',
     '#sec-weather': 'explore',
     '#sec-todo': 'tools',
     '#sec-tools': 'tools'
