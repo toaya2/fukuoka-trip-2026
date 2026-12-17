@@ -1412,20 +1412,20 @@
           <span class="section-kicker">TAX-FREE &amp; SHOPPING</span>
           <h2 class="section-title">면세 · 쇼핑 리스트</h2>
         </div>
-        <p class="section-subtitle">구매할 8개 물품·동선별 추천 매장 및 2026.11.1~ 면세 환급 안내</p>
+        <p class="section-subtitle">구매할 9개 물품·동선별 추천 매장 및 2026.11.1~ 면세 환급 안내</p>
       </div>
 
       <div class="card taxfree-card">
-        <!-- 0. Fukuoka Shopping List (8 items) & Recommended Stores -->
+        <!-- 0. Fukuoka Shopping List (9 items) & Recommended Stores -->
         <div id="sec-shopping-list" class="shopping-list-block">
           <div class="shopping-head">
             <div>
               <h3 class="card-title" style="font-size:1.06rem; margin:0;">
-                <i class="fa-solid fa-bag-shopping" style="color:var(--accent-vermilion); margin-right:6px;"></i>후쿠오카 드럭스토어 쇼핑 리스트 (8종)
+                <i class="fa-solid fa-bag-shopping" style="color:var(--accent-vermilion); margin-right:6px;"></i>후쿠오카 쇼핑 리스트 (9종)
               </h3>
-              <p class="shopping-sub">8개 합계 약 ¥8,500~9,200 → <strong>한 매장에서 사면 면세(¥5,000↑) 한 번에 충족</strong></p>
+              <p class="shopping-sub">드럭스토어 8종 합계 약 ¥8,500~9,200 (면세 ¥5,000↑ 충족) + 무인양품 1종</p>
             </div>
-            <span id="shoppingProgressPill" class="pill pill-pine nowrap">0 / 8 완료</span>
+            <span id="shoppingProgressPill" class="pill pill-pine nowrap">0 / 9 완료</span>
           </div>
 
           <!-- Recommended Stores on Our Route -->
@@ -1454,6 +1454,15 @@
                 <span>2일차 하카타 동선 · 모모리·케이트 인기색 품절 시 대안</span>
               </div>
               <a href="https://www.google.com/maps/search/?api=1&query=cosme+STORE+AMU+EST+Hakata" target="_blank" rel="noopener noreferrer" class="btn-secondary shopping-map-btn">
+                <i class="fa-solid fa-map-pin"></i> 지도
+              </a>
+            </div>
+            <div class="shopping-store-row">
+              <div class="shopping-store-info">
+                <strong>무인양품(MUJI) · 캐널시티 하카타 / 아뮤플라자 하카타</strong>
+                <span>9번 케이블 전용 · 캐널시티 노스 3~4층(숙소 도보 10분) · 아뮤플라자 직결</span>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=MUJI+Canal+City+Hakata" target="_blank" rel="noopener noreferrer" class="btn-secondary shopping-map-btn">
                 <i class="fa-solid fa-map-pin"></i> 지도
               </a>
             </div>
@@ -1572,6 +1581,20 @@
                 </span>
               </label>
               <input type="text" class="shopping-note-input" data-shop-note="shop-canmake" placeholder="특기사항 (색상·모델 예: 01 블랙 / 03 스윗블랙)" aria-label="캔메이크 마스카라 특기사항" oninput="updateShoppingNote('shop-canmake', this.value)" />
+            </li>
+            <li class="shopping-item-row" data-shop-id="shop-muji-cable">
+              <label class="shopping-item">
+                <input type="checkbox" onchange="toggleShoppingItem('shop-muji-cable')" />
+                <span class="shopping-item-body">
+                  <span class="shopping-item-name">9. 무인양품 USB-C to 라이트닝 케이블 1m (실리콘)</span>
+                  <span class="shopping-item-jp">無印良品 やわらかくて絡まりにくい ライトニングケーブル 1m (USB-C)</span>
+                  <span class="spot-meta-badges">
+                    <span class="mini-badge mini-badge-paid">¥1,590</span>
+                    <span class="mini-badge mini-badge-indoor">무인양품 전용 · 기내/위탁</span>
+                  </span>
+                </span>
+              </label>
+              <input type="text" class="shopping-note-input" data-shop-note="shop-muji-cable" placeholder="특기사항 (색상·수량 예: 화이트 1m 2개)" aria-label="무인양품 케이블 특기사항" oninput="updateShoppingNote('shop-muji-cable', this.value)" />
             </li>
           </ul>
           <p class="shopping-baggage-note">
