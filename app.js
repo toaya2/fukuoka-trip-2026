@@ -258,6 +258,7 @@ let appState = {
   activeCat: '전체',
   todoChecked: {},
   activeTodoStage: '전체',
+  shoppingChecked: {},
   fx: { rate: 821.88, jpy: 5000, krw: 41094, updatedAt: '' }
 };
 
@@ -987,6 +988,32 @@ function getTripDiffDays() {
   const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   const depUtc = Date.UTC(2026, 11, 18);
   return Math.round((depUtc - todayUtc) / (1000 * 60 * 60 * 24));
+}
+
+function toggleShoppingItem(id) {
+  if (!appState.shoppingChecked) appState.shoppingChecked = {};
+  appState.shoppingChecked[id] = !appState.shoppingChecked[id];
+  saveAppState();
+  renderShoppingListState();
+}
+
+function renderShoppingListState() {
+  const items = document.querySelectorAll('#shoppingItemsList .shopping-item[data-shop-id]');
+  if (!items.length) return;
+  const checkedMap = appState.shoppingChecked || {};
+  let doneCount = 0;
+  items.forEach(label => {
+    const id = label.dataset.shopId;
+    const isDone = Boolean(checkedMap[id]);
+    if (isDone) doneCount++;
+    label.classList.toggle('done', isDone);
+    const cb = label.querySelector('input[type="checkbox"]');
+    if (cb) cb.checked = isDone;
+  });
+  const pill = document.getElementById('shoppingProgressPill');
+  if (pill) {
+    pill.textContent = `${doneCount} / ${items.length} 완료`;
+  }
 }
 
 function setTodoStage(stage) {
@@ -1727,6 +1754,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderNowPanel();
 
   setTodoStage(appState.activeTodoStage || '전체');
+  renderShoppingListState();
   setChecklistCategory(appState.activeCat || '전체');
   // Fall back to 전체 if a saved filter no longer has a tab (e.g. the removed 3일차 filter)
   const knownRoutes = [...document.querySelectorAll('.filter-pill[data-route]')].map(b => b.dataset.route);

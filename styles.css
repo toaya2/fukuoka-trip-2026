@@ -4407,6 +4407,152 @@ a, button, label, .cal-cell {
   color: #334155;
 }
 
+/* ==========================================================================
+   Drugstore Shopping List inside #sec-taxfree
+   ========================================================================== */
+.shopping-list-block {
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(19, 34, 56, 0.1);
+}
+
+.shopping-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.shopping-sub {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.shopping-stores {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 14px;
+  border-top: 1px solid rgba(19, 34, 56, 0.08);
+  border-bottom: 1px solid rgba(19, 34, 56, 0.08);
+}
+
+.shopping-store-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 2px;
+  border-bottom: 1px solid rgba(19, 34, 56, 0.07);
+}
+
+.shopping-store-row:last-child {
+  border-bottom: none;
+}
+
+.shopping-store-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.shopping-store-info strong {
+  font-size: 0.85rem;
+  color: var(--ink-primary);
+  line-height: 1.4;
+}
+
+.shopping-store-info span {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.shopping-map-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  min-height: 38px;
+}
+
+.shopping-items-ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.shopping-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 2px;
+  border-bottom: 1px solid rgba(19, 34, 56, 0.08);
+  cursor: pointer;
+}
+
+.shopping-items-ul li:last-child .shopping-item {
+  border-bottom: none;
+}
+
+.shopping-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  accent-color: var(--accent-pine);
+}
+
+.shopping-item-body {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.shopping-item-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.4;
+}
+
+.shopping-item-jp {
+  font-size: 0.77rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.shopping-item.done .shopping-item-name,
+.shopping-item.done .shopping-item-jp {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.shopping-baggage-note {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(176, 74, 37, 0.07);
+  color: var(--ink-secondary);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.shopping-baggage-note i {
+  color: var(--accent-vermilion);
+  margin-right: 4px;
+}
+
 /* Plan B box flash when the rain button jumps to it */
 .plan-b-box {
   scroll-margin-top: 108px;

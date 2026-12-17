@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261217i" />
+  <link rel="stylesheet" href="styles.css?v=20261217j" />
 </head>
 <body>
 
@@ -1405,19 +1405,148 @@
       </div>
     </section>
 
-    <!-- 3.5 TAX-FREE SHOPPING (refund method from 2026-11-01 + J-TaxRefund how-to) -->
+    <!-- 3.5 TAX-FREE SHOPPING (shopping list + refund method from 2026-11-01 + J-TaxRefund how-to) -->
     <section id="sec-taxfree" class="section-block">
       <div class="section-header">
         <div>
-          <span class="section-kicker">TAX-FREE SHOPPING</span>
-          <h2 class="section-title">면세 쇼핑</h2>
+          <span class="section-kicker">TAX-FREE &amp; SHOPPING</span>
+          <h2 class="section-title">면세 · 쇼핑 리스트</h2>
         </div>
-        <p class="section-subtitle">2026.11.1부터 「환급 방식」 · 매장에서 전액 결제 → 출국 때 환급</p>
+        <p class="section-subtitle">구매할 6개 물품·동선별 추천 매장 및 2026.11.1~ 면세 환급 안내</p>
       </div>
 
       <div class="card taxfree-card">
+        <!-- 0. Fukuoka Shopping List (6 items) & Recommended Stores -->
+        <div id="sec-shopping-list" class="shopping-list-block">
+          <div class="shopping-head">
+            <div>
+              <h3 class="card-title" style="font-size:1.06rem; margin:0;">
+                <i class="fa-solid fa-bag-shopping" style="color:var(--accent-vermilion); margin-right:6px;"></i>후쿠오카 드럭스토어 쇼핑 리스트 (6종)
+              </h3>
+              <p class="shopping-sub">6개 합계 약 ¥6,600~7,100 → <strong>한 매장에서 사면 면세(¥5,000↑) 한 번에 충족</strong></p>
+            </div>
+            <span id="shoppingProgressPill" class="pill pill-pine nowrap">0 / 6 완료</span>
+          </div>
+
+          <!-- Recommended Stores on Our Route -->
+          <div class="shopping-stores">
+            <div class="shopping-store-row">
+              <div class="shopping-store-info">
+                <strong>1순위 · 돈키호테 나카스점 <span class="mini-badge mini-badge-warn">숙소 도보 2분</span></strong>
+                <span>24시간 · 6종 원스톱 구매 최적 · J-TaxRefund 수수료 없음</span>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Don+Quijote+Nakasu+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary shopping-map-btn">
+                <i class="fa-solid fa-map-pin"></i> 지도
+              </a>
+            </div>
+            <div class="shopping-store-row">
+              <div class="shopping-store-info">
+                <strong>2순위 · 마츠모토 키요시 텐진 지하상가 / 미나텐진</strong>
+                <span>1일차 클리닉 동선 · 실내 이동 가능 · 화장품 재고 풍부</span>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Matsumoto+Kiyoshi+Tenjin+Fukuoka" target="_blank" rel="noopener noreferrer" class="btn-secondary shopping-map-btn">
+                <i class="fa-solid fa-map-pin"></i> 지도
+              </a>
+            </div>
+            <div class="shopping-store-row">
+              <div class="shopping-store-info">
+                <strong>3순위 · 하카타역 마츠모토 키요시 · @cosme STORE (아뮤에스트)</strong>
+                <span>2일차 하카타 동선 · 모모리·케이트 인기색 품절 시 대안</span>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=cosme+STORE+AMU+EST+Hakata" target="_blank" rel="noopener noreferrer" class="btn-secondary shopping-map-btn">
+                <i class="fa-solid fa-map-pin"></i> 지도
+              </a>
+            </div>
+          </div>
+
+          <!-- 6 Checkable Products -->
+          <ul id="shoppingItemsList" class="shopping-items-ul">
+            <li>
+              <label class="shopping-item" data-shop-id="shop-cezanne">
+                <input type="checkbox" onchange="toggleShoppingItem('shop-cezanne')" />
+                <span class="shopping-item-body">
+                  <span class="shopping-item-name">1. 세잔느 메이크 킵 베이스 (라이트블루)</span>
+                  <span class="shopping-item-jp">セザンヌ 皮脂テカリ防止下地 (ライトブルー)</span>
+                  <span class="spot-meta-badges">
+                    <span class="mini-badge mini-badge-paid">약 ¥660</span>
+                    <span class="mini-badge mini-badge-indoor">30ml · 기내/위탁</span>
+                  </span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="shopping-item" data-shop-id="shop-fino">
+                <input type="checkbox" onchange="toggleShoppingItem('shop-fino')" />
+                <span class="shopping-item-body">
+                  <span class="shopping-item-name">2. 시세이도 피노 프리미엄 터치 헤어마스크 230g</span>
+                  <span class="shopping-item-jp">フィーノ プレミアムタッチ 浸透美容液ヘアマスク</span>
+                  <span class="spot-meta-badges">
+                    <span class="mini-badge mini-badge-paid">약 ¥900~1,100</span>
+                    <span class="mini-badge mini-badge-warn">위탁수하물 필수</span>
+                  </span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="shopping-item" data-shop-id="shop-dove">
+                <input type="checkbox" onchange="toggleShoppingItem('shop-dove')" />
+                <span class="shopping-item-body">
+                  <span class="shopping-item-name">3. 도브 크리미 스크럽 (체리 &amp; 애프리콧 밀크 298g)</span>
+                  <span class="shopping-item-jp">ダヴ ふわとろクリーミースクラブ (チェリー＆アプリコットミルク)</span>
+                  <span class="spot-meta-badges">
+                    <span class="mini-badge mini-badge-paid">약 ¥1,300~1,600</span>
+                    <span class="mini-badge mini-badge-warn">위탁수하물 필수</span>
+                  </span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="shopping-item" data-shop-id="shop-kate">
+                <input type="checkbox" onchange="toggleShoppingItem('shop-kate')" />
+                <span class="shopping-item-body">
+                  <span class="shopping-item-name">4. 케이트 레어 핏 젤 펜슬 N (BK-1 · BR-1 · BR-2)</span>
+                  <span class="shopping-item-jp">ケイト レアフィットジェルペンシルN (1.5mm)</span>
+                  <span class="spot-meta-badges">
+                    <span class="mini-badge mini-badge-paid">약 ¥1,210</span>
+                    <span class="mini-badge mini-badge-indoor">인기 컬러 확인</span>
+                  </span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="shopping-item" data-shop-id="shop-suppin">
+                <input type="checkbox" onchange="toggleShoppingItem('shop-suppin')" />
+                <span class="shopping-item-body">
+                  <span class="shopping-item-name">5. 클럽 슷핀 파우더 (24h 쌩얼 파우더)</span>
+                  <span class="shopping-item-jp">クラブ すっぴんパウダー (그린·핑크·블루 등 타입 확인)</span>
+                  <span class="spot-meta-badges">
+                    <span class="mini-badge mini-badge-paid">약 ¥1,760</span>
+                    <span class="mini-badge mini-badge-indoor">파우더 · 기내/위탁</span>
+                  </span>
+                </span>
+              </label>
+            </li>
+            <li>
+              <label class="shopping-item" data-shop-id="shop-momori">
+                <input type="checkbox" onchange="toggleShoppingItem('shop-momori')" />
+                <span class="shopping-item-body">
+                  <span class="shopping-item-name">6. 다리아 모모리 드라이 샴푸 미니 45g (복숭아 홍차·네롤리)</span>
+                  <span class="shopping-item-jp">ダリヤ モモリ ふわっとさら髪 ドライシャンプー (ももの紅茶とネロリの香り)</span>
+                  <span class="spot-meta-badges">
+                    <span class="mini-badge mini-badge-paid">약 ¥800 전후</span>
+                    <span class="mini-badge mini-badge-warn">에어로졸 · 위탁 권장</span>
+                  </span>
+                </span>
+              </label>
+            </li>
+          </ul>
+          <p class="shopping-baggage-note">
+            <i class="fa-solid fa-suitcase-rolling"></i> <strong>수하물 주의:</strong> 피노(230g)·도브 스크럽(298g)은 100ml 초과라 반드시 <strong>위탁수하물</strong>에 넣고, 모모리 드라이 샴푸(에어로졸)도 위탁수하물(또는 45g 미니 규격)로 챙기세요.
+          </p>
+        </div>
+
         <!-- 1. What changed -->
-        <div id="taxFreeAdvisory" class="advisory-box" style="margin-top:0;">
+        <div id="taxFreeAdvisory" class="advisory-box">
           <div class="advisory-title">
             <i class="fa-solid fa-receipt"></i>
             <span>제도 변경 요약</span>
@@ -1808,7 +1937,7 @@
     </a>
   </nav>
 
-  <script src="app.js?v=20261217d"></script>
+  <script src="app.js?v=20261217j"></script>
   <script src="editor.js?v=20261213a"></script>
 </body>
 </html>
