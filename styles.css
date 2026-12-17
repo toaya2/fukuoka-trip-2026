@@ -4503,11 +4503,77 @@ a, button, label, .cal-cell {
   border-bottom: none;
 }
 
+.shopping-item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .shopping-item {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: flex-start;
   gap: 10px;
   cursor: pointer;
+}
+
+.shopping-thumb-btn {
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
+  padding: 2px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: #FFFFFF;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.shopping-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7px;
+  display: block;
+}
+
+.shop-img-modal-box {
+  max-width: 380px;
+  text-align: center;
+}
+
+.shop-img-clerk-banner {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #132238;
+  background: #F4DFB8;
+  padding: 8px 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.shop-img-stage {
+  background: #FFFFFF;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 52vh;
+  overflow: hidden;
+}
+
+.shop-img-stage img {
+  max-width: 100%;
+  max-height: 48vh;
+  object-fit: contain;
+  border-radius: 8px;
 }
 
 .shopping-note-wrap {

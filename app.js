@@ -991,6 +991,24 @@ function getTripDiffDays() {
   return Math.round((depUtc - todayUtc) / (1000 * 60 * 60 * 24));
 }
 
+function openShopImageModal(src, title, jpName) {
+  const modal = document.getElementById('shopImgModal');
+  const img = document.getElementById('shopImgPreview');
+  const titleEl = document.getElementById('shopImgTitle');
+  const jpEl = document.getElementById('shopImgJp');
+  if (!modal || !img) return;
+  img.src = src;
+  img.alt = title || '제품 사진';
+  if (titleEl) titleEl.textContent = title || '';
+  if (jpEl) jpEl.textContent = jpName || '';
+  modal.classList.add('open');
+}
+
+function closeShopImageModal() {
+  const modal = document.getElementById('shopImgModal');
+  if (modal) modal.classList.remove('open');
+}
+
 function toggleShoppingItem(id) {
   if (!appState.shoppingChecked) appState.shoppingChecked = {};
   appState.shoppingChecked[id] = !appState.shoppingChecked[id];
@@ -1804,6 +1822,9 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('load', updateNavHeightVar);
 
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closePhraseModal();
+    if (e.key === 'Escape') {
+      closePhraseModal();
+      closeShopImageModal();
+    }
   });
 });
