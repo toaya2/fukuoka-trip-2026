@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261217l" />
+  <link rel="stylesheet" href="styles.css?v=20261217m" />
 </head>
 <body>
 
@@ -1482,7 +1482,10 @@
                   </span>
                 </span>
               </label>
-              <input type="text" class="shopping-note-input" data-shop-note="shop-cezanne" placeholder="특기사항 (색상·모델·수량 예: 라이트블루 2개)" aria-label="세잔느 특기사항" oninput="updateShoppingNote('shop-cezanne', this.value)" />
+              <div class="shopping-note-wrap">
+                <input type="text" class="shopping-note-input" data-shop-note="shop-cezanne" placeholder="특기사항 (색상·모델·수량 예: 라이트블루 2개)" aria-label="세잔느 특기사항" oninput="updateShoppingNote('shop-cezanne', this.value)" />
+                <button type="button" class="shopping-save-btn" onclick="saveShoppingNoteBtn('shop-cezanne', this)">저장</button>
+              </div>
             </li>
             <li class="shopping-item-row" data-shop-id="shop-fino">
               <label class="shopping-item">
@@ -1496,7 +1499,10 @@
                   </span>
                 </span>
               </label>
-              <input type="text" class="shopping-note-input" data-shop-note="shop-fino" placeholder="특기사항 (색상·모델·수량 예: 230g 1개)" aria-label="피노 헤어마스크 특기사항" oninput="updateShoppingNote('shop-fino', this.value)" />
+              <div class="shopping-note-wrap">
+                <input type="text" class="shopping-note-input" data-shop-note="shop-fino" placeholder="특기사항 (색상·모델·수량 예: 230g 1개)" aria-label="피노 헤어마스크 특기사항" oninput="updateShoppingNote('shop-fino', this.value)" />
+                <button type="button" class="shopping-save-btn" onclick="saveShoppingNoteBtn('shop-fino', this)">저장</button>
+              </div>
             </li>
             <li class="shopping-item-row" data-shop-id="shop-dove">
               <label class="shopping-item">
@@ -1510,7 +1516,10 @@
                   </span>
                 </span>
               </label>
-              <input type="text" class="shopping-note-input" data-shop-note="shop-dove" placeholder="특기사항 (향·수량 예: 체리&amp;애프리콧 1개)" aria-label="도브 스크럽 특기사항" oninput="updateShoppingNote('shop-dove', this.value)" />
+              <div class="shopping-note-wrap">
+                <input type="text" class="shopping-note-input" data-shop-note="shop-dove" placeholder="특기사항 (향·수량 예: 체리&amp;애프리콧 1개)" aria-label="도브 스크럽 특기사항" oninput="updateShoppingNote('shop-dove', this.value)" />
+                <button type="button" class="shopping-save-btn" onclick="saveShoppingNoteBtn('shop-dove', this)">저장</button>
+              </div>
             </li>
             <li class="shopping-item-row" data-shop-id="shop-kate">
               <label class="shopping-item">
@@ -1524,7 +1533,10 @@
                   </span>
                 </span>
               </label>
-              <input type="text" class="shopping-note-input" data-shop-note="shop-kate" placeholder="특기사항 (색상·모델 예: BR-1 또는 BR-2)" aria-label="케이트 젤 펜슬 특기사항" oninput="updateShoppingNote('shop-kate', this.value)" />
+              <div class="shopping-note-wrap">
+                <input type="text" class="shopping-note-input" data-shop-note="shop-kate" placeholder="특기사항 (색상·모델 예: BR-1 또는 BR-2)" aria-label="케이트 젤 펜슬 특기사항" oninput="updateShoppingNote('shop-kate', this.value)" />
+                <button type="button" class="shopping-save-btn" onclick="saveShoppingNoteBtn('shop-kate', this)">저장</button>
+              </div>
             </li>
             <li class="shopping-item-row" data-shop-id="shop-suppin">
               <label class="shopping-item">
@@ -1538,7 +1550,10 @@
                   </span>
                 </span>
               </label>
-              <input type="text" class="shopping-note-input" data-shop-note="shop-suppin" placeholder="특기사항 (색상·향 예: 화이트플로럴 / 핑크)" aria-label="클럽 슷핀 파우더 특기사항" oninput="updateShoppingNote('shop-suppin', this.value)" />
+              <div class="shopping-note-wrap">
+                <input type="text" class="shopping-note-input" data-shop-note="shop-suppin" placeholder="특기사항 (색상·향 예: 화이트플로럴 / 핑크)" aria-label="클럽 슷핀 파우더 특기사항" oninput="updateShoppingNote('shop-suppin', this.value)" />
+                <button type="button" class="shopping-save-btn" onclick="saveShoppingNoteBtn('shop-suppin', this)">저장</button>
+              </div>
             </li>
             <li class="shopping-item-row" data-shop-id="shop-momori">
               <label class="shopping-item">
@@ -1552,7 +1567,10 @@
                   </span>
                 </span>
               </label>
-              <input type="text" class="shopping-note-input" data-shop-note="shop-momori" placeholder="특기사항 (용량·향 예: 45g 미니 복숭아 홍차)" aria-label="모모리 드라이 샴푸 특기사항" oninput="updateShoppingNote('shop-momori', this.value)" />
+              <div class="shopping-note-wrap">
+                <input type="text" class="shopping-note-input" data-shop-note="shop-momori" placeholder="특기사항 (용량·향 예: 45g 미니 복숭아 홍차)" aria-label="모모리 드라이 샴푸 특기사항" oninput="updateShoppingNote('shop-momori', this.value)" />
+                <button type="button" class="shopping-save-btn" onclick="saveShoppingNoteBtn('shop-momori', this)">저장</button>
+              </div>
             </li>
             <li class="shopping-item-row" data-shop-id="shop-nivea">
               <label class="shopping-item">
@@ -1566,7 +1584,10 @@
                   </span>
                 </span>
               </label>
-              <input type="text" class="shopping-note-input" data-shop-note="shop-nivea" placeholder="특기사항 (모델·수량 예: 톤업 에센스 50g)" aria-label="니베아 선크림 특기사항" oninput="updateShoppingNote('shop-nivea', this.value)" />
+              <div class="shopping-note-wrap">
+                <input type="text" class="shopping-note-input" data-shop-note="shop-nivea" placeholder="특기사항 (모델·수량 예: 톤업 에센스 50g)" aria-label="니베아 선크림 특기사항" oninput="updateShoppingNote('shop-nivea', this.value)" />
+                <button type="button" class="shopping-save-btn" onclick="saveShoppingNoteBtn('shop-nivea', this)">저장</button>
+              </div>
             </li>
             <li class="shopping-item-row" data-shop-id="shop-canmake">
               <label class="shopping-item">
@@ -1580,7 +1601,10 @@
                   </span>
                 </span>
               </label>
-              <input type="text" class="shopping-note-input" data-shop-note="shop-canmake" placeholder="특기사항 (색상·모델 예: 01 블랙 / 03 스윗블랙)" aria-label="캔메이크 마스카라 특기사항" oninput="updateShoppingNote('shop-canmake', this.value)" />
+              <div class="shopping-note-wrap">
+                <input type="text" class="shopping-note-input" data-shop-note="shop-canmake" placeholder="특기사항 (색상·모델 예: 01 블랙 / 03 스윗블랙)" aria-label="캔메이크 마스카라 특기사항" oninput="updateShoppingNote('shop-canmake', this.value)" />
+                <button type="button" class="shopping-save-btn" onclick="saveShoppingNoteBtn('shop-canmake', this)">저장</button>
+              </div>
             </li>
             <li class="shopping-item-row" data-shop-id="shop-muji-cable">
               <label class="shopping-item">
@@ -1594,7 +1618,10 @@
                   </span>
                 </span>
               </label>
-              <input type="text" class="shopping-note-input" data-shop-note="shop-muji-cable" placeholder="특기사항 (색상·수량 예: 화이트 1m 2개)" aria-label="무인양품 케이블 특기사항" oninput="updateShoppingNote('shop-muji-cable', this.value)" />
+              <div class="shopping-note-wrap">
+                <input type="text" class="shopping-note-input" data-shop-note="shop-muji-cable" placeholder="특기사항 (색상·수량 예: 화이트 1m 2개)" aria-label="무인양품 케이블 특기사항" oninput="updateShoppingNote('shop-muji-cable', this.value)" />
+                <button type="button" class="shopping-save-btn" onclick="saveShoppingNoteBtn('shop-muji-cable', this)">저장</button>
+              </div>
             </li>
           </ul>
           <p class="shopping-baggage-note">
@@ -1998,7 +2025,7 @@
     </a>
   </nav>
 
-  <script src="app.js?v=20261217l"></script>
+  <script src="app.js?v=20261217m"></script>
   <script src="editor.js?v=20261213a"></script>
 </body>
 </html>

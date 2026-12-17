@@ -4510,9 +4510,17 @@ a, button, label, .cal-cell {
   cursor: pointer;
 }
 
-.shopping-note-input {
+.shopping-note-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   width: calc(100% - 30px);
   margin-left: 30px;
+}
+
+.shopping-note-input {
+  flex: 1;
+  min-width: 0;
   padding: 8px 11px;
   border-radius: 9px;
   border: 1px solid var(--border-subtle);
@@ -4523,6 +4531,27 @@ a, button, label, .cal-cell {
   line-height: 1.35;
   box-sizing: border-box;
   transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.shopping-save-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 8px 12px;
+  min-height: 38px;
+  border-radius: 9px;
+  border: 1px solid var(--accent-pine);
+  background: var(--accent-pine);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.shopping-save-btn.saved {
+  background: #132238;
+  border-color: #132238;
 }
 
 .shopping-note-input::placeholder {
@@ -4549,10 +4578,13 @@ a, button, label, .cal-cell {
     min-width: 0;
   }
 
-  .shopping-note-input {
-    width: 240px;
+  .shopping-note-wrap {
+    width: 290px;
     flex-shrink: 0;
     margin-left: 0;
+  }
+
+  .shopping-note-input {
     font-size: 0.84rem;
   }
 }

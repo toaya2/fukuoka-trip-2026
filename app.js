@@ -1004,6 +1004,24 @@ function updateShoppingNote(id, value) {
   saveAppState();
 }
 
+function saveShoppingNoteBtn(id, btnEl) {
+  const input = document.querySelector(`.shopping-note-input[data-shop-note="${id}"]`);
+  const val = input ? input.value.trim() : '';
+  if (!appState.shoppingNotes) appState.shoppingNotes = {};
+  appState.shoppingNotes[id] = val;
+  saveAppState();
+  if (btnEl) {
+    btnEl.classList.add('saved');
+    btnEl.textContent = '저장됨';
+    clearTimeout(btnEl._saveTimer);
+    btnEl._saveTimer = setTimeout(() => {
+      btnEl.classList.remove('saved');
+      btnEl.textContent = '저장';
+    }, 1600);
+  }
+  showToast(val ? '특기사항이 저장되었습니다.' : '특기사항을 비웠습니다.');
+}
+
 function renderShoppingListState() {
   const rows = document.querySelectorAll('#shoppingItemsList .shopping-item-row[data-shop-id]');
   if (!rows.length) return;
