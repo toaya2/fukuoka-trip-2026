@@ -1013,11 +1013,18 @@ function getTripDiffDays() {
 function openShopImageModal(src, title, jpName) {
   const modal = document.getElementById('shopImgModal');
   const img = document.getElementById('shopImgPreview');
+  const stage = img ? img.parentElement : null;
   const titleEl = document.getElementById('shopImgTitle');
   const jpEl = document.getElementById('shopImgJp');
   if (!modal || !img) return;
-  img.src = src;
-  img.alt = title || '제품 사진';
+  if (src) {
+    img.src = src;
+    img.alt = title || '제품 사진';
+    if (stage) stage.style.display = 'flex';
+  } else {
+    img.removeAttribute('src');
+    if (stage) stage.style.display = 'none';
+  }
   if (titleEl) titleEl.textContent = title || '';
   if (jpEl) jpEl.textContent = jpName || '';
   modal.classList.add('open');

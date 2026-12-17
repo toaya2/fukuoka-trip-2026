@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261217o" />
+  <link rel="stylesheet" href="styles.css?v=20261218a" />
 </head>
 <body>
 
@@ -1412,21 +1412,21 @@
           <span class="section-kicker">TAX-FREE &amp; SHOPPING</span>
           <h2 class="section-title">면세 · 쇼핑 리스트</h2>
         </div>
-        <p class="section-subtitle">구매할 11개 물품·동선별 추천 매장 및 2026.11.1~ 면세 환급 안내</p>
+        <p class="section-subtitle">구매할 12개 물품·동선별 추천 매장 및 2026.11.1~ 면세 환급 안내</p>
       </div>
 
       <div class="card taxfree-card">
-        <!-- 0. Fukuoka Shopping List (11 items) & Recommended Stores -->
+        <!-- 0. Fukuoka Shopping List (12 items) & Recommended Stores -->
         <div id="sec-shopping-list" class="shopping-list-block">
           <div class="shopping-head">
             <div>
               <h3 class="card-title" style="font-size:1.06rem; margin:0;">
-                <i class="fa-solid fa-bag-shopping" style="color:var(--accent-vermilion); margin-right:6px;"></i>후쿠오카 쇼핑 리스트 (11종)
+                <i class="fa-solid fa-bag-shopping" style="color:var(--accent-vermilion); margin-right:6px;"></i>후쿠오카 쇼핑 리스트 (12종)
               </h3>
-              <p class="shopping-sub">드럭스토어·편의점 10종 합계 약 ¥9,000~9,700 (면세 ¥5,000↑ 충족) + 무인양품 1종</p>
+              <p class="shopping-sub">드럭스토어·편의점 11종 합계 약 ¥9,500~10,600 (면세 ¥5,000↑ 충족) + 무인양품 1종</p>
             </div>
             <div class="shopping-head-actions">
-              <span id="shoppingProgressPill" class="pill pill-pine nowrap">0 / 11 완료</span>
+              <span id="shoppingProgressPill" class="pill pill-pine nowrap">0 / 12 완료</span>
               <button type="button" class="phrase-mini-btn" onclick="copyShoppingSyncLink()" title="PC에서 입력한 특기사항을 휴대폰으로 옮기는 링크 복사">
                 <i class="fa-solid fa-share-nodes"></i> 메모 동기화 링크
               </button>
@@ -1717,9 +1717,31 @@
                 <button type="button" class="shopping-save-btn" onclick="saveShoppingNoteBtn('shop-mintia-mango', this)">저장</button>
               </div>
             </li>
+            <li class="shopping-item-row" data-shop-id="shop-kai-brow">
+              <div class="shopping-item-top">
+                <label class="shopping-item">
+                  <input type="checkbox" onchange="toggleShoppingItem('shop-kai-brow')" />
+                  <span class="shopping-item-body">
+                    <span class="shopping-item-name">12. 카이(KAI) 빗 달린 눈썹 가위</span>
+                    <span class="shopping-item-jp">貝印 (KAI) クシ付きマユハサミ</span>
+                    <span class="spot-meta-badges">
+                      <span class="mini-badge mini-badge-paid">약 ¥500~900</span>
+                      <span class="mini-badge mini-badge-warn">위탁수하물 필수</span>
+                    </span>
+                  </span>
+                </label>
+                <button type="button" class="shopping-thumb-btn shopping-thumb-icon" onclick="openShopImageModal('', '카이(KAI) 빗 달린 눈썹 가위', '貝印 (KAI) クシ付きマユハサミ')" aria-label="카이 눈썹 가위 직원 제시 화면 열기" title="직원에게 일본어 상품명 보여주기">
+                  <i class="fa-solid fa-scissors"></i>
+                </button>
+              </div>
+              <div class="shopping-note-wrap">
+                <input type="text" class="shopping-note-input" data-shop-note="shop-kai-brow" placeholder="특기사항 (수량·오른손/왼손용 등)" aria-label="카이 눈썹 가위 특기사항" oninput="updateShoppingNote('shop-kai-brow', this.value)" />
+                <button type="button" class="shopping-save-btn" onclick="saveShoppingNoteBtn('shop-kai-brow', this)">저장</button>
+              </div>
+            </li>
           </ul>
           <p class="shopping-baggage-note">
-            <i class="fa-solid fa-suitcase-rolling"></i> <strong>수하물 주의:</strong> 피노(230g)·도브 스크럽(298g)은 100ml 초과라 반드시 <strong>위탁수하물</strong>에 넣고, 모모리 드라이 샴푸(에어로졸)도 위탁수하물(또는 45g 미니 규격)로 챙기세요.
+            <i class="fa-solid fa-suitcase-rolling"></i> <strong>수하물 주의:</strong> 피노(230g)·도브 스크럽(298g)·<strong>눈썹 가위(12번)</strong>는 반드시 <strong>위탁수하물</strong>에 넣고, 모모리 드라이 샴푸(에어로졸)도 위탁수하물로 챙기세요.
           </p>
         </div>
 
@@ -2134,7 +2156,7 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261217q"></script>
+  <script src="app.js?v=20261218a"></script>
   <script src="editor.js?v=20261213a"></script>
 </body>
 </html>
