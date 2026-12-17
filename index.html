@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261217n" />
+  <link rel="stylesheet" href="styles.css?v=20261217o" />
 </head>
 <body>
 
@@ -1425,7 +1425,12 @@
               </h3>
               <p class="shopping-sub">드럭스토어·편의점 10종 합계 약 ¥9,000~9,700 (면세 ¥5,000↑ 충족) + 무인양품 1종</p>
             </div>
-            <span id="shoppingProgressPill" class="pill pill-pine nowrap">0 / 11 완료</span>
+            <div class="shopping-head-actions">
+              <span id="shoppingProgressPill" class="pill pill-pine nowrap">0 / 11 완료</span>
+              <button type="button" class="phrase-mini-btn" onclick="copyShoppingSyncLink()" title="PC에서 입력한 특기사항을 휴대폰으로 옮기는 링크 복사">
+                <i class="fa-solid fa-share-nodes"></i> 메모 동기화 링크
+              </button>
+            </div>
           </div>
 
           <!-- Recommended Stores on Our Route -->
@@ -2129,7 +2134,7 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261217n"></script>
+  <script src="app.js?v=20261217o"></script>
   <script src="editor.js?v=20261213a"></script>
 </body>
 </html>

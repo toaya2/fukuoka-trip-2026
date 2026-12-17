@@ -4427,6 +4427,13 @@ a, button, label, .cal-cell {
   margin-bottom: 12px;
 }
 
+.shopping-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
 .shopping-sub {
   margin: 4px 0 0;
   font-size: 0.8rem;

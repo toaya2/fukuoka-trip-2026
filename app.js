@@ -356,6 +356,8 @@ function loadAppState() {
         flight: { ...appState.flight, ...(parsed.flight || {}) },
         completedSteps: { ...(parsed.completedSteps || {}) },
         todoChecked: { ...(parsed.todoChecked || {}) },
+        shoppingChecked: { ...(parsed.shoppingChecked || {}) },
+        shoppingNotes: { ...(parsed.shoppingNotes || {}) },
         favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
         customRestaurants: Array.isArray(parsed.customRestaurants) ? parsed.customRestaurants : [],
         fx: { ...appState.fx, ...(parsed.fx || {}) },
@@ -1007,6 +1009,71 @@ function openShopImageModal(src, title, jpName) {
 function closeShopImageModal() {
   const modal = document.getElementById('shopImgModal');
   if (modal) modal.classList.remove('open');
+}
+
+function encodeUtf8Base64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  bytes.forEach(b => {
+    bin += String.fromCharCode(b);
+  });
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function decodeUtf8Base64(b64) {
+  const padded = b64.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b64.length + 3) % 4);
+  const bin = atob(padded);
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function copyShoppingSyncLink() {
+  const notes = {};
+  document.querySelectorAll('.shopping-note-input[data-shop-note]').forEach(el => {
+    const val = el.value.trim();
+    if (val) notes[el.dataset.shopNote] = val;
+  });
+  const checked = Object.keys(appState.shoppingChecked || {}).filter(k => appState.shoppingChecked[k]);
+  if (!Object.keys(notes).length && !checked.length) {
+    showToast('먼저 특기사항을 입력하거나 품목을 체크해 주세요.');
+    return;
+  }
+  const payload = encodeUtf8Base64(JSON.stringify({ n: notes, c: checked }));
+  const url = new URL(window.location.origin + window.location.pathname);
+  url.searchParams.set('shop', payload);
+  url.hash = 'sec-taxfree';
+  copyTextSafe(url.toString(), '동기화 링크를 복사했습니다. 카톡 등으로 휴대폰에서 열어 주세요!');
+}
+
+function importShoppingSyncFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const encoded = params.get('shop');
+  if (!encoded) return;
+  try {
+    const data = JSON.parse(decodeUtf8Base64(encoded));
+    if (data && typeof data === 'object') {
+      if (data.n && typeof data.n === 'object') {
+        appState.shoppingNotes = { ...(appState.shoppingNotes || {}), ...data.n };
+      }
+      if (Array.isArray(data.c)) {
+        const nextChecked = { ...(appState.shoppingChecked || {}) };
+        data.c.forEach(id => {
+          nextChecked[id] = true;
+        });
+        appState.shoppingChecked = nextChecked;
+      }
+      saveAppState();
+      showToast('다른 기기의 쇼핑 특기사항을 불러와 저장했습니다!');
+    }
+  } catch (e) {
+    console.warn('Invalid shop sync payload:', e);
+  }
+  params.delete('shop');
+  const cleanSearch = params.toString();
+  const cleanUrl = window.location.pathname + (cleanSearch ? '?' + cleanSearch : '') + window.location.hash;
+  if (history.replaceState) {
+    history.replaceState(null, '', cleanUrl);
+  }
 }
 
 function toggleShoppingItem(id) {
@@ -1803,6 +1870,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderNowPanel();
 
   setTodoStage(appState.activeTodoStage || '전체');
+  importShoppingSyncFromUrl();
   renderShoppingListState();
   setChecklistCategory(appState.activeCat || '전체');
   // Fall back to 전체 if a saved filter no longer has a tab (e.g. the removed 3일차 filter)
