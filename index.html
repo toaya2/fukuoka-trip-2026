@@ -1412,20 +1412,20 @@
           <span class="section-kicker">TAX-FREE &amp; SHOPPING</span>
           <h2 class="section-title">면세 · 쇼핑 리스트</h2>
         </div>
-        <p class="section-subtitle">구매할 10개 물품·동선별 추천 매장 및 2026.11.1~ 면세 환급 안내</p>
+        <p class="section-subtitle">구매할 11개 물품·동선별 추천 매장 및 2026.11.1~ 면세 환급 안내</p>
       </div>
 
       <div class="card taxfree-card">
-        <!-- 0. Fukuoka Shopping List (10 items) & Recommended Stores -->
+        <!-- 0. Fukuoka Shopping List (11 items) & Recommended Stores -->
         <div id="sec-shopping-list" class="shopping-list-block">
           <div class="shopping-head">
             <div>
               <h3 class="card-title" style="font-size:1.06rem; margin:0;">
-                <i class="fa-solid fa-bag-shopping" style="color:var(--accent-vermilion); margin-right:6px;"></i>후쿠오카 쇼핑 리스트 (10종)
+                <i class="fa-solid fa-bag-shopping" style="color:var(--accent-vermilion); margin-right:6px;"></i>후쿠오카 쇼핑 리스트 (11종)
               </h3>
-              <p class="shopping-sub">드럭스토어 9종 합계 약 ¥8,800~9,500 (면세 ¥5,000↑ 충족) + 무인양품 1종</p>
+              <p class="shopping-sub">드럭스토어·편의점 10종 합계 약 ¥9,000~9,700 (면세 ¥5,000↑ 충족) + 무인양품 1종</p>
             </div>
-            <span id="shoppingProgressPill" class="pill pill-pine nowrap">0 / 10 완료</span>
+            <span id="shoppingProgressPill" class="pill pill-pine nowrap">0 / 11 완료</span>
           </div>
 
           <!-- Recommended Stores on Our Route -->
@@ -1688,6 +1688,28 @@
               <div class="shopping-note-wrap">
                 <input type="text" class="shopping-note-input" data-shop-note="shop-ebisu-61" placeholder="특기사항 (수량·모 강도 예: 61번 부드러운 모 4개)" aria-label="에비스 칫솔 특기사항" oninput="updateShoppingNote('shop-ebisu-61', this.value)" />
                 <button type="button" class="shopping-save-btn" onclick="saveShoppingNoteBtn('shop-ebisu-61', this)">저장</button>
+              </div>
+            </li>
+            <li class="shopping-item-row" data-shop-id="shop-mintia-mango">
+              <div class="shopping-item-top">
+                <label class="shopping-item">
+                  <input type="checkbox" onchange="toggleShoppingItem('shop-mintia-mango')" />
+                  <span class="shopping-item-body">
+                    <span class="shopping-item-name">11. 아사히 민티아 망고 (마루데 토롯토 망고)</span>
+                    <span class="shopping-item-jp">アサヒ ミンティア まるでとろっとマンゴー</span>
+                    <span class="spot-meta-badges">
+                      <span class="mini-badge mini-badge-paid">개당 약 ¥110~150</span>
+                      <span class="mini-badge mini-badge-indoor">돈키호테·편의점·드럭</span>
+                    </span>
+                  </span>
+                </label>
+                <button type="button" class="shopping-thumb-btn" onclick="openShopImageModal('assets/shop/mintia-mango.jpg', '아사히 민티아 망고 (마루데 토롯토 망고)', 'アサヒ ミンティア まるでとろっとマンゴー')" aria-label="민티아 망고 제품 사진 크게 보기">
+                  <img src="assets/shop/mintia-mango.jpg" alt="아사히 민티아 망고" loading="lazy" />
+                </button>
+              </div>
+              <div class="shopping-note-wrap">
+                <input type="text" class="shopping-note-input" data-shop-note="shop-mintia-mango" placeholder="특기사항 (수량·맛 예: 망고 5개 / 다른 과일맛)" aria-label="민티아 망고 특기사항" oninput="updateShoppingNote('shop-mintia-mango', this.value)" />
+                <button type="button" class="shopping-save-btn" onclick="saveShoppingNoteBtn('shop-mintia-mango', this)">저장</button>
               </div>
             </li>
           </ul>

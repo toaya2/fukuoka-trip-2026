@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fukuoka-trip-offline-v19';
+const CACHE_NAME = 'fukuoka-trip-offline-v20';
 
 const CORE_ASSETS = [
   './',
@@ -22,7 +22,8 @@ const CORE_ASSETS = [
   './assets/shop/nivea.jpg',
   './assets/shop/canmake.jpg',
   './assets/shop/muji-cable.jpg',
-  './assets/shop/ebisu-61.webp'
+  './assets/shop/ebisu-61.webp',
+  './assets/shop/mintia-mango.jpg'
 ];
 
 const CDN_HOSTS = [
