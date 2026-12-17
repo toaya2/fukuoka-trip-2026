@@ -242,6 +242,20 @@ const COUNTDOWN_TODOS = [
   }
 ];
 
+const DEFAULT_SHOPPING_NOTES = {
+  'shop-cezanne': '재이',
+  'shop-fino': '우현',
+  'shop-dove': '이게 없으면 향은 아무거나 (우현)',
+  'shop-kate': 'BR-2 (재이)',
+  'shop-suppin': '재고있는 거 아무거나 (재이)',
+  'shop-momori': '우현 1, 재이 1',
+  'shop-nivea': '엄마 2개',
+  'shop-canmake': '재이 메탈룩',
+  'shop-muji-cable': '엄마 1',
+  'shop-ebisu-61': '색별로 3개',
+  'shop-mintia-mango': '망고, 보이스, 콜드스매쉬'
+};
+
 let appState = {
   flight: {
     depFlightNo: 'KE787',
@@ -259,7 +273,7 @@ let appState = {
   todoChecked: {},
   activeTodoStage: '전체',
   shoppingChecked: {},
-  shoppingNotes: {},
+  shoppingNotes: { ...DEFAULT_SHOPPING_NOTES },
   fx: { rate: 821.88, jpy: 5000, krw: 41094, updatedAt: '' }
 };
 
@@ -357,7 +371,7 @@ function loadAppState() {
         completedSteps: { ...(parsed.completedSteps || {}) },
         todoChecked: { ...(parsed.todoChecked || {}) },
         shoppingChecked: { ...(parsed.shoppingChecked || {}) },
-        shoppingNotes: { ...(parsed.shoppingNotes || {}) },
+        shoppingNotes: { ...DEFAULT_SHOPPING_NOTES, ...(parsed.shoppingNotes || {}) },
         favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
         customRestaurants: Array.isArray(parsed.customRestaurants) ? parsed.customRestaurants : [],
         fx: { ...appState.fx, ...(parsed.fx || {}) },
