@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="styles.css?v=20261217j" />
+  <link rel="stylesheet" href="styles.css?v=20261217k" />
 </head>
 <body>
 
@@ -1459,10 +1459,10 @@
             </div>
           </div>
 
-          <!-- 6 Checkable Products -->
+          <!-- 8 Checkable Products with Editable Color/Model Notes -->
           <ul id="shoppingItemsList" class="shopping-items-ul">
-            <li>
-              <label class="shopping-item" data-shop-id="shop-cezanne">
+            <li class="shopping-item-row" data-shop-id="shop-cezanne">
+              <label class="shopping-item">
                 <input type="checkbox" onchange="toggleShoppingItem('shop-cezanne')" />
                 <span class="shopping-item-body">
                   <span class="shopping-item-name">1. 세잔느 메이크 킵 베이스 (라이트블루)</span>
@@ -1473,9 +1473,10 @@
                   </span>
                 </span>
               </label>
+              <input type="text" class="shopping-note-input" data-shop-note="shop-cezanne" placeholder="특기사항 (색상·모델·수량 예: 라이트블루 2개)" aria-label="세잔느 특기사항" oninput="updateShoppingNote('shop-cezanne', this.value)" />
             </li>
-            <li>
-              <label class="shopping-item" data-shop-id="shop-fino">
+            <li class="shopping-item-row" data-shop-id="shop-fino">
+              <label class="shopping-item">
                 <input type="checkbox" onchange="toggleShoppingItem('shop-fino')" />
                 <span class="shopping-item-body">
                   <span class="shopping-item-name">2. 시세이도 피노 프리미엄 터치 헤어마스크 230g</span>
@@ -1486,9 +1487,10 @@
                   </span>
                 </span>
               </label>
+              <input type="text" class="shopping-note-input" data-shop-note="shop-fino" placeholder="특기사항 (색상·모델·수량 예: 230g 1개)" aria-label="피노 헤어마스크 특기사항" oninput="updateShoppingNote('shop-fino', this.value)" />
             </li>
-            <li>
-              <label class="shopping-item" data-shop-id="shop-dove">
+            <li class="shopping-item-row" data-shop-id="shop-dove">
+              <label class="shopping-item">
                 <input type="checkbox" onchange="toggleShoppingItem('shop-dove')" />
                 <span class="shopping-item-body">
                   <span class="shopping-item-name">3. 도브 크리미 스크럽 (체리 &amp; 애프리콧 밀크 298g)</span>
@@ -1499,9 +1501,10 @@
                   </span>
                 </span>
               </label>
+              <input type="text" class="shopping-note-input" data-shop-note="shop-dove" placeholder="특기사항 (향·수량 예: 체리&amp;애프리콧 1개)" aria-label="도브 스크럽 특기사항" oninput="updateShoppingNote('shop-dove', this.value)" />
             </li>
-            <li>
-              <label class="shopping-item" data-shop-id="shop-kate">
+            <li class="shopping-item-row" data-shop-id="shop-kate">
+              <label class="shopping-item">
                 <input type="checkbox" onchange="toggleShoppingItem('shop-kate')" />
                 <span class="shopping-item-body">
                   <span class="shopping-item-name">4. 케이트 레어 핏 젤 펜슬 N (BK-1 · BR-1 · BR-2)</span>
@@ -1512,9 +1515,10 @@
                   </span>
                 </span>
               </label>
+              <input type="text" class="shopping-note-input" data-shop-note="shop-kate" placeholder="특기사항 (색상·모델 예: BR-1 또는 BR-2)" aria-label="케이트 젤 펜슬 특기사항" oninput="updateShoppingNote('shop-kate', this.value)" />
             </li>
-            <li>
-              <label class="shopping-item" data-shop-id="shop-suppin">
+            <li class="shopping-item-row" data-shop-id="shop-suppin">
+              <label class="shopping-item">
                 <input type="checkbox" onchange="toggleShoppingItem('shop-suppin')" />
                 <span class="shopping-item-body">
                   <span class="shopping-item-name">5. 클럽 슷핀 파우더 (24h 쌩얼 파우더)</span>
@@ -1525,9 +1529,10 @@
                   </span>
                 </span>
               </label>
+              <input type="text" class="shopping-note-input" data-shop-note="shop-suppin" placeholder="특기사항 (색상·향 예: 화이트플로럴 / 핑크)" aria-label="클럽 슷핀 파우더 특기사항" oninput="updateShoppingNote('shop-suppin', this.value)" />
             </li>
-            <li>
-              <label class="shopping-item" data-shop-id="shop-momori">
+            <li class="shopping-item-row" data-shop-id="shop-momori">
+              <label class="shopping-item">
                 <input type="checkbox" onchange="toggleShoppingItem('shop-momori')" />
                 <span class="shopping-item-body">
                   <span class="shopping-item-name">6. 다리아 모모리 드라이 샴푸 미니 45g (복숭아 홍차·네롤리)</span>
@@ -1538,9 +1543,10 @@
                   </span>
                 </span>
               </label>
+              <input type="text" class="shopping-note-input" data-shop-note="shop-momori" placeholder="특기사항 (용량·향 예: 45g 미니 복숭아 홍차)" aria-label="모모리 드라이 샴푸 특기사항" oninput="updateShoppingNote('shop-momori', this.value)" />
             </li>
-            <li>
-              <label class="shopping-item" data-shop-id="shop-nivea">
+            <li class="shopping-item-row" data-shop-id="shop-nivea">
+              <label class="shopping-item">
                 <input type="checkbox" onchange="toggleShoppingItem('shop-nivea')" />
                 <span class="shopping-item-body">
                   <span class="shopping-item-name">7. 니베아 UV 딥 프로텍트 &amp; 케어 톤업 에센스 50g</span>
@@ -1551,9 +1557,10 @@
                   </span>
                 </span>
               </label>
+              <input type="text" class="shopping-note-input" data-shop-note="shop-nivea" placeholder="특기사항 (모델·수량 예: 톤업 에센스 50g)" aria-label="니베아 선크림 특기사항" oninput="updateShoppingNote('shop-nivea', this.value)" />
             </li>
-            <li>
-              <label class="shopping-item" data-shop-id="shop-canmake">
+            <li class="shopping-item-row" data-shop-id="shop-canmake">
+              <label class="shopping-item">
                 <input type="checkbox" onchange="toggleShoppingItem('shop-canmake')" />
                 <span class="shopping-item-body">
                   <span class="shopping-item-name">8. 캔메이크 메탈룩 마스카라</span>
@@ -1564,6 +1571,7 @@
                   </span>
                 </span>
               </label>
+              <input type="text" class="shopping-note-input" data-shop-note="shop-canmake" placeholder="특기사항 (색상·모델 예: 01 블랙 / 03 스윗블랙)" aria-label="캔메이크 마스카라 특기사항" oninput="updateShoppingNote('shop-canmake', this.value)" />
             </li>
           </ul>
           <p class="shopping-baggage-note">
@@ -1963,7 +1971,7 @@
     </a>
   </nav>
 
-  <script src="app.js?v=20261217j"></script>
+  <script src="app.js?v=20261217k"></script>
   <script src="editor.js?v=20261213a"></script>
 </body>
 </html>

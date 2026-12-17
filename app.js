@@ -259,6 +259,7 @@ let appState = {
   todoChecked: {},
   activeTodoStage: '전체',
   shoppingChecked: {},
+  shoppingNotes: {},
   fx: { rate: 821.88, jpy: 5000, krw: 41094, updatedAt: '' }
 };
 
@@ -997,22 +998,34 @@ function toggleShoppingItem(id) {
   renderShoppingListState();
 }
 
+function updateShoppingNote(id, value) {
+  if (!appState.shoppingNotes) appState.shoppingNotes = {};
+  appState.shoppingNotes[id] = value;
+  saveAppState();
+}
+
 function renderShoppingListState() {
-  const items = document.querySelectorAll('#shoppingItemsList .shopping-item[data-shop-id]');
-  if (!items.length) return;
+  const rows = document.querySelectorAll('#shoppingItemsList .shopping-item-row[data-shop-id]');
+  if (!rows.length) return;
   const checkedMap = appState.shoppingChecked || {};
+  const notesMap = appState.shoppingNotes || {};
   let doneCount = 0;
-  items.forEach(label => {
-    const id = label.dataset.shopId;
+  rows.forEach(row => {
+    const id = row.dataset.shopId;
     const isDone = Boolean(checkedMap[id]);
     if (isDone) doneCount++;
-    label.classList.toggle('done', isDone);
-    const cb = label.querySelector('input[type="checkbox"]');
+    const label = row.querySelector('.shopping-item');
+    if (label) label.classList.toggle('done', isDone);
+    const cb = row.querySelector('input[type="checkbox"]');
     if (cb) cb.checked = isDone;
+    const noteInput = row.querySelector('.shopping-note-input');
+    if (noteInput && noteInput !== document.activeElement) {
+      noteInput.value = notesMap[id] || '';
+    }
   });
   const pill = document.getElementById('shoppingProgressPill');
   if (pill) {
-    pill.textContent = `${doneCount} / ${items.length} 완료`;
+    pill.textContent = `${doneCount} / ${rows.length} 완료`;
   }
 }
 
