@@ -250,7 +250,7 @@ const DEFAULT_SHOPPING_NOTES = {
   'shop-suppin': '재고있는 거 아무거나 (재이)',
   'shop-momori': '우현 1, 재이 1',
   'shop-nivea': '엄마 2개',
-  'shop-canmake': '재이 메탈룩',
+  'shop-canmake': '재이 진한색',
   'shop-muji-cable': '엄마 1',
   'shop-ebisu-61': '색별로 3개',
   'shop-mintia-mango': '망고, 보이스, 콜드스매쉬'
@@ -388,6 +388,9 @@ function loadAppState() {
   if (!appState.flight.depFlightNo) appState.flight.depFlightNo = 'KE787';
   if (!appState.flight.retFlightNo) appState.flight.retFlightNo = 'KE792';
   if (appState.flight.pnr) delete appState.flight.pnr;
+  if (appState.shoppingNotes && appState.shoppingNotes['shop-canmake'] === '재이 메탈룩') {
+    appState.shoppingNotes['shop-canmake'] = '재이 진한색';
+  }
 
   // Default items take the latest wording; done/undone state is kept
   const defaultText = new Map(DEFAULT_CHECKLIST.map(i => [i.id, i.text]));
